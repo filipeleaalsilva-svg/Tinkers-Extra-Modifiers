@@ -97,11 +97,40 @@ public class ControlledSmelteryTank extends SmelteryTank {
 
     @Override
     public FluidStack drain(FluidStack resource, boolean doDrain) {
-        FluidStack drained = super.drain(resource, doDrain);
+        if (resource == null || resource.amount <= 0) {
+            return null;
+        }
+        FluidStack drained;
+        if (this.parent == null) {
+            drained = drainDirect(resource, doDrain);
+        } else {
+            drained = super.drain(resource, doDrain);
+        }
         if (doDrain && drained != null && drained.amount > 0) {
             enforcePinnedFluid();
         }
         return drained;
+    }
+
+    private FluidStack drainDirect(FluidStack resource, boolean doDrain) {
+        java.util.ListIterator<FluidStack> it = this.liquids.listIterator();
+        while (it.hasNext()) {
+            FluidStack fluid = it.next();
+            if (fluid != null && fluid.isFluidEqual(resource)) {
+                int amount = Math.min(resource.amount, fluid.amount);
+                if (amount <= 0) return null;
+                if (doDrain) {
+                    fluid.amount -= amount;
+                    if (fluid.amount <= 0) {
+                        it.remove();
+                    }
+                }
+                FluidStack result = resource.copy();
+                result.amount = amount;
+                return result;
+            }
+        }
+        return null;
     }
 
     @Override

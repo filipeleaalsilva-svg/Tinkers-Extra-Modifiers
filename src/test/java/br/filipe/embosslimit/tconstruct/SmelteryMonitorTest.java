@@ -98,4 +98,54 @@ public class SmelteryMonitorTest {
         assertEquals(SmelteryCastCoordinator.TargetFilter.TABLES_ONLY, restored.getTargetFilter());
         assertTrue(restored.isAutoPour());
     }
+
+    @Test
+    public void testTankSummaryAndPurgeableRemainder() {
+        assertEquals(0, SmelteryFluidFormatter.computeFillPercent(500, 0));
+        assertEquals(50, SmelteryFluidFormatter.computeFillPercent(5000, 10000));
+        assertEquals("50% (5.0/10.0B)", SmelteryFluidFormatter.formatTankSummary(5000, 10000));
+
+        Fluid water = FluidRegistry.WATER;
+        // Bucket fluids (water/lava) do not have "broken remainders"
+        FluidStack waterStack = new FluidStack(water, 500);
+        assertEquals(0, SmelteryFluidFormatter.computePurgeableRemainder(waterStack));
+        assertFalse(SmelteryFluidFormatter.analyze(500, SmelteryFluidFormatter.UnitKind.BUCKET).hasBrokenRemainder());
+
+        // Metal remainder (144 + 16 + 11 = 171 mB) -> 11 mB purgeable
+        SmelteryFluidFormatter.Breakdown metal =
+            SmelteryFluidFormatter.analyze(171, SmelteryFluidFormatter.UnitKind.METAL);
+        assertTrue(metal.hasBrokenRemainder());
+        assertEquals(11, metal.remainderMb);
+    }
+
+    @Test
+    public void testPurgeFluidRemainderAndCancelBatch() {
+        // Test purgeFluidRemainder directly on a ControlledSmelteryTank without world/parent
+        Fluid lava = FluidRegistry.LAVA;
+        // Simulate a metal-like fluid name using lava? Note lava is BUCKET, so let's register/use a custom Fluid for metal test
+        Fluid metalFluid = new Fluid("molten_test_metal", new net.minecraft.util.ResourceLocation("tconstruct:blocks/fluids/molten_metal"),
+            new net.minecraft.util.ResourceLocation("tconstruct:blocks/fluids/molten_metal_flow"));
+        FluidRegistry.registerFluid(metalFluid);
+
+        ControlledSmelteryTank tank = new ControlledSmelteryTank(null, null);
+        tank.setCapacity(10000);
+        tank.getGuardedFluids().add(new FluidStack(metalFluid, 144 + 16 + 11)); // 171 mB
+
+        int purged = TileSearedMonitorController.purgeFluidRemainder(tank, metalFluid.getName());
+        assertEquals(11, purged);
+        assertEquals(160, tank.getFluidAmount());
+
+        // Calling again when no remainder exists returns 0
+        assertEquals(0, TileSearedMonitorController.purgeFluidRemainder(tank, metalFluid.getName()));
+        assertEquals(160, tank.getFluidAmount());
+
+        // Test cancelBatchPour resets pendingCasts
+        TileSearedMonitorController tile = new TileSearedMonitorController();
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.setInteger("PendingCasts", 4);
+        tile.readCustomNBT(nbt);
+        assertEquals(4, tile.getPendingCasts());
+        tile.cancelBatchPour();
+        assertEquals(0, tile.getPendingCasts());
+    }
 }

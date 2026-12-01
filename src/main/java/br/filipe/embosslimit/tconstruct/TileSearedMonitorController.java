@@ -196,6 +196,45 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
         syncToClient();
     }
 
+    public void cancelBatchPour() {
+        if (this.pendingCasts != 0) {
+            this.pendingCasts = 0;
+            markDirty();
+            syncToClient();
+        }
+    }
+
+    public static int purgeFluidRemainder(slimeknights.tconstruct.library.smeltery.SmelteryTank tank, String fluidName) {
+        if (tank == null || fluidName == null || fluidName.isEmpty()) {
+            return 0;
+        }
+        for (net.minecraftforge.fluids.FluidStack fs : tank.getFluids()) {
+            if (fs != null && fs.getFluid() != null && fluidName.equals(fs.getFluid().getName())) {
+                int rem = SmelteryFluidFormatter.computePurgeableRemainder(fs);
+                if (rem <= 0) {
+                    return 0;
+                }
+                net.minecraftforge.fluids.FluidStack drained = tank.drain(
+                    new net.minecraftforge.fluids.FluidStack(fs.getFluid(), rem), true);
+                return drained != null ? drained.amount : 0;
+            }
+        }
+        return 0;
+    }
+
+    public int purgeBrokenRemainder(String fluidName) {
+        TileSmeltery smeltery = getMasterSmeltery();
+        if (smeltery == null || !smeltery.isActive()) {
+            return 0;
+        }
+        int purged = purgeFluidRemainder(smeltery.getTank(), fluidName);
+        if (purged > 0) {
+            markDirty();
+            syncToClient();
+        }
+        return purged;
+    }
+
     private void syncToClient() {
         if (this.world != null && !this.world.isRemote) {
             IBlockState state = this.world.getBlockState(this.pos);

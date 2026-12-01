@@ -39,11 +39,31 @@ public final class SmelteryFluidFormatter {
         }
 
         public boolean hasBrokenRemainder() {
-            return remainderMb > 0;
+            return kind != UnitKind.BUCKET && remainderMb > 0;
         }
     }
 
     private SmelteryFluidFormatter() { }
+
+    public static int computePurgeableRemainder(FluidStack stack) {
+        if (stack == null || stack.amount <= 0) {
+            return 0;
+        }
+        Breakdown b = analyze(stack.amount, detectUnitKind(stack));
+        return b.hasBrokenRemainder() ? b.remainderMb : 0;
+    }
+
+    public static int computeFillPercent(int usedMb, int capacityMb) {
+        if (capacityMb <= 0) {
+            return 0;
+        }
+        return Math.max(0, Math.min(999, Math.round((usedMb * 100.0F) / capacityMb)));
+    }
+
+    public static String formatTankSummary(int usedMb, int capacityMb) {
+        return String.format(java.util.Locale.ROOT, "%d%% (%.1f/%.1fB)",
+            computeFillPercent(usedMb, capacityMb), usedMb / 1000.0F, capacityMb / 1000.0F);
+    }
 
     public static UnitKind detectUnitKind(FluidStack stack) {
         if (stack == null || stack.getFluid() == null) {

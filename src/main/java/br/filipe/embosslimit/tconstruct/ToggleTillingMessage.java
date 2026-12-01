@@ -323,6 +323,8 @@ public final class ToggleTillingMessage implements IMessage {
         public static final int ACTION_CYCLE_FILTER = 3;
         public static final int ACTION_BATCH_POUR = 4;
         public static final int ACTION_TOGGLE_AUTO = 5;
+        public static final int ACTION_CANCEL_BATCH = 6;
+        public static final int ACTION_PURGE_REMAINDER = 7;
 
         private BlockPos pos;
         private int action;
@@ -396,6 +398,24 @@ public final class ToggleTillingMessage implements IMessage {
                     case SmelteryMonitorActionMessage.ACTION_TOGGLE_AUTO:
                         monitor.toggleAutoPour();
                         break;
+                    case SmelteryMonitorActionMessage.ACTION_CANCEL_BATCH:
+                        monitor.cancelBatchPour();
+                        break;
+                    case SmelteryMonitorActionMessage.ACTION_PURGE_REMAINDER: {
+                        int purged = monitor.purgeBrokenRemainder(argString);
+                        if (purged > 0) {
+                            player.world.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
+                                SoundEvents.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.4F, 1.4F);
+                            net.minecraftforge.fluids.Fluid fluid = net.minecraftforge.fluids.FluidRegistry.getFluid(argString);
+                            String fluidLabel = fluid != null
+                                ? fluid.getLocalizedName(new net.minecraftforge.fluids.FluidStack(fluid, purged))
+                                : argString;
+                            ITextComponent msg = new TextComponentTranslation("msg.embosslimit.monitor_purged", purged, fluidLabel);
+                            msg.getStyle().setColor(TextFormatting.AQUA);
+                            player.sendStatusMessage(msg, true);
+                        }
+                        break;
+                    }
                     default:
                         break;
                 }

@@ -56,6 +56,9 @@ gui.embosslimit.monitor_no_alloys=Nenhuma liga pendente ou em risco
 gui.embosslimit.monitor_alloy_held=Liga retida: %s -> %s
 gui.embosslimit.monitor_alloy_warn=Alerta de liga: %s -> %s
 gui.embosslimit.monitor_remainder_tip=Residuo quebrado: +%s mB
+gui.embosslimit.monitor_purge_hint=Shift + Clique Direito: descartar residuo (-%s mB)
+gui.embosslimit.monitor_tank_tip=Capacidade: %s / %s mB (%s%%)
+gui.embosslimit.monitor_stop_batch=Parar Lote
 gui.embosslimit.monitor_click_pin=Clique para fixar/desafixar na saida
 
 tooltip.embosslimit.capacity=Embossments: %s/%s
@@ -82,6 +85,7 @@ msg.embosslimit.harmony_missing_silk=A ferramenta precisa de Toque Suave para al
 msg.embosslimit.harmony_missing_fortune=A ferramenta precisa de Fortuna/Sorte para alternar!
 msg.embosslimit.redstone_controller_normal=Controlador de Redstone: Sinal desativa a Forja
 msg.embosslimit.redstone_controller_inverted=Controlador de Redstone: Sinal ativa a Forja
+msg.embosslimit.monitor_purged=Residuo quebrado descartado: -%s mB (%s)
 
 key.categories.embosslimit=Tinkers' Extra Modifiers
 key.embosslimit.toggle_tiller=Alternar Arado da Picareta
