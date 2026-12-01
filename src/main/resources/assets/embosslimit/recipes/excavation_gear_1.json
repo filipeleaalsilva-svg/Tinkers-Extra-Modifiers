@@ -1,0 +1,20 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "CHC",
+    "ANA",
+    "MDM"
+  ],
+  "key": {
+    "C": { "type": "forge:ore_dict", "ore": "blockCobalt" },
+    "H": { "item": "tconstruct:hammer_head", "data": 0 },
+    "A": { "type": "forge:ore_dict", "ore": "blockArdite" },
+    "N": { "item": "minecraft:nether_star" },
+    "M": { "type": "forge:ore_dict", "ore": "blockManyullyn" },
+    "D": { "type": "forge:ore_dict", "ore": "blockDiamond" }
+  },
+  "result": {
+    "item": "embosslimit:excavation_gear_1",
+    "count": 1
+  }
+}

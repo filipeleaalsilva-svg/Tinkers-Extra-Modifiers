@@ -5,7 +5,9 @@ import br.filipe.embosslimit.tconstruct.BlockModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.BlockSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.BlockSearedRedstoneController;
 import br.filipe.embosslimit.tconstruct.EnderTraveler;
+import br.filipe.embosslimit.tconstruct.ExcavationGear;
 import br.filipe.embosslimit.tconstruct.PickaxeTilling;
+import br.filipe.embosslimit.tconstruct.ReachGear;
 import br.filipe.embosslimit.tconstruct.SilkFortuneHarmony;
 import br.filipe.embosslimit.tconstruct.TileModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.TileSearedMonitorController;
@@ -28,6 +30,10 @@ public final class EmbossLimitItems {
     public static final Item ENDER_TRAVELER = new ItemEmbossmentExpander(EnderTraveler.MODIFIER_ID);
     public static final Item MAGNET_CORE = new ItemEmbossmentExpander(ToolMagnet.MODIFIER_ID);
     public static final Item SILK_FORTUNE_HARMONY = new ItemEmbossmentExpander(SilkFortuneHarmony.MODIFIER_ID);
+    public static final Item REACH_GEAR_1 = new ItemEmbossmentExpander(ReachGear.TIER_1_ID);
+    public static final Item REACH_GEAR_2 = new ItemEmbossmentExpander(ReachGear.TIER_2_ID);
+    public static final Item EXCAVATION_GEAR_1 = new ItemEmbossmentExpander(ExcavationGear.TIER_1_ID);
+    public static final Item EXCAVATION_GEAR_2 = new ItemEmbossmentExpander(ExcavationGear.TIER_2_ID);
 
     public static final Block MODIFIER_REMOVAL_BENCH = new BlockModifierRemovalBench();
     public static final Item MODIFIER_REMOVAL_BENCH_ITEM = new ItemBlock(MODIFIER_REMOVAL_BENCH)
@@ -66,6 +72,10 @@ public final class EmbossLimitItems {
         event.getRegistry().register(ENDER_TRAVELER);
         event.getRegistry().register(MAGNET_CORE);
         event.getRegistry().register(SILK_FORTUNE_HARMONY);
+        event.getRegistry().register(REACH_GEAR_1);
+        event.getRegistry().register(REACH_GEAR_2);
+        event.getRegistry().register(EXCAVATION_GEAR_1);
+        event.getRegistry().register(EXCAVATION_GEAR_2);
         event.getRegistry().register(MODIFIER_REMOVAL_BENCH_ITEM);
         event.getRegistry().register(SEARED_REDSTONE_CONTROLLER_ITEM);
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER_ITEM);

@@ -36,6 +36,7 @@ public final class ToggleTillingMessage implements IMessage {
         CHANNEL.registerMessage(RemoveModifierHandler.class, RemoveModifierMessage.class, 3, Side.SERVER);
         CHANNEL.registerMessage(SilkFortuneHandler.class, ToggleSilkFortuneMessage.class, 4, Side.SERVER);
         CHANNEL.registerMessage(SmelteryMonitorActionHandler.class, SmelteryMonitorActionMessage.class, 5, Side.SERVER);
+        CHANNEL.registerMessage(ExcavationHandler.class, ToggleExcavationMessage.class, 6, Side.SERVER);
     }
 
     public static void sendMonitorAction(BlockPos pos, int action, int argInt, String argString) {
@@ -73,6 +74,28 @@ public final class ToggleTillingMessage implements IMessage {
         ITextComponent status = new TextComponentTranslation(
             active ? "msg.embosslimit.tiller_on" : "msg.embosslimit.tiller_off");
         status.getStyle().setColor(active ? TextFormatting.GREEN : TextFormatting.RED);
+        player.sendStatusMessage(status, true);
+        player.inventoryContainer.detectAndSendChanges();
+    }
+
+    public static void toggleExcavationForPlayer(EntityPlayerMP player) {
+        ItemStack stack = ExcavationGear.findExcavationTool(player);
+        if (stack.isEmpty() || stack.getTagCompound() == null) return;
+        int next = ExcavationGear.cycleMode(stack.getTagCompound());
+        String key;
+        TextFormatting color;
+        if (next == ExcavationGear.MODE_AREA) {
+            key = "msg.embosslimit.excavation_area";
+            color = TextFormatting.GOLD;
+        } else if (next == ExcavationGear.MODE_LINE) {
+            key = "msg.embosslimit.excavation_line";
+            color = TextFormatting.AQUA;
+        } else {
+            key = "msg.embosslimit.excavation_off";
+            color = TextFormatting.RED;
+        }
+        ITextComponent status = new TextComponentTranslation(key);
+        status.getStyle().setColor(color);
         player.sendStatusMessage(status, true);
         player.inventoryContainer.detectAndSendChanges();
     }
@@ -312,6 +335,23 @@ public final class ToggleTillingMessage implements IMessage {
         public IMessage onMessage(ToggleSilkFortuneMessage message, MessageContext ctx) {
             EntityPlayerMP player = ctx.getServerHandler().player;
             player.getServerWorld().addScheduledTask(() -> toggleSilkFortuneForPlayer(player));
+            return null;
+        }
+    }
+
+    public static final class ToggleExcavationMessage implements IMessage {
+        @Override
+        public void fromBytes(ByteBuf buf) { }
+
+        @Override
+        public void toBytes(ByteBuf buf) { }
+    }
+
+    public static final class ExcavationHandler implements IMessageHandler<ToggleExcavationMessage, IMessage> {
+        @Override
+        public IMessage onMessage(ToggleExcavationMessage message, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().player;
+            player.getServerWorld().addScheduledTask(() -> toggleExcavationForPlayer(player));
             return null;
         }
     }

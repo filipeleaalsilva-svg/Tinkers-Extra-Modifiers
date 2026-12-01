@@ -77,7 +77,8 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 tasks.register('verifyAssets') {
     doLast {
-        ['embossment_expander_1', 'embossment_expander_2', 'pickaxe_tiller', 'ender_traveler', 'magnet', 'silk_fortune_harmony'].each { item ->
+        ['embossment_expander_1', 'embossment_expander_2', 'pickaxe_tiller', 'ender_traveler', 'magnet', 'silk_fortune_harmony',
+         'reach_gear_1', 'reach_gear_2', 'excavation_gear_1', 'excavation_gear_2'].each { item ->
             def png = javax.imageio.ImageIO.read(file("src/main/resources/assets/embosslimit/textures/items/${item}.png"))
             if (png == null || png.width != 16 || png.height != 16 || !png.colorModel.hasAlpha())
                 throw new GradleException("Invalid $item texture: expected 16x16 RGBA")

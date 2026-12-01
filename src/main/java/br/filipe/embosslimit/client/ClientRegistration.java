@@ -4,7 +4,9 @@ import br.filipe.embosslimit.EmbossLimitMod;
 import br.filipe.embosslimit.item.EmbossLimitItems;
 import br.filipe.embosslimit.tconstruct.EmbossmentCapacity;
 import br.filipe.embosslimit.tconstruct.EnderTraveler;
+import br.filipe.embosslimit.tconstruct.ExcavationGear;
 import br.filipe.embosslimit.tconstruct.PickaxeTilling;
+import br.filipe.embosslimit.tconstruct.ReachGear;
 import br.filipe.embosslimit.tconstruct.SilkFortuneHarmony;
 import br.filipe.embosslimit.tconstruct.ToggleTillingMessage;
 import br.filipe.embosslimit.tconstruct.ToolMagnet;
@@ -49,6 +51,8 @@ public final class ClientRegistration {
         "key.embosslimit.toggle_magnet", Keyboard.KEY_M, "key.categories.embosslimit");
     public static final KeyBinding TOGGLE_SILK_FORTUNE_KEY = new KeyBinding(
         "key.embosslimit.toggle_silk_fortune", Keyboard.KEY_G, "key.categories.embosslimit");
+    public static final KeyBinding TOGGLE_EXCAVATION_KEY = new KeyBinding(
+        "key.embosslimit.toggle_excavation", Keyboard.KEY_H, "key.categories.embosslimit");
 
     private static boolean modifierModelsRegistered = false;
 
@@ -59,6 +63,7 @@ public final class ClientRegistration {
         ClientRegistry.registerKeyBinding(TOGGLE_TILLER_KEY);
         ClientRegistry.registerKeyBinding(TOGGLE_MAGNET_KEY);
         ClientRegistry.registerKeyBinding(TOGGLE_SILK_FORTUNE_KEY);
+        ClientRegistry.registerKeyBinding(TOGGLE_EXCAVATION_KEY);
         registerModifierModels();
     }
 
@@ -103,6 +108,19 @@ public final class ClientRegistration {
                 event.getToolTip().add(TextFormatting.YELLOW + I18n.format("tooltip.embosslimit.harmony_incomplete") + TextFormatting.RESET);
             }
         }
+        if (ReachGear.isEligibleTool(stack) && ReachGear.getTier(stack.getTagCompound()) > 0) {
+            event.getToolTip().add(TextFormatting.AQUA + I18n.format("tooltip.embosslimit.reach_status",
+                (int) ReachGear.getBonusReach(stack.getTagCompound())) + TextFormatting.RESET);
+        }
+        if (ExcavationGear.isEligibleTool(stack) && ExcavationGear.getMaxTier(stack.getTagCompound()) > 0) {
+            int mode = ExcavationGear.getActiveMode(stack.getTagCompound());
+            TextFormatting modeColor = mode == ExcavationGear.MODE_AREA ? TextFormatting.GOLD
+                : (mode == ExcavationGear.MODE_LINE ? TextFormatting.AQUA : TextFormatting.RED);
+            String modeKey = mode == ExcavationGear.MODE_AREA ? "tooltip.embosslimit.excavation_area"
+                : (mode == ExcavationGear.MODE_LINE ? "tooltip.embosslimit.excavation_line" : "tooltip.embosslimit.excavation_off");
+            event.getToolTip().add(modeColor + I18n.format("tooltip.embosslimit.excavation_status",
+                I18n.format(modeKey), TOGGLE_EXCAVATION_KEY.getDisplayName()) + TextFormatting.RESET);
+        }
     }
 
     @SubscribeEvent
@@ -117,6 +135,9 @@ public final class ClientRegistration {
         }
         if (TOGGLE_SILK_FORTUNE_KEY.isPressed() && !SilkFortuneHarmony.findHarmonyTool(mc.player).isEmpty()) {
             ToggleTillingMessage.CHANNEL.sendToServer(new ToggleTillingMessage.ToggleSilkFortuneMessage());
+        }
+        if (TOGGLE_EXCAVATION_KEY.isPressed() && !ExcavationGear.findExcavationTool(mc.player).isEmpty()) {
+            ToggleTillingMessage.CHANNEL.sendToServer(new ToggleTillingMessage.ToggleExcavationMessage());
         }
     }
 
@@ -190,6 +211,10 @@ public final class ClientRegistration {
         register(EmbossLimitItems.ENDER_TRAVELER);
         register(EmbossLimitItems.MAGNET_CORE);
         register(EmbossLimitItems.SILK_FORTUNE_HARMONY);
+        register(EmbossLimitItems.REACH_GEAR_1);
+        register(EmbossLimitItems.REACH_GEAR_2);
+        register(EmbossLimitItems.EXCAVATION_GEAR_1);
+        register(EmbossLimitItems.EXCAVATION_GEAR_2);
         register(EmbossLimitItems.MODIFIER_REMOVAL_BENCH_ITEM);
         register(EmbossLimitItems.SEARED_REDSTONE_CONTROLLER_ITEM);
         register(EmbossLimitItems.SEARED_MONITOR_CONTROLLER_ITEM);

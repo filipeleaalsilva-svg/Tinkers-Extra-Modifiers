@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "embosslimit:items/reach_gear_2"
+  },
+  "parent": "item/generated"
+}

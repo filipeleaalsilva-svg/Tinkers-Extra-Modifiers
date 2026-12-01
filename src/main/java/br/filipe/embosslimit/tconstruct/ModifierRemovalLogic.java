@@ -83,6 +83,13 @@ public final class ModifierRemovalLogic {
         if (EnderTraveler.MODIFIER_ID.equals(modifierId)) {
             root.removeTag(EnderTraveler.COOLDOWN_TAG);
         }
+        if (ExcavationGear.TIER_1_ID.equals(modifierId)) {
+            root.removeTag(ExcavationGear.MODE_TAG);
+        }
+        if (ExcavationGear.TIER_2_ID.equals(modifierId)
+                && root.getInteger(ExcavationGear.MODE_TAG) > ExcavationGear.MODE_LINE) {
+            root.setInteger(ExcavationGear.MODE_TAG, ExcavationGear.MODE_LINE);
+        }
         return true;
     }
 

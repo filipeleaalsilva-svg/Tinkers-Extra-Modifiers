@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::OpenRead($JarPath)
 try {
     $names = @($zip.Entries | ForEach-Object FullName)
-    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet','silk_fortune_harmony')) {
+    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet','silk_fortune_harmony','reach_gear_1','reach_gear_2','excavation_gear_1','excavation_gear_2')) {
         foreach ($resource in @("assets/embosslimit/models/item/$item.json",
                 "assets/embosslimit/textures/items/$item.png",
                 "assets/embosslimit/recipes/$item.json")) {

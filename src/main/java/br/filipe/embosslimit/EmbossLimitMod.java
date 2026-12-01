@@ -7,7 +7,11 @@ import br.filipe.embosslimit.tconstruct.GuiSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.ModEmbossmentExpanderTier1;
 import br.filipe.embosslimit.tconstruct.ModEmbossmentExpanderTier2;
 import br.filipe.embosslimit.tconstruct.ModEnderTraveler;
+import br.filipe.embosslimit.tconstruct.ModExcavationGearTier1;
+import br.filipe.embosslimit.tconstruct.ModExcavationGearTier2;
 import br.filipe.embosslimit.tconstruct.ModPickaxeTiller;
+import br.filipe.embosslimit.tconstruct.ModReachGearTier1;
+import br.filipe.embosslimit.tconstruct.ModReachGearTier2;
 import br.filipe.embosslimit.tconstruct.ModToolMagnet;
 import br.filipe.embosslimit.tconstruct.ModifierAspectAccessor;
 import br.filipe.embosslimit.tconstruct.SmelteryMonitorInstaller;
@@ -45,6 +49,10 @@ public final class EmbossLimitMod implements IGuiHandler {
     public static ModEnderTraveler ENDER_TRAVELER;
     public static ModToolMagnet TOOL_MAGNET;
     public static br.filipe.embosslimit.tconstruct.ModSilkFortuneHarmony SILK_FORTUNE_HARMONY;
+    public static ModReachGearTier1 REACH_GEAR_1;
+    public static ModReachGearTier2 REACH_GEAR_2;
+    public static ModExcavationGearTier1 EXCAVATION_GEAR_1;
+    public static ModExcavationGearTier2 EXCAVATION_GEAR_2;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -54,6 +62,10 @@ public final class EmbossLimitMod implements IGuiHandler {
         ENDER_TRAVELER = new ModEnderTraveler();
         TOOL_MAGNET = new ModToolMagnet();
         SILK_FORTUNE_HARMONY = new br.filipe.embosslimit.tconstruct.ModSilkFortuneHarmony();
+        REACH_GEAR_1 = new ModReachGearTier1();
+        REACH_GEAR_2 = new ModReachGearTier2();
+        EXCAVATION_GEAR_1 = new ModExcavationGearTier1();
+        EXCAVATION_GEAR_2 = new ModExcavationGearTier2();
     }
 
     @Mod.EventHandler

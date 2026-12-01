@@ -1,0 +1,18 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "YMY",
+    "GDG",
+    "YMY"
+  ],
+  "key": {
+    "Y": { "item": "minecraft:ender_eye" },
+    "M": { "type": "forge:ore_dict", "ore": "blockManyullyn" },
+    "G": { "type": "forge:ore_dict", "ore": "blockGold" },
+    "D": { "type": "forge:ore_dict", "ore": "blockDiamond" }
+  },
+  "result": {
+    "item": "embosslimit:reach_gear_2",
+    "count": 1
+  }
+}
