@@ -191,15 +191,12 @@ public class GuiSearedMonitorController extends GuiContainer {
         drawButton(left + ALLOY_BAR_X + 4, top + ALLOY_BAR_Y + 4, 98, 14, guardLabel, true, guardOn, mouseX, mouseY);
 
         List<SmelteryAlloyDetector.DetectedAlloy> alloys = getDetectedAlloys(smeltery);
-        if (selectedAlloyIndex >= alloys.size()) {
-            selectedAlloyIndex = Math.max(0, alloys.size() - 1);
-        }
+        SmelteryAlloyDetector.DetectedAlloy selectedAlloy = getSelectedAlloy(alloys);
         if (alloys.size() > 1) {
             drawButton(left + ALLOY_BAR_X + 106, top + ALLOY_BAR_Y + 4, 12, 14, "<", true, false, mouseX, mouseY);
             drawButton(left + ALLOY_BAR_X + 120, top + ALLOY_BAR_Y + 4, 12, 14, ">", true, false, mouseX, mouseY);
         }
 
-        SmelteryAlloyDetector.DetectedAlloy selectedAlloy = alloys.isEmpty() ? null : alloys.get(selectedAlloyIndex);
         if (guardOn && selectedAlloy != null && selectedAlloy.readyInTank) {
             drawButton(left + ALLOY_BAR_X + 136, top + ALLOY_BAR_Y + 4, 100, 14,
                 I18n.format("gui.embosslimit.monitor_allow_one", selectedAlloy.resultLocalizedName),
@@ -294,14 +291,11 @@ public class GuiSearedMonitorController extends GuiContainer {
 
         // Bottom alloy info line
         List<SmelteryAlloyDetector.DetectedAlloy> alloys = getDetectedAlloys(smeltery);
-        if (alloys.isEmpty()) {
+        SmelteryAlloyDetector.DetectedAlloy selected = getSelectedAlloy(alloys);
+        if (selected == null) {
             this.fontRenderer.drawString(I18n.format("gui.embosslimit.monitor_no_alloys"),
                 ALLOY_BAR_X + 6, ALLOY_BAR_Y + 25, 0xFF889999);
         } else {
-            if (selectedAlloyIndex >= alloys.size()) {
-                selectedAlloyIndex = Math.max(0, alloys.size() - 1);
-            }
-            SmelteryAlloyDetector.DetectedAlloy selected = alloys.get(selectedAlloyIndex);
             String warnKey = tile.isAlloyGuardActive() && selected.readyInTank
                 ? "gui.embosslimit.monitor_alloy_held"
                 : "gui.embosslimit.monitor_alloy_warn";
@@ -327,36 +321,25 @@ public class GuiSearedMonitorController extends GuiContainer {
             return;
         }
 
-        List<FluidStack> fluids = getFluids(smeltery);
-        int start = fluidPage * FLUIDS_PER_PAGE;
-        for (int i = 0; i < FLUIDS_PER_PAGE && start + i < fluids.size(); i++) {
-            FluidStack fs = fluids.get(start + i);
-            if (fs == null || fs.getFluid() == null) continue;
-            int rx = this.guiLeft + FLUID_LIST_X + 1;
-            int ry = this.guiTop + FLUID_LIST_Y + 1 + i * FLUID_ROW_STEP;
-            if (isInRect(mouseX, mouseY, rx, ry, FLUID_ROW_W - 2, FLUID_ROW_H)) {
-                SmelteryFluidFormatter.Breakdown b = SmelteryFluidFormatter.analyze(
-                    fs.amount, SmelteryFluidFormatter.detectUnitKind(fs));
-                List<String> tip = new ArrayList<>();
-                tip.add(TextFormatting.GOLD + fs.getLocalizedName() + TextFormatting.GRAY + " (" + fs.amount + " mB)");
-                tip.add(TextFormatting.AQUA + SmelteryFluidFormatter.formatCompact(b));
-                if (b.hasBrokenRemainder()) {
-                    tip.add(TextFormatting.YELLOW + I18n.format("gui.embosslimit.monitor_remainder_tip", b.remainderMb));
-                    tip.add(TextFormatting.GOLD + I18n.format("gui.embosslimit.monitor_purge_hint", b.remainderMb));
-                }
-                tip.add(TextFormatting.GREEN + I18n.format("gui.embosslimit.monitor_click_pin"));
-                drawHoveringText(tip, mouseX, mouseY);
-                return;
+        FluidStack hoveredFluid = findFluidAt(getFluids(smeltery), mouseX, mouseY);
+        if (hoveredFluid != null) {
+            SmelteryFluidFormatter.Breakdown b = SmelteryFluidFormatter.analyze(
+                hoveredFluid.amount, SmelteryFluidFormatter.detectUnitKind(hoveredFluid));
+            List<String> tip = new ArrayList<>();
+            tip.add(TextFormatting.GOLD + hoveredFluid.getLocalizedName() + TextFormatting.GRAY + " (" + hoveredFluid.amount + " mB)");
+            tip.add(TextFormatting.AQUA + SmelteryFluidFormatter.formatCompact(b));
+            if (b.hasBrokenRemainder()) {
+                tip.add(TextFormatting.YELLOW + I18n.format("gui.embosslimit.monitor_remainder_tip", b.remainderMb));
+                tip.add(TextFormatting.GOLD + I18n.format("gui.embosslimit.monitor_purge_hint", b.remainderMb));
             }
+            tip.add(TextFormatting.GREEN + I18n.format("gui.embosslimit.monitor_click_pin"));
+            drawHoveringText(tip, mouseX, mouseY);
+            return;
         }
 
-        List<SmelteryAlloyDetector.DetectedAlloy> alloys = getDetectedAlloys(smeltery);
-        if (!alloys.isEmpty() && isInRect(mouseX, mouseY,
+        SmelteryAlloyDetector.DetectedAlloy selected = getSelectedAlloy(getDetectedAlloys(smeltery));
+        if (selected != null && isInRect(mouseX, mouseY,
                 this.guiLeft + ALLOY_BAR_X + 4, this.guiTop + ALLOY_BAR_Y + 22, ALLOY_BAR_W - 8, 22)) {
-            if (selectedAlloyIndex >= alloys.size()) {
-                selectedAlloyIndex = Math.max(0, alloys.size() - 1);
-            }
-            SmelteryAlloyDetector.DetectedAlloy selected = alloys.get(selectedAlloyIndex);
             String warnKey = tile.isAlloyGuardActive() && selected.readyInTank
                 ? "gui.embosslimit.monitor_alloy_held"
                 : "gui.embosslimit.monitor_alloy_warn";
@@ -378,20 +361,11 @@ public class GuiSearedMonitorController extends GuiContainer {
 
         // Shift + Right-Click on a fluid row purges broken remainder
         if (mouseButton == 1 && isShiftKeyDown()) {
-            int start = fluidPage * FLUIDS_PER_PAGE;
-            for (int i = 0; i < FLUIDS_PER_PAGE && start + i < fluids.size(); i++) {
-                FluidStack fs = fluids.get(start + i);
-                if (fs == null || fs.getFluid() == null) continue;
-                int rx = left + FLUID_LIST_X + 1;
-                int ry = top + FLUID_LIST_Y + 1 + i * FLUID_ROW_STEP;
-                if (isInRect(mouseX, mouseY, rx, ry, FLUID_ROW_W - 2, FLUID_ROW_H)) {
-                    if (SmelteryFluidFormatter.computePurgeableRemainder(fs) > 0) {
-                        ToggleTillingMessage.sendMonitorAction(tile.getPos(),
-                            ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_PURGE_REMAINDER,
-                            0, fs.getFluid().getName());
-                    }
-                    return;
-                }
+            FluidStack clickedFluid = findFluidAt(fluids, mouseX, mouseY);
+            if (clickedFluid != null && SmelteryFluidFormatter.computePurgeableRemainder(clickedFluid) > 0) {
+                ToggleTillingMessage.sendMonitorAction(tile.getPos(),
+                    ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_PURGE_REMAINDER,
+                    0, clickedFluid.getFluid().getName());
             }
             return;
         }
@@ -409,19 +383,13 @@ public class GuiSearedMonitorController extends GuiContainer {
         }
 
         // Fluid rows (pin/unpin)
-        int start = fluidPage * FLUIDS_PER_PAGE;
-        for (int i = 0; i < FLUIDS_PER_PAGE && start + i < fluids.size(); i++) {
-            FluidStack fs = fluids.get(start + i);
-            if (fs == null || fs.getFluid() == null) continue;
-            int rx = left + FLUID_LIST_X + 1;
-            int ry = top + FLUID_LIST_Y + 1 + i * FLUID_ROW_STEP;
-            if (isInRect(mouseX, mouseY, rx, ry, FLUID_ROW_W - 2, FLUID_ROW_H)) {
-                String name = fs.getFluid().getName();
-                String nextPin = name.equals(tile.getPinnedFluidName()) ? "" : name;
-                ToggleTillingMessage.sendMonitorAction(tile.getPos(),
-                    ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_SET_PIN, 0, nextPin);
-                return;
-            }
+        FluidStack clickedFluid = findFluidAt(fluids, mouseX, mouseY);
+        if (clickedFluid != null) {
+            String name = clickedFluid.getFluid().getName();
+            String nextPin = name.equals(tile.getPinnedFluidName()) ? "" : name;
+            ToggleTillingMessage.sendMonitorAction(tile.getPos(),
+                ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_SET_PIN, 0, nextPin);
+            return;
         }
 
         // Filter button
@@ -481,17 +449,37 @@ public class GuiSearedMonitorController extends GuiContainer {
             }
         }
 
-        if (!alloys.isEmpty()) {
-            if (selectedAlloyIndex >= alloys.size()) {
-                selectedAlloyIndex = Math.max(0, alloys.size() - 1);
-            }
-            SmelteryAlloyDetector.DetectedAlloy selected = alloys.get(selectedAlloyIndex);
-            if (tile.isAlloyGuardActive() && selected.readyInTank
-                    && isInRect(mouseX, mouseY, left + ALLOY_BAR_X + 136, top + ALLOY_BAR_Y + 4, 100, 14)) {
-                ToggleTillingMessage.sendMonitorAction(tile.getPos(),
-                    ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_ALLOW_ALLOY, 0, selected.resultFluidName);
+        SmelteryAlloyDetector.DetectedAlloy selected = getSelectedAlloy(alloys);
+        if (selected != null && tile.isAlloyGuardActive() && selected.readyInTank
+                && isInRect(mouseX, mouseY, left + ALLOY_BAR_X + 136, top + ALLOY_BAR_Y + 4, 100, 14)) {
+            ToggleTillingMessage.sendMonitorAction(tile.getPos(),
+                ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_ALLOW_ALLOY, 0, selected.resultFluidName);
+        }
+    }
+
+    private FluidStack findFluidAt(List<FluidStack> fluids, int mouseX, int mouseY) {
+        int start = fluidPage * FLUIDS_PER_PAGE;
+        for (int i = 0; i < FLUIDS_PER_PAGE && start + i < fluids.size(); i++) {
+            FluidStack fs = fluids.get(start + i);
+            if (fs == null || fs.getFluid() == null) continue;
+            int rx = this.guiLeft + FLUID_LIST_X + 1;
+            int ry = this.guiTop + FLUID_LIST_Y + 1 + i * FLUID_ROW_STEP;
+            if (isInRect(mouseX, mouseY, rx, ry, FLUID_ROW_W - 2, FLUID_ROW_H)) {
+                return fs;
             }
         }
+        return null;
+    }
+
+    private SmelteryAlloyDetector.DetectedAlloy getSelectedAlloy(List<SmelteryAlloyDetector.DetectedAlloy> alloys) {
+        if (alloys.isEmpty()) {
+            selectedAlloyIndex = 0;
+            return null;
+        }
+        if (selectedAlloyIndex >= alloys.size()) {
+            selectedAlloyIndex = alloys.size() - 1;
+        }
+        return alloys.get(selectedAlloyIndex);
     }
 
     private void drawButton(int x, int y, int w, int h, String label, boolean enabled, boolean active,

@@ -1,19 +1,52 @@
 package br.filipe.embosslimit.tconstruct;
 
+import com.google.common.collect.ImmutableList;
+import java.util.List;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Bootstrap;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import slimeknights.tconstruct.library.events.TinkerToolEvent;
+import slimeknights.tconstruct.library.materials.Material;
+import slimeknights.tconstruct.library.tools.IAoeTool;
+import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.utils.TagUtil;
-import slimeknights.tconstruct.tools.harvest.TinkerHarvestTools;
 import static org.junit.Assert.*;
 
 public class GearModifiersTest {
+    private static final class StubAoeTool extends ToolCore implements IAoeTool {
+        @Override
+        public float damagePotential() {
+            return 1.0F;
+        }
+
+        @Override
+        public double attackSpeed() {
+            return 1.0D;
+        }
+
+        @Override
+        public NBTTagCompound buildTag(List<Material> materials) {
+            return new NBTTagCompound();
+        }
+
+        @Override
+        public ImmutableList<BlockPos> getAOEBlocks(ItemStack stack, World world, EntityPlayer player, BlockPos origin) {
+            return ImmutableList.of();
+        }
+
+        @Override
+        public boolean isAoeHarvestTool() {
+            return true;
+        }
+    }
     @BeforeClass
     public static void setUp() {
         Bootstrap.register();
@@ -80,31 +113,41 @@ public class GearModifiersTest {
         assertEquals(ExcavationGear.MODE_LINE, ExcavationGear.cycleMode(tier2));
         assertEquals(ExcavationGear.MODE_AREA, ExcavationGear.cycleMode(tier2));
 
-        // Verify ExtraBlockBreak expansion on Pickaxe (1x1 -> 3x3) and Hammer (3x3 -> 5x5)
-        if (TinkerHarvestTools.pickaxe != null) {
-            ItemStack pick = new ItemStack(TinkerHarvestTools.pickaxe);
-            pick.setTagCompound(tier2.copy());
-            TinkerToolEvent.ExtraBlockBreak ev = new TinkerToolEvent.ExtraBlockBreak(
-                pick, null, Blocks.STONE.getDefaultState());
-            ev.width = 1;
-            ev.height = 1;
-            ev.depth = 1;
-            ExcavationGear.onExtraBlockBreak(ev);
-            assertEquals(3, ev.width);
-            assertEquals(3, ev.height);
-        }
-        if (TinkerHarvestTools.hammer != null) {
-            ItemStack hammer = new ItemStack(TinkerHarvestTools.hammer);
-            hammer.setTagCompound(tier2.copy());
-            TinkerToolEvent.ExtraBlockBreak ev = new TinkerToolEvent.ExtraBlockBreak(
-                hammer, null, Blocks.STONE.getDefaultState());
-            ev.width = 3;
-            ev.height = 3;
-            ev.depth = 1;
-            ExcavationGear.onExtraBlockBreak(ev);
-            assertEquals(5, ev.width);
-            assertEquals(5, ev.height);
-        }
+        // Verify ExtraBlockBreak expansion on 1x1 tool (1x1 -> 3x3) and 3x3 tool (3x3 -> 5x5)
+        StubAoeTool stubTool = new StubAoeTool();
+        ItemStack pickStack = new ItemStack(stubTool);
+        pickStack.setTagCompound(tier2.copy());
+        TinkerToolEvent.ExtraBlockBreak pickEvent = new TinkerToolEvent.ExtraBlockBreak(
+            pickStack, null, Blocks.STONE.getDefaultState());
+        pickEvent.width = 1;
+        pickEvent.height = 1;
+        pickEvent.depth = 1;
+        ExcavationGear.onExtraBlockBreak(pickEvent);
+        assertEquals(3, pickEvent.width);
+        assertEquals(3, pickEvent.height);
+
+        ItemStack hammerStack = new ItemStack(stubTool);
+        hammerStack.setTagCompound(tier2.copy());
+        TinkerToolEvent.ExtraBlockBreak hammerEvent = new TinkerToolEvent.ExtraBlockBreak(
+            hammerStack, null, Blocks.STONE.getDefaultState());
+        hammerEvent.width = 3;
+        hammerEvent.height = 3;
+        hammerEvent.depth = 1;
+        ExcavationGear.onExtraBlockBreak(hammerEvent);
+        assertEquals(5, hammerEvent.width);
+        assertEquals(5, hammerEvent.height);
+
+        // Tier I (LINE mode) expands width only: 1x1 -> 3x1
+        ItemStack lineStack = new ItemStack(stubTool);
+        lineStack.setTagCompound(tier1.copy());
+        TinkerToolEvent.ExtraBlockBreak lineEvent = new TinkerToolEvent.ExtraBlockBreak(
+            lineStack, null, Blocks.STONE.getDefaultState());
+        lineEvent.width = 1;
+        lineEvent.height = 1;
+        lineEvent.depth = 1;
+        ExcavationGear.onExtraBlockBreak(lineEvent);
+        assertEquals(3, lineEvent.width);
+        assertEquals(1, lineEvent.height);
 
         // Removing Tier II clamps MODE_AREA down to MODE_LINE
         NBTTagCompound removalTag = withModifiers(ExcavationGear.TIER_1_ID, ExcavationGear.TIER_2_ID);

@@ -89,6 +89,14 @@ public final class ExcavationGear {
         return ItemStack.EMPTY;
     }
 
+    public static void applyAreaBonus(TinkerToolEvent.ExtraBlockBreak event, NBTTagCompound root) {
+        if (event == null || root == null) {
+            return;
+        }
+        event.width += getWidthBonus(root);
+        event.height += getHeightBonus(root);
+    }
+
     @SubscribeEvent
     public static void onExtraBlockBreak(TinkerToolEvent.ExtraBlockBreak event) {
         if (event == null || event.itemStack == null
@@ -96,8 +104,6 @@ public final class ExcavationGear {
                 || ToolHelper.isBroken(event.itemStack)) {
             return;
         }
-        NBTTagCompound root = event.itemStack.getTagCompound();
-        event.width += getWidthBonus(root);
-        event.height += getHeightBonus(root);
+        applyAreaBonus(event, event.itemStack.getTagCompound());
     }
 }

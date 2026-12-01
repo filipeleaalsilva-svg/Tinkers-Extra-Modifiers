@@ -121,8 +121,6 @@ public class SmelteryMonitorTest {
     @Test
     public void testPurgeFluidRemainderAndCancelBatch() {
         // Test purgeFluidRemainder directly on a ControlledSmelteryTank without world/parent
-        Fluid lava = FluidRegistry.LAVA;
-        // Simulate a metal-like fluid name using lava? Note lava is BUCKET, so let's register/use a custom Fluid for metal test
         Fluid metalFluid = new Fluid("molten_test_metal", new net.minecraft.util.ResourceLocation("tconstruct:blocks/fluids/molten_metal"),
             new net.minecraft.util.ResourceLocation("tconstruct:blocks/fluids/molten_metal_flow"));
         FluidRegistry.registerFluid(metalFluid);

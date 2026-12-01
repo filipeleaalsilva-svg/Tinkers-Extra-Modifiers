@@ -11,7 +11,7 @@ public final class ModReachGearTier2 extends ToolModifier {
         super(ReachGear.TIER_2_ID, 0x26E6A6);
         addItem(EmbossLimitItems.REACH_GEAR_2);
         addAspects(
-            new TierRequirementAspect(ReachGear.TIER_1_ID, "gui.embosslimit.requires_reach_1"),
+            new TierRequirementAspect(ReachGear.TIER_1_ID),
             new ModifierAspect.SingleAspect(this),
             new ModifierAspect.DataAspect(this),
             ModifierAspect.freeModifier);
