@@ -85,7 +85,8 @@ tasks.register('verifyAssets') {
                 throw new GradleException("$item texture has no transparent pixels")
         }
         ['modifier_removal_bench_top', 'modifier_removal_bench_side', 'modifier_removal_bench_bottom',
-         'seared_redstone_controller', 'seared_redstone_controller_active'].each { block ->
+         'seared_redstone_controller', 'seared_redstone_controller_active',
+         'seared_monitor_front_off', 'seared_monitor_front_on', 'seared_monitor_side', 'seared_monitor_top'].each { block ->
             def png = javax.imageio.ImageIO.read(file("src/main/resources/assets/embosslimit/textures/blocks/${block}.png"))
             if (png == null || png.width != 16 || png.height != 16)
                 throw new GradleException("Invalid $block texture: expected 16x16")

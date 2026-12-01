@@ -2,9 +2,10 @@
   {
     "modid": "embosslimit",
     "name": "Tinkers' Extra Modifiers",
-    "description": "Progressive embossment capacity, toggleable Pickaxe Tiller, Ender Traveler (Blink & Travel Anchors), Mining Magnet, and Modifier Removal Bench for Tinkers' Construct tools.",
+    "description": "Progressive embossment capacity (up to 3), Duality Harmony Gem (Silk Touch / Fortune toggle), Pickaxe Tiller, Mining Magnet, Ender Traveler, Modifier Removal Bench, Smeltery Monitor & Redstone Controllers, and 100% tool part recycling for Tinkers' Antique.",
     "version": "${version}",
     "mcversion": "1.12.2",
+    "url": "https://github.com/filipeleaalsilva-svg/Tinkers-Extra-Modifiers",
     "authorList": ["Filipe"],
     "dependencies": ["mantle", "tconstruct"]
   }

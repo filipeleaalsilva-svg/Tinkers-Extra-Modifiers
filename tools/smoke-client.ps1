@@ -13,7 +13,7 @@ foreach ($name in @('Mantle-1.12-1.3.3.55.jar','TinkersAntique-1.12.2-2.13.0.209
         'tconevo-1.12.2-1.1.7.jar','libnine-1.12.2-1.2.2.jar','+Fugue-0.24.4.jar','Scalar Legacy-1.0.1.jar')) {
     Copy-Item -LiteralPath "$serverRoot\mods\$name" -Destination "$testRoot\mods"
 }
-Copy-Item -LiteralPath "$project\build\libs\EmbossLimit-0.1.0.jar","$project\build\libs\EmbossLimit-0.1.0-runtime-tests.jar" -Destination "$testRoot\mods"
+Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.1.0.jar","$project\build\libs\TinkersExtraModifiers-0.1.0-runtime-tests.jar" -Destination "$testRoot\mods"
 Copy-Item -LiteralPath "$serverRoot\config\tconmodmod.cfg","$serverRoot\config\fugue.cfg" -Destination "$testRoot\config"
 $classpath = [Collections.Generic.List[string]]::new()
 foreach ($metadataName in @('net.minecraftforge.json','org.lwjgl3.json','net.minecraft.json')) {

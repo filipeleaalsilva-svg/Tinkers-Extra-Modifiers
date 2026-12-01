@@ -6,14 +6,14 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = Split-Path $PSScriptRoot -Parent
 if (-not $JarPath) { $JarPath = Join-Path $project 'build\libs\TinkersExtraModifiers-0.1.0.jar' }
-if (-not $ReportPath) { $ReportPath = Join-Path $project 'docs\javap' }
+if (-not $ReportPath) { $ReportPath = Join-Path $project 'build\reports\javap' }
 $JarPath = (Resolve-Path -LiteralPath $JarPath).ProviderPath
 New-Item -ItemType Directory -Force -Path $ReportPath | Out-Null
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::OpenRead($JarPath)
 try {
     $names = @($zip.Entries | ForEach-Object FullName)
-    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet')) {
+    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet','silk_fortune_harmony')) {
         foreach ($resource in @("assets/embosslimit/models/item/$item.json",
                 "assets/embosslimit/textures/items/$item.png",
                 "assets/embosslimit/recipes/$item.json")) {
@@ -27,7 +27,23 @@ try {
             'assets/embosslimit/recipes/modifier_removal_bench.json',
             'assets/embosslimit/textures/blocks/modifier_removal_bench_top.png',
             'assets/embosslimit/textures/blocks/modifier_removal_bench_side.png',
-            'assets/embosslimit/textures/blocks/modifier_removal_bench_bottom.png')) {
+            'assets/embosslimit/textures/blocks/modifier_removal_bench_bottom.png',
+            'assets/embosslimit/blockstates/seared_redstone_controller.json',
+            'assets/embosslimit/models/block/seared_redstone_controller.json',
+            'assets/embosslimit/models/block/seared_redstone_controller_powered.json',
+            'assets/embosslimit/models/item/seared_redstone_controller.json',
+            'assets/embosslimit/recipes/seared_redstone_controller.json',
+            'assets/embosslimit/textures/blocks/seared_redstone_controller.png',
+            'assets/embosslimit/textures/blocks/seared_redstone_controller_active.png',
+            'assets/embosslimit/blockstates/seared_monitor_controller.json',
+            'assets/embosslimit/models/block/seared_monitor_controller.json',
+            'assets/embosslimit/models/block/seared_monitor_controller_active.json',
+            'assets/embosslimit/models/item/seared_monitor_controller.json',
+            'assets/embosslimit/recipes/seared_monitor_controller.json',
+            'assets/embosslimit/textures/blocks/seared_monitor_front_off.png',
+            'assets/embosslimit/textures/blocks/seared_monitor_front_on.png',
+            'assets/embosslimit/textures/blocks/seared_monitor_side.png',
+            'assets/embosslimit/textures/blocks/seared_monitor_top.png')) {
         if ($resource -notin $names) { throw "Missing resource: $resource" }
     }
     foreach ($entry in $zip.Entries | Where-Object FullName -Like '*.class') {
