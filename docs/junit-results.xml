@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.filipe.embosslimit.tconstruct.EmbossmentCapacityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-14T11:23:15.949Z" hostname="DESKTOP-QOJVOOH" time="3.906">
-  <properties/>
-  <testcase name="tiersMustFormAValidChain" classname="br.filipe.embosslimit.tconstruct.EmbossmentCapacityTest" time="3.899"/>
-  <testcase name="countsModifierEntriesInsteadOfTraitsOrBaseModifiers" classname="br.filipe.embosslimit.tconstruct.EmbossmentCapacityTest" time="0.001"/>
-  <testcase name="legacyDataIsNotClampedOrChanged" classname="br.filipe.embosslimit.tconstruct.EmbossmentCapacityTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

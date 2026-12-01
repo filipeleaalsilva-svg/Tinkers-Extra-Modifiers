@@ -3,9 +3,21 @@
 .gradle-home/
 build/
 run/
+dist/
+logs/
+texture/
+
+# Binaries and archives (keep Gradle Wrapper JAR)
 *.jar
-libs/*.jar
-dist/*.jar
-curseforge/*.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.zip
 *.log
+*.sha256
+!docs/DEPENDENCIES.sha256
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
