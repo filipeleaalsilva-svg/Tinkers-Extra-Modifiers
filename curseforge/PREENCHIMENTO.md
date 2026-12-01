@@ -9,6 +9,7 @@ Status: pacote completo e verificado para a versão **0.1.0** (`TinkersExtraModi
 | Campo | Valor preparado (pronto para copiar) |
 | --- | --- |
 | **Name** | `Tinkers' Extra Modifiers` |
+| **Author** | `Kashmir` |
 | **Summary** | `Progressive embossment capacity, Reach & Excavation Gears, toggleable utility modifiers, endgame Aetherullyn alloy, modifier removal bench, and Smeltery automation for Tinkers' Antique.` |
 | **Class** | `Mods` |
 | **Main category** | `Addons` |
@@ -27,8 +28,8 @@ Status: pacote completo e verificado para a versão **0.1.0** (`TinkersExtraModi
 ## Verificação do Artefato (`0.1.0`)
 
 - **Arquivo:** `build/libs/TinkersExtraModifiers-0.1.0.jar`
-- **Tamanho:** `198.200` bytes
-- **SHA-256:** `dd75939460defe25365c719a9d1047469a86fb63e31b3187c50e859080f25a36`
+- **Tamanho:** `197.733` bytes
+- **SHA-256:** `48a4909d15e0134af17d410cc60fb8dd62fbd04299fdfc3abe0416b406144849`
 - **Bytecode:** Java 8 (`major 52`), validado com `.\gradlew.bat build` e `.\tools\verify-artifact.ps1`.
 
 ## Relações de Projeto
@@ -43,7 +44,7 @@ Status: pacote completo e verificado para a versão **0.1.0** (`TinkersExtraModi
 - [x] Banner de galeria `1280×720` gerado em `curseforge/gallery-showcase.png`
 - [x] Descrição em inglês atualizada em `curseforge/DESCRIPTION.md`
 - [x] Changelog em inglês atualizado em `curseforge/CHANGELOG.md`
-- [x] JAR de release compilado, testado e verificado (`198.200` bytes)
+- [x] JAR de release compilado, testado e verificado (`197.733` bytes)
 - [ ] Subir `TinkersExtraModifiers-0.1.0.jar`, configurar dependências (`1242239` e `74924`) e publicar o projeto no painel do CurseForge
 
 > **Importante:** Envie apenas `build/libs/TinkersExtraModifiers-0.1.0.jar`. Nunca envie `-dev.jar`, `-sources.jar`, `-runtime-tests.jar` ou o ZIP do código-fonte como arquivo principal.
