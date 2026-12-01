@@ -56,17 +56,13 @@
 - [ ] Salvar, recarregar o mundo e confirmar que o modo e os encantamentos permanecem corretos.
 - [ ] Confirmar que ferramentas sem a gema continuam sujeitas às regras normais de Squeaky/Luck.
 
-## 6. Seared Faucet com sinal contínuo
+## 6. Coordenação de Vazamento (Lotes e Auto Pour do Monitor)
 
-- [ ] Preparar uma mesa ou bacia com destino inicialmente vazio.
-- [ ] Manter a alavanca ligada; o vazamento deve iniciar sem novo pulso.
-- [ ] Esvaziar a mesa/bacia mantendo o sinal; o vazamento deve retomar automaticamente.
-- [ ] Repetir com um tanque inicialmente vazio e destino inicialmente cheio.
-- [ ] Aplicar um pulso curto e confirmar que o acionamento manual continua funcionando.
-- [ ] Cortar o sinal durante o vazamento; novas retiradas devem parar.
-- [ ] Confirmar que o fluido já retirado chega ao destino sem perda ou duplicação.
-- [ ] Testar Auto Pour do monitor com a torneira sem sinal.
-- [ ] Testar duas torneiras simultaneamente e confirmar que não há varredura/duplicação indevida.
+- [ ] Preparar duas ou mais torneiras (`TileFaucet`) sobre mesas/bacias conectadas à Smeltery.
+- [ ] Testar os botões de lote `1x`, `4x` e `Max` no Monitor; confirmar reserva de fluido em trânsito sem deixar moldes incompletos.
+- [ ] Ativar o **Auto Pour** e alternar o filtro entre `Ambos`, `Mesas` e `Bacias`; confirmar que apenas os alvos selecionados recebem vazamento automático.
+- [ ] Fixar (*Pin*) um fluido específico e confirmar que o vazamento prioriza o fluido fixado sem perda ou duplicação.
+- [ ] Testar o acionamento manual/redstone nativo de uma torneira com o Auto Pour desligado.
 
 ## Resultado
 

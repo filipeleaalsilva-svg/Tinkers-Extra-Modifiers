@@ -1,72 +1,202 @@
-# Tinker's Extra Modifiers 0.1.0
+# Tinkers' Extra Modifiers
 
-Addon para Minecraft 1.12.2 e Tinkers’ Antique que amplia as ferramentas e a automação da Smeltery sem substituir o sistema de modificadores do Tinkers’ Construct.
+![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=for-the-badge)
+![Forge 14.23.5.2864](https://img.shields.io/badge/Forge-14.23.5.2864-DF6D1B?style=for-the-badge)
+![Tinkers' Antique 2.13.0.209](https://img.shields.io/badge/Tinkers'_Antique-2.13.0.209-9A4DFF?style=for-the-badge)
+![Java 8 Bytecode | Cleanroom JDK 25](https://img.shields.io/badge/Bytecode-Java_8_%7C_Cleanroom_JDK_25-3B82F6?style=for-the-badge)
+![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)
 
-## Objetivo
+Addon para **Minecraft 1.12.2** e **Tinkers' Antique** que amplia a personalização de ferramentas, a manutenção de modificadores e a automação da **Smeltery** sem substituir o sistema nativo de slots do Tinkers' Construct e sem uso de Mixins ou ASM.
 
-O addon adiciona novos modificadores, utilidades para ferramentas, controladores de Smeltery e uma bancada para manutenção. A proposta é oferecer mais possibilidades de automação e personalização mantendo a progressão, os slots e as receitas do Tinkers.
+> 🇧🇷 **Português** | 🇺🇸 [English Overview (CurseForge)](curseforge/DESCRIPTION.md)
 
-## Itens, blocos e funções
+---
 
-- **Embossment Expander I**: aumenta o limite de embossments da ferramenta para dois.
-- **Embossment Expander II**: aumenta o limite para três e exige o Expander I.
-- **Duality Harmony Gem**: alterna entre Fortuna e Toque Suave em ferramentas compatíveis, preservando o nível real de Fortuna. Também trata Squeaky como fonte de Toque Suave I.
-- **Pickaxe Tiller**: permite alternar a função de preparar terra com a picareta.
-- **Mining Magnet**: atrai itens próximos enquanto estiver ativo.
-- **Ender Traveler**: oferece viagem entre pontos configurados e teleporte de retorno.
-- **Modifier Removal Bench**: remove modificadores selecionados de uma ferramenta e devolve o slot correspondente.
-- **Seared Smeltery Monitor Controller**: acompanha a Smeltery, controla filtros, proteção de ligas, fluido fixado, Auto Pour e lotes de vazamento.
-- **Seared Redstone Controller**: ativa ou desativa a Smeltery conforme sinal de redstone, com modo invertido.
-- **Seared Faucet**: mantém o vazamento enquanto houver sinal contínuo, retomando quando a mesa ou bacia voltar a aceitar fluido.
-- **Reciclagem de peças fundidas**: receitas registradas pelo addon devolvem o custo integral da peça em fluido, sem a perda anterior de 2%.
+## Índice
 
-Os itens funcionam apenas em ferramentas elegíveis do Tinkers’ Construct. Armaduras não são alteradas.
+- [Destaques e Filosofia](#-destaques-e-filosofia)
+- [Modificadores de Ferramentas](#-modificadores-de-ferramentas)
+  - [Progressão de Embossments](#progressão-de-embossments)
+  - [Modificadores Utilitários](#modificadores-utilitários)
+- [Oficina e Automação da Smeltery](#-oficina-e-automação-da-smeltery)
+- [Atalhos e Controles](#-atalhos-e-controles)
+- [Receitas de Crafting](#-receitas-de-crafting)
+- [Requisitos, Instalação e Compatibilidade](#-requisitos-instalação-e-compatibilidade)
+- [Desenvolvimento, Build e Testes](#-desenvolvimento-build-e-testes)
+- [Documentação Técnica e Licença](#-documentação-técnica-e-licença)
 
-Addon para Minecraft 1.12.2 e Tinkers Antique. Toda ferramenta elegível pode receber um embossment gratuitamente. O Expansor I aumenta a capacidade para dois; o Expansor II aumenta para três e exige o I instalado anteriormente. Cada expansor custa um slot normal de modificador. O addon não modifica armaduras.
+---
 
-O tooltip das ferramentas mostra `Embossments: usados/limite`, em dourado quando a capacidade está cheia ou excedida. O livro do Tinkers inclui a seção **EmbossLimit**, com progressão, custos e receitas dos expansores em português e inglês.
+## Destaques e Filosofia
 
-Texturas ativas: **cristal rúnico**, com cristal ciano no Tier I e dois cristais violetas no Tier II. São PNGs transparentes de 16×16 pixels, selecionados de `texture/ideas/02_cristal`. As texturas de entrada anteriores continuam preservadas na raiz de `texture`.
+- **Integração Nativa sem Mixins/ASM:** Todas as extensões operam diretamente sobre as APIs do Forge, Mantle e Tinkers' Antique.
+- **Equilíbrio Preservado:** Cada upgrade de capacidade ou utilidade consome **1 slot livre de modificador** pelo mecanismo nativo do Tinkers.
+- **Segurança para Mundos Existentes:** Ferramentas legadas mantêm todos os seus *embossments*, *traits* e materiais intactos, mesmo que já ultrapassem o novo teto.
+- **Localização Completa:** Suporte nativo em **Português (PT-BR)** e **Inglês (EN-US)**, incluindo página dedicada no livro *Materials and You*.
 
-## Instalação
+---
 
-Use uma cópia do mundo para o primeiro teste. Instale **somente `EmbossLimit-0.1.0.jar`** da pasta `build/libs` no cliente e servidor. Não instale arquivos `-dev`, `-sources` ou `-runtime-tests`.
+## Modificadores de Ferramentas
 
-Dependências auditadas: Minecraft 1.12.2, Forge 14.23.5.2864, Mantle **1.12-1.3.3.55** e Tinkers Antique **1.12.2-2.13.0.209**. As versões declaradas de Mantle e Tinkers são verificadas exatamente. O ambiente alvo usa Cleanroom 0.6.11-alpha, Relauncher 1.1.4 e Java 25. TMM 1.0.5 deve manter:
+### Progressão de Embossments
+
+Substitui o limite fixo de 1 *embossment* por uma progressão de até **3 *embossments*** por ferramenta (`ToolCore`: ferramentas, armas, arcos e projéteis). **Armaduras não são alteradas.**
+
+| Upgrades Instalados | Capacidade Máxima | Custo em Slots |
+| --- | :---: | :---: |
+| Nenhum | **1** | 0 slots |
+| **Embossment Expander I** | **2** | 1 slot |
+| **Embossment Expander I + II** | **3** | 2 slots no total |
+
+- Aplique na **Tool Station** ou **Tool Forge** em operações separadas (**Expander II** exige o **Expander I** instalado previamente).
+- O tooltip da ferramenta exibe `Embossments: usados/limite` (em dourado quando o limite é atingido ou excedido).
+- Ferramentas antigas com 4+ *embossments* não são modificadas ao carregar o mundo, mas não aceitam novos *embossments* acima da capacidade autorizada.
+
+![Receitas dos Expansores](docs/crafting-recipes.png)
+
+### Modificadores Utilitários
+
+Todos os modificadores abaixo são de **aplicação única** e custam **1 slot livre de modificador**:
+
+| Item / Modificador | Elegibilidade | Funcionamento |
+| --- | --- | --- |
+| **Gema da Harmonia (Dualidade)**<br>(`silk_fortune_harmony`) | Qualquer `ToolCore` | Permite combinar **Fortuna / Sorte** (preservando o nível real I–III) e **Toque Suave** (via *Silky Jewel* ou trait *Squeaky*) na mesma ferramenta, alternando via atalho. |
+| **Adaptador de Arado para Picareta**<br>(`pickaxe_tiller`) | Apenas **Picaretas** do Tinkers | Quando ativado pelo atalho, permite arar terra `1×1` com clique direito, consumindo `1` de durabilidade. |
+| **Núcleo Magnético**<br>(`magnet`) | Qualquer `ToolCore` | Quando ativado pelo atalho e com a ferramenta em mãos, coleta drops minerados diretamente e atrai itens e XP em um raio de `6` blocos. |
+| **Núcleo de Viagem (Ender Traveler)**<br>(`ender_traveler`) | Qualquer `ToolCore` | Destaca *Travel Anchors* e *TelePads* do **Ender IO** em até `64` blocos e teleporta para o alvo mirado com `Shift + Clique Direito` (`5` de durabilidade, recarga de `0,5s`). |
+
+---
+
+## Oficina e Automação da Smeltery
+
+- **Bancada Removedora de Modificadores** (`modifier_removal_bench`):
+  - Bloco de oficina com interface paginada para remover qualquer modificador escolhido de uma ferramenta elegível.
+  - Custa **1× Estrela do Nether** por remoção e **devolve os slots de modificador** correspondentes ao item.
+- **Monitor Controlador da Fundição** (`seared_monitor_controller`):
+  - Bloco integrado à parede da Smeltery com textura em **Seared Brick** alinhada ao visual nativo da forja.
+  - **Telemetria em Tempo Real:** Exibe temperatura e combustível ativo da forja.
+  - **Lista Paginada & Pin:** Clique em qualquer fluido do tanque para fixá-lo na saída dos Drains.
+  - **Alloy Guard:** Bloqueia a formação acidental de ligas metálicas na Smeltery, com botão para liberar lotes específicos sob demanda.
+  - **Vazamento Coordenado:** Filtro de destino (`Ambos` / `Mesas` / `Bacias`), lotes pontuais (`1x`, `4x`, `Max`) e **Auto Pour** contínuo com reserva de fluido em trânsito entre múltiplas Faucets.
+- **Controlador de Redstone Selado** (`seared_redstone_controller`):
+  - Válido em paredes de **Smeltery** e **Tinker Tank**.
+  - Desativa a estrutura ao receber sinal de redstone (clique direito alterna entre modo normal e **invertido**).
+- **Reciclagem Integral de Peças (100%)**:
+  - Registra receitas de fusão na Smeltery para peças do Tinkers devolvendo **100%** do custo definido em `IToolPart.getCost()`, sem sobrescrever receitas já registradas por outros mods.
+
+---
+
+## Atalhos e Controles
+
+| Tecla Padrão | Ação |
+| :---: | --- |
+| `V` | Alternar **Arado da Picareta** (*Pickaxe Tiller*) |
+| `M` | Alternar **Ímã de Mineração** (*Mining Magnet*) |
+| `G` | Alternar **Fortuna / Toque Suave** (*Gema da Harmonia*) |
+
+*(Todos os atalhos podem ser reconfigurados no menu de Controles do Minecraft, na categoria **Tinkers' Extra Modifiers**.)*
+
+---
+
+## Receitas de Crafting
+
+<details>
+<summary><strong>Ver todas as receitas 3×3 (forge:ore_shaped)</strong></summary>
+
+| Item / Bloco | Padrão 3×3 | Ingredientes |
+| --- | --- | --- |
+| **Expansor de Embossment I** | `GCG` / `ADA` / `MMM` | 2× Bloco de Ouro, 1× Bloco de Cobalto, 2× Bloco de Ardite, 1× Bloco de Diamante, 3× Bloco de Manyullyn |
+| **Expansor de Embossment II** | `MDM` / `GNG` / `MDM` | 4× Bloco de Manyullyn, 2× Bloco de Diamante, 2× Bloco de Ouro, 1× Estrela do Nether |
+| **Gema da Harmonia (Dualidade)** | `LGL` / `EDE` / `LGL` | 4× Lápis-Lazúli, 2× Barra de Ouro, 2× Esmeralda, 1× Diamante |
+| **Adaptador de Arado para Picareta** | `GEG` / `EKE` / `GEG` | 4× Barra de Ouro, 4× Esmeralda, 1× Cabeça de Kama do Tinkers (`tconstruct:kama_head`) |
+| **Núcleo Magnético** | `RIR` / `IGI` / `LIL` | 2× Redstone, 4× Barra de Ferro, 1× Barra de Ouro, 2× Lápis-Lazúli |
+| **Núcleo de Viagem (Ender Traveler)** | `PEP` / `EYE` / `PEP` | 4× Pérola do Ender, 4× Esmeralda, 1× Olho do Ender |
+| **Bancada Removedora de Modificadores** | `GGG` / `DCD` / `OOO` | 3× Barra de Ouro, 2× Diamante, 1× Bancada de Trabalho, 3× Obsidiana |
+| **Monitor Controlador da Fundição** | `BSB` / `GCG` / `BQB` | 4× Tijolo Selado (`ingotBrickSeared`), 1× Vidro Selado, 2× Barra de Ouro, 1× Comparador de Redstone, 1× Quartzo do Nether |
+| **Controlador de Redstone Selado** | `.B.` / `RTR` / `.B.` | 2× Tijolo Selado (`ingotBrickSeared`), 2× Redstone, 1× Tocha de Redstone |
+
+</details>
+
+---
+
+## Requisitos, Instalação e Compatibilidade
+
+### Ambiente Obrigatório
+
+- **Minecraft:** `1.12.2`
+- **Minecraft Forge:** `14.23.5.2864`+
+- **Mantle:** `1.12-1.3.3.55`
+- **Tinkers' Antique:** `1.12.2-2.13.0.209`
+
+### Instalação
+
+1. Faça backup do seu mundo antes do primeiro teste.
+2. Instale **`TinkersExtraModifiers-0.1.0.jar`** na pasta `mods/` do **cliente** e do **servidor**.
+3. **Nunca** instale os arquivos `-dev.jar`, `-sources.jar` ou `-runtime-tests.jar` em mundos de produção.
+
+### Compatibilidade
+
+- **Ender IO** *(opcional)*: necessário apenas para detectar e teleportar até *Travel Anchors* e *TelePads* com o **Ender Traveler**.
+- **Tinkers' Modifier Modifier (TMM 1.0.5)**: compatível; mantenha desativado o modo ilimitado em `config/tconmodmod.cfg`:
+  ```text
+  B:globalUnlimitedEmboss=false
+  B:globalUnlimitedEmbossConArm=false
+  ```
+- **Tinkers' Evolution (`1.1.7`)** e **Antique Armory (`1.3.0`)**: testados em conjunto no ambiente alvo (**Cleanroom 0.6.11-alpha + Java 25**).
+
+---
+
+## Desenvolvimento, Build e Testes
+
+### Estrutura do Repositório
 
 ```text
-B:globalUnlimitedEmboss=false
-B:globalUnlimitedEmbossConArm=false
+├── curseforge/        # Descrição, changelog e guia de publicação no CurseForge
+├── docs/              # Documentação técnica, checklist in-game e evidências
+├── gradle/wrapper/    # Gradle Wrapper fixado (9.7.0)
+├── libs/              # JARs auditados de terceiros (não versionados; hashes em docs/DEPENDENCIES.sha256)
+├── src/
+│   ├── main/          # Código-fonte do mod (Java 8) e recursos/assets
+│   ├── test/          # Testes unitários JUnit
+│   └── runtimeTest/   # Suíte opcional de integração in-game (não empacotada no JAR final)
+├── tools/             # Scripts PowerShell de build, verificação de artefato e smoke tests
+├── build.gradle       # Configuração RetroFuturaGradle 2.0.3 + tarefas verifyAssets / verifyBytecode
+├── CHANGELOG.md       # Histórico de versões do projeto
+└── README.md
 ```
 
-O addon funciona pela API do Tinkers e não referencia classes do TMM. A presença do TMM não é uma dependência de código. Configurações que removam o aspect original ou outros addons que o substituam são incompatíveis e produzem um erro de inicialização explicativo.
+### Dependências para Compilar
 
-Na Tool Station/Tool Forge, aplique o Expansor I e depois, em outra operação, o II. Tentar aplicar os mesmos upgrades novamente não funciona. Ferramentas antigas não são migradas: seus embossments, traits e materiais são preservados, mesmo se excederem três. Elas só recebem outro embossment se estiverem abaixo da capacidade autorizada pelos Expanders.
-
-| Item | Receita 3×3 mais difícil |
-| --- | --- |
-| Expansor I | Padrão `GCG/ADA/MMM`: 2 blocos de ouro, 1 de cobalto, 2 de ardite, 1 de diamante e 3 de manyullyn |
-| Expansor II | Padrão `MDM/GNG/MDM`: 4 blocos de manyullyn, 2 de diamante, 2 de ouro e 1 Estrela do Nether |
-
-G = bloco de ouro; C = bloco de cobalto; A = bloco de ardite; D = bloco de diamante; M = bloco de manyullyn; N = Estrela do Nether. Cada receita produz um expansor.
-
-## Compilar
-
-O wrapper fixa Gradle 9.7.0 e seu SHA-256. Execute o Gradle com JDK 25; a toolchain Java 8 compila o addon para major 52. O primeiro build precisa de acesso aos repositórios e pode baixar toolchains auxiliares.
-
-Coloque em `libs` os JARs auditados (não redistribuídos no código-fonte):
+Coloque os 4 JARs auditados em `libs/` (os hashes SHA-256 esperados estão documentados em [`docs/DEPENDENCIES.sha256`](docs/DEPENDENCIES.sha256) e são validados automaticamente pela tarefa `:verifyDependencies`):
 
 - `forge-1.12.2-14.23.5.2864-universal.jar`
 - `Mantle-1.12-1.3.3.55.jar`
 - `TinkersAntique-1.12.2-2.13.0.209.jar`
 - `tconmodmod-1.12.2-1.0.5.jar`
 
-Com `JAVA_HOME` configurado:
+### Comandos
 
 ```powershell
-.\gradlew.bat --gradle-user-home .gradle-home clean build
+# Compilar, rodar testes JUnit, verificar texturas 16x16 e bytecode Java 8 (major 52)
+.\gradlew.bat --gradle-user-home .gradle-home clean build --console=plain
+
+# Apenas verificações (testes + assets + bytecode)
+.\gradlew.bat --gradle-user-home .gradle-home check --console=plain
+
+# Suíte completa (build + verificação de artefato + smoke test Cleanroom/Java 25)
+.\tools\test-all.ps1 -JavaHome "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"
 ```
 
-Alternativamente, `tools/build.ps1 -JavaHome <JDK> -ModsPath <mods> -ForgeJar <universal>` copia as dependências fornecidas, compila e gera também o addon separado de testes. O build verifica os hashes das dependências, texturas e bytecode. O artefato distribuível é `build/libs/EmbossLimit-0.1.0.jar`, já reobfuscado.
+O artefato final reobfuscado é gerado em `build/libs/TinkersExtraModifiers-0.1.0.jar`.
 
-Veja [documentação técnica](docs/TECNICO.md) e [checklist de validação](docs/VALIDACAO.md) para limitações e evidências.
+---
+
+## Documentação Técnica e Licença
+
+- [Changelog completo (`CHANGELOG.md`)](CHANGELOG.md)
+- [Documentação Técnica (`docs/TECNICO.md`)](docs/TECNICO.md)
+- [Relatório de Validação (`docs/VALIDACAO.md`)](docs/VALIDACAO.md)
+- [Checklist de Testes In-Game (`docs/CHECKLIST.md`)](docs/CHECKLIST.md)
+- [Histórico do Planejamento Inicial (`docs/HISTORICO_PLANEJAMENTO.md`)](docs/HISTORICO_PLANEJAMENTO.md)
+
+Distribuído sob a **[Licença MIT](LICENSE)**.

@@ -24,13 +24,13 @@ Para compilar o addon contra a API alvo, `remapForgeApi` remapeia o **JAR univer
 
 Não use `runClient`/`runServer` do RFG como prova da versão 2864. Não distribua o JAR universal remapeado nem os JARs de terceiros junto com o addon.
 
-A tarefa fornecida por `tools/verify-classpath.init.gradle` verifica a precedência da API 2864 e salva a ordem efetiva em `docs/CLASSPATH.txt`. O resultado desta execução está em `docs/classpath-check.log`.
+A tarefa fornecida por `tools/verify-classpath.init.gradle` verifica a precedência da API 2864 e salva a ordem efetiva em `build/reports/CLASSPATH.txt`.
 
 Gradle roda em JDK moderno; `main` usa toolchain Azul Java 8. Todas as classes próprias são verificadas como major 52. As tarefas de arquivo desativam timestamps variáveis e fixam a ordem das entradas. A compilação offline não é garantida: o RFG consulta recursos mesmo com caches locais.
 
 ## Assinaturas auditadas
 
-Os relatórios em `docs/javap` registram `javap -p -c -s -verbose` das classes do JAR distribuível. Os registros Forge usam:
+`tools/verify-artifact.ps1` gera relatórios `javap -p -c -s -verbose` das classes do JAR distribuível em `build/reports/javap/`. Os registros Forge usam:
 
 ```text
 setRegistryName(ResourceLocation) -> IForgeRegistryEntry
@@ -45,4 +45,4 @@ Não existe chamada a `registerAll(Object[])`. Os relatórios Forge original e r
 
 `tools/smoke-cleanroom.ps1` cria o servidor em `run/cleanroom-smoke`, copia apenas os mods necessários da instância e usa uma cópia de um arquivo de EULA já aceito. O script não aceita a EULA. Inclui Fugue, Scalar e a configuração Fugue da instância porque Tinkers Evolution depende dos ajustes de reflexão no Java 25. A configuração original e os mundos do usuário não são alterados.
 
-`tools/smoke-client.ps1` usa esse conjunto em outro diretório, inicia o cliente com identidade local de teste, chega ao menu e verifica que os modelos usam as texturas dos dois itens. O addon opcional renderiza uma tela de inspeção e salva `screenshots/embosslimit-items.png` antes de encerrar o cliente. A captura conferida está em `docs/embosslimit-items.png`. Esse código de inspeção fica exclusivamente no JAR de testes.
+`tools/smoke-client.ps1` usa esse conjunto em outro diretório, inicia o cliente com identidade local de teste, chega ao menu e verifica que os modelos usam as texturas dos dois itens. O addon opcional renderiza uma tela de inspeção e salva `screenshots/embosslimit-items.png` antes de encerrar o cliente. Esse código de inspeção fica exclusivamente no JAR de testes.

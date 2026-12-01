@@ -42,15 +42,15 @@ O Relauncher 1.1.4 está presente na instância. Os testes iniciaram diretamente
 - [x] Cliente chega ao menu no Cleanroom/Java 25.
 - [x] Modelos dos dois itens resolvem as texturas esperadas; captura de tela conferida visualmente, sem textura roxa/preta nos itens do addon.
 
-O servidor final registrou **207 verificações aprovadas** em `docs/runtime-server.log`. O cliente registra `EMBOSSLIMIT_CLIENT_TESTS_PASSED` em `docs/runtime-client.log`. Os três testes JUnit passaram sem erros ou falhas; o relatório está em `docs/junit-results.xml`.
+O servidor final registrou **207 verificações aprovadas** em `docs/runtime-server.log`. O cliente registra `EMBOSSLIMIT_CLIENT_TESTS_PASSED` em `docs/runtime-client.log`. Os três testes JUnit passaram sem erros ou falhas.
 
 O cliente isolado apresenta avisos de recursos opcionais ausentes de outras integrações do Tinkers Evolution, como Applied Energistics 2, porque esses mods não integram o conjunto mínimo. Nenhum dos dois itens EmbossLimit apresenta textura ausente. Esses avisos não devem ser apresentados como erros corrigidos pelo addon.
 
 ## Reprodução
 
-Dois `clean build reobfRuntimeTests` da versão visual anterior passaram e produziram o mesmo JAR, com SHA-256 `7cedb44c5d81931a15ec7a0f1f1f7b7000a138a6bcb8c83c8c2316df346775a2`. Os resultados históricos estão em `REPRODUCIBILITY.json`, com logs `build-clean-1.log` e `build-clean-2.log`.
+Dois `clean build reobfRuntimeTests` da versão visual anterior passaram e produziram o mesmo JAR, com SHA-256 `7cedb44c5d81931a15ec7a0f1f1f7b7000a138a6bcb8c83c8c2316df346775a2`. Os logs históricos estão em `docs/build-clean-1.log` e `docs/build-clean-2.log`.
 
-Na atualização visual posterior, somente as duas texturas do mod foram substituídas pelo conceito de cristal rúnico; a lógica e as receitas permaneceram iguais. O build e a verificação do cliente foram executados novamente. O log está em `build-texture-update.log`, e o SHA-256 atual está em `dist/SHA256SUMS.txt`. Não se atribui ao JAR com as novas texturas o hash ou a repetição de builds limpos da versão visual anterior. `CLASSPATH.txt` e `classpath-check.log` confirmam a API Forge 2864 como primeiro arquivo no classpath de compilação. O script `tools/verify-artifact.ps1` gera os relatórios `javap` e o SHA-256 final.
+Na atualização visual posterior, somente as duas texturas do mod foram substituídas pelo conceito de cristal rúnico; a lógica e as receitas permaneceram iguais. O build e a verificação do cliente foram executados novamente. O log está em `docs/build-texture-update.log`. `docs/classpath-check.log` confirma a API Forge 2864 como primeiro arquivo no classpath de compilação. O script `tools/verify-artifact.ps1` gera os relatórios `javap` em `build/reports/javap/` e o SHA-256 final do artefato `TinkersExtraModifiers-0.1.0.jar`.
 
 ## Verificação manual restante no pack completo
 
