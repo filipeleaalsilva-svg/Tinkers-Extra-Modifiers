@@ -1,4 +1,26 @@
-# EmbossLimit 0.1.0
+# Tinker's Extra Modifiers 0.1.0
+
+Addon para Minecraft 1.12.2 e Tinkers’ Antique que amplia as ferramentas e a automação da Smeltery sem substituir o sistema de modificadores do Tinkers’ Construct.
+
+## Objetivo
+
+O addon adiciona novos modificadores, utilidades para ferramentas, controladores de Smeltery e uma bancada para manutenção. A proposta é oferecer mais possibilidades de automação e personalização mantendo a progressão, os slots e as receitas do Tinkers.
+
+## Itens, blocos e funções
+
+- **Embossment Expander I**: aumenta o limite de embossments da ferramenta para dois.
+- **Embossment Expander II**: aumenta o limite para três e exige o Expander I.
+- **Duality Harmony Gem**: alterna entre Fortuna e Toque Suave em ferramentas compatíveis, preservando o nível real de Fortuna. Também trata Squeaky como fonte de Toque Suave I.
+- **Pickaxe Tiller**: permite alternar a função de preparar terra com a picareta.
+- **Mining Magnet**: atrai itens próximos enquanto estiver ativo.
+- **Ender Traveler**: oferece viagem entre pontos configurados e teleporte de retorno.
+- **Modifier Removal Bench**: remove modificadores selecionados de uma ferramenta e devolve o slot correspondente.
+- **Seared Smeltery Monitor Controller**: acompanha a Smeltery, controla filtros, proteção de ligas, fluido fixado, Auto Pour e lotes de vazamento.
+- **Seared Redstone Controller**: ativa ou desativa a Smeltery conforme sinal de redstone, com modo invertido.
+- **Seared Faucet**: mantém o vazamento enquanto houver sinal contínuo, retomando quando a mesa ou bacia voltar a aceitar fluido.
+- **Reciclagem de peças fundidas**: receitas registradas pelo addon devolvem o custo integral da peça em fluido, sem a perda anterior de 2%.
+
+Os itens funcionam apenas em ferramentas elegíveis do Tinkers’ Construct. Armaduras não são alteradas.
 
 Addon para Minecraft 1.12.2 e Tinkers Antique. Toda ferramenta elegível pode receber um embossment gratuitamente. O Expansor I aumenta a capacidade para dois; o Expansor II aumenta para três e exige o I instalado anteriormente. Cada expansor custa um slot normal de modificador. O addon não modifica armaduras.
 
