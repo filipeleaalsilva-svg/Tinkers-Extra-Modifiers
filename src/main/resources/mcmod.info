@@ -2,7 +2,7 @@
   {
     "modid": "embosslimit",
     "name": "Tinkers' Extra Modifiers",
-    "description": "Progressive embossment capacity (up to 3), Duality Harmony Gem (Silk Touch / Fortune toggle), Pickaxe Tiller, Mining Magnet, Ender Traveler, Modifier Removal Bench, Smeltery Monitor & Redstone Controllers, and 100% tool part recycling for Tinkers' Antique.",
+    "description": "Progressive embossment capacity (up to 3), Reach & Excavation Gears, Duality Harmony Gem (Silk Touch / Fortune toggle), Pickaxe Tiller, Mining Magnet, Ender Traveler, endgame Aetherullyn alloy material, Modifier Removal Bench, Smeltery Monitor & Redstone Controllers, and 100% tool part recycling for Tinkers' Antique.",
     "version": "${version}",
     "mcversion": "1.12.2",
     "url": "https://github.com/filipeleaalsilva-svg/Tinkers-Extra-Modifiers",

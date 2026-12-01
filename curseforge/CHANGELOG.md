@@ -5,10 +5,15 @@
 ### Added
 
 - **Progressive Embossment Capacity**: Added **Embossment Expander I** and **Embossment Expander II** to raise tool embossment capacity from `1` to `2` and `3` (1 modifier slot each, sequential installation, tools only).
+- **Reach Gear I & II**: Added 2-tier reach modifiers granting `+2` and `+4` total blocks of `EntityPlayer.REACH_DISTANCE` on any `ToolCore` (1 slot per tier; Tier II requires Tier I).
+- **Excavation Gear I & II**: Added endgame 2-tier mining area expansion toggled with **`H`** (`Off` → `Line +2W` → `Area +2×2`), expanding `1×1` tools to `3×1`/`3×3` and Hammers/Excavators to `5×3`/`5×5` (1 slot per tier; Tier II requires Tier I).
+- **Endgame Material — Aetherullyn**:
+  - Added Smeltery alloy (`288 mB Manyullyn + 144 mB Cobalt + 144 mB Ardite → 144 mB Molten Aetherullyn` at `1100 °C`), **Aetherullyn Ingot**, and **Aetherullyn Block**.
+  - Added **Nether Sovereignty** (`+30%` mining speed, `+50%` in the Nether; `+25%`–`+40%` damage scaling with target max HP) and **Catalytic Resonance** (`+1` free modifier slot and `+10%` durability, speed, and attack, applied once per tool).
 - **Duality Harmony Gem**: Added **Silk-Fortune Harmony** modifier allowing **Fortune / Luck** (preserving real Luck level) and **Silk Touch** (including the *Squeaky* trait) on the same tool with a `G` keybind toggle.
 - **Utility Modifiers**: Added **Pickaxe Tiller Adapter** (`V`), **Magnetic Core** (`M`, 6-block pull), and **Ender Traveler Core** (Ender IO Travel Anchor / TelePad teleport within 64 blocks via `Shift + Right-Click`).
 - **Modifier Removal Bench**: Added workbench with paginated GUI to remove installed modifiers for `1× Nether Star` and refund their modifier slots.
-- **Seared Smeltery Monitor Controller**: Added Smeltery wall controller with Seared Brick textures, thermal/fuel telemetry, fluid pinning, **Alloy Guard**, target filtering (`Both` / `Tables` / `Basins`), coordinated batch pours (`1x` / `4x` / `Max`), and **Auto Pour**.
+- **Seared Smeltery Monitor Controller**: Added Smeltery wall controller with Seared Brick textures, thermal/fuel telemetry, overall tank fill bar, paginated & mouse-scrollable fluid list with proportional bars and fluid pinning, **Multi-Alloy Guard** (`<`/`>` alloy cycling and per-batch override), target filtering (`Both` / `Tables` / `Basins`), coordinated batch pours (`1x` / `4x` / `Max`), **`Stop Batch`** cancel button, **Auto Pour**, and **`Shift + Right-Click`** safe broken-remainder purge (`< 1` ingot/gem).
 - **Seared Redstone Controller**: Added Smeltery and Tinker Tank wall controller with normal and inverted redstone modes.
 - **100% Tool Part Recycling**: Registered Smeltery melting recipes for Tinkers tool parts returning `100%` of `IToolPart.getCost()`.
 - **Localization & Guidebook**: Added `en_us` and `pt_br` translations plus an **EmbossLimit** section in *Materials and You*.

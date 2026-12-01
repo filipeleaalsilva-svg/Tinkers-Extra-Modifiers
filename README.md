@@ -17,7 +17,9 @@ Addon para **Minecraft 1.12.2** e **Tinkers' Antique** que amplia a personaliza�
 - [Destaques e Filosofia](#-destaques-e-filosofia)
 - [Modificadores de Ferramentas](#-modificadores-de-ferramentas)
   - [Progressão de Embossments](#progressão-de-embossments)
+  - [Engrenagens de Progressão](#engrenagens-de-progressão)
   - [Modificadores Utilitários](#modificadores-utilitários)
+- [Material Endgame — Aetherullyn](#-material-endgame--aetherullyn)
 - [Oficina e Automação da Smeltery](#-oficina-e-automação-da-smeltery)
 - [Atalhos e Controles](#-atalhos-e-controles)
 - [Receitas de Crafting](#-receitas-de-crafting)
@@ -54,6 +56,15 @@ Substitui o limite fixo de 1 *embossment* por uma progressão de até **3 *embos
 
 ![Receitas dos Expansores](docs/crafting-recipes.png)
 
+### Engrenagens de Progressão
+
+Modificadores em 2 níveis que custam **1 slot livre de modificador** por nível (o **Tier II** exige o **Tier I** instalado previamente):
+
+| Modificador | Elegibilidade | Efeito |
+| --- | --- | --- |
+| **Engrenagem de Alcance I & II**<br>(`reach_gear_1` / `reach_gear_2`) | Qualquer `ToolCore` | Concede **`+2` blocos** (Tier I) e **`+4` blocos** totais (Tier II) de alcance (`EntityPlayer.REACH_DISTANCE`) enquanto a ferramenta estiver na mão. |
+| **Engrenagem de Escavação I & II**<br>(`excavation_gear_1` / `excavation_gear_2`) | Ferramentas de mineração | Alternável pela tecla **`H`** (`Desligado` → `Linha +2L` → `Área +2×2`). Expande ferramentas `1×1` para **`3×1`** / **`3×3`** e *Hammers/Excavators* para **`5×3`** / **`5×5`**. Receita de custo endgame. |
+
 ### Modificadores Utilitários
 
 Todos os modificadores abaixo são de **aplicação única** e custam **1 slot livre de modificador**:
@@ -67,6 +78,27 @@ Todos os modificadores abaixo são de **aplicação única** e custam **1 slot l
 
 ---
 
+## Material Endgame — Aetherullyn
+
+Liga metálica endgame obtida na **Smeltery** pela fusão de **Manyullyn**, **Cobalt** e **Ardite**:
+
+- **Receita de Liga na Smeltery:** `288 mB Manyullyn + 144 mB Cobalt + 144 mB Ardite → 144 mB Molten Aetherullyn` (`1100 °C`, cor `#9A3B82`).
+- **Blocos e Itens:** `Lingote de Aetherullyn` (`aetherullyn_ingot`) e `Bloco de Aetherullyn` (`aetherullyn_block`, craftável em grade `3×3` e conversível de volta em `9` lingotes).
+
+| Parte da Ferramenta | Estatísticas |
+| --- | --- |
+| **Cabeça (Head)** | Durabilidade `1450` · Velocidade `13.5` · Ataque `10.5` · Nível de Mineração `Cobalt` |
+| **Cabo (Handle)** | Multiplicador `1.35×` · Durabilidade Extra `+180` |
+| **Extra** | Durabilidade Extra `+220` |
+| **Arco (Bow)** | Velocidade de Saque `0.75` · Alcance `1.35×` · Dano Bônus `+5.5` |
+
+### Traits do Aetherullyn
+
+- **Soberania do Nether** (*Nether Sovereignty*): Aumenta a velocidade de mineração em **`+30%`** em qualquer dimensão (**`+50%`** no Nether) e aplica **`+25%` a `+40%`** de dano bônus escalando com a vida máxima do alvo (de `20 HP` até `200+ HP`).
+- **Ressonância Catalítica** (*Catalytic Resonance*): Concede **`+1` slot livre de modificador** e **`+10%`** de durabilidade, velocidade e ataque na ferramenta (aplicado de forma idempotente uma única vez por ferramenta).
+
+---
+
 ## Oficina e Automação da Smeltery
 
 - **Bancada Removedora de Modificadores** (`modifier_removal_bench`):
@@ -74,10 +106,11 @@ Todos os modificadores abaixo são de **aplicação única** e custam **1 slot l
   - Custa **1× Estrela do Nether** por remoção e **devolve os slots de modificador** correspondentes ao item.
 - **Monitor Controlador da Fundição** (`seared_monitor_controller`):
   - Bloco integrado à parede da Smeltery com textura em **Seared Brick** alinhada ao visual nativo da forja.
-  - **Telemetria em Tempo Real:** Exibe temperatura e combustível ativo da forja.
-  - **Lista Paginada & Pin:** Clique em qualquer fluido do tanque para fixá-lo na saída dos Drains.
-  - **Alloy Guard:** Bloqueia a formação acidental de ligas metálicas na Smeltery, com botão para liberar lotes específicos sob demanda.
-  - **Vazamento Coordenado:** Filtro de destino (`Ambos` / `Mesas` / `Bacias`), lotes pontuais (`1x`, `4x`, `Max`) e **Auto Pour** contínuo com reserva de fluido em trânsito entre múltiplas Faucets.
+  - **Telemetria em Tempo Real:** Exibe temperatura, combustível ativo e barra de preenchimento do tanque da forja.
+  - **Lista Paginada, Scroll & Pin:** Navegue pelos fluidos com os botões `<` / `>` ou pela roda do mouse, visualize barras proporcionais por fluido e clique em qualquer fluido para fixá-lo na saída dos Drains.
+  - **Alloy Guard Multi-Liga:** Bloqueia a formação acidental de ligas metálicas na Smeltery, permite alternar entre múltiplas ligas candidatas (`<` / `>`) e liberar lotes específicos sob demanda.
+  - **Vazamento Coordenado & Controle de Lote:** Filtro de destino (`Ambos` / `Mesas` / `Bacias`), lotes pontuais (`1x`, `4x`, `Max`), botão **`Parar Lote`** para cancelar vazamentos em andamento e **Auto Pour** contínuo com reserva de fluido em trânsito entre múltiplas Faucets.
+  - **Descarte Seguro de Resíduo:** **`Shift + Clique Direito`** em um fluido na lista descarta apenas sobras quebradas menores que `1` unidade inteira (`1–15 mB` em metais / `1–665 mB` em gemas), sem nunca drenar baldes ou lingotes inteiros.
 - **Controlador de Redstone Selado** (`seared_redstone_controller`):
   - Válido em paredes de **Smeltery** e **Tinker Tank**.
   - Desativa a estrutura ao receber sinal de redstone (clique direito alterna entre modo normal e **invertido**).
@@ -93,6 +126,7 @@ Todos os modificadores abaixo são de **aplicação única** e custam **1 slot l
 | `V` | Alternar **Arado da Picareta** (*Pickaxe Tiller*) |
 | `M` | Alternar **Ímã de Mineração** (*Mining Magnet*) |
 | `G` | Alternar **Fortuna / Toque Suave** (*Gema da Harmonia*) |
+| `H` | Alternar **Engrenagem de Escavação** (*Desligado / Linha / Área*) |
 
 *(Todos os atalhos podem ser reconfigurados no menu de Controles do Minecraft, na categoria **Tinkers' Extra Modifiers**.)*
 
@@ -107,10 +141,15 @@ Todos os modificadores abaixo são de **aplicação única** e custam **1 slot l
 | --- | --- | --- |
 | **Expansor de Embossment I** | `GCG` / `ADA` / `MMM` | 2× Bloco de Ouro, 1× Bloco de Cobalto, 2× Bloco de Ardite, 1× Bloco de Diamante, 3× Bloco de Manyullyn |
 | **Expansor de Embossment II** | `MDM` / `GNG` / `MDM` | 4× Bloco de Manyullyn, 2× Bloco de Diamante, 2× Bloco de Ouro, 1× Estrela do Nether |
+| **Engrenagem de Alcance I** | `PIP` / `IDI` / `EGE` | 2× Pistão, 3× Bloco de Ferro, 1× Bloco de Diamante, 2× Pérola do Ender, 1× Bloco de Ouro |
+| **Engrenagem de Alcance II** | `YMY` / `GDG` / `YMY` | 4× Olho do Ender, 2× Bloco de Manyullyn, 2× Bloco de Ouro, 1× Bloco de Diamante |
+| **Engrenagem de Escavação I** | `CHC` / `ANA` / `MDM` | 2× Bloco de Cobalto, 1× Cabeça de Martelo (`tconstruct:hammer_head`), 2× Bloco de Ardite, 1× Estrela do Nether, 2× Bloco de Manyullyn, 1× Bloco de Diamante |
+| **Engrenagem de Escavação II** | `MNM` / `DCD` / `MNM` | 4× Bloco de Manyullyn, 2× Estrela do Nether, 2× Bloco de Diamante, 1× Bloco de Cobalto |
 | **Gema da Harmonia (Dualidade)** | `LGL` / `EDE` / `LGL` | 4× Lápis-Lazúli, 2× Barra de Ouro, 2× Esmeralda, 1× Diamante |
 | **Adaptador de Arado para Picareta** | `GEG` / `EKE` / `GEG` | 4× Barra de Ouro, 4× Esmeralda, 1× Cabeça de Kama do Tinkers (`tconstruct:kama_head`) |
 | **Núcleo Magnético** | `RIR` / `IGI` / `LIL` | 2× Redstone, 4× Barra de Ferro, 1× Barra de Ouro, 2× Lápis-Lazúli |
 | **Núcleo de Viagem (Ender Traveler)** | `PEP` / `EYE` / `PEP` | 4× Pérola do Ender, 4× Esmeralda, 1× Olho do Ender |
+| **Bloco de Aetherullyn** | `AAA` / `AAA` / `AAA` | 9× Lingote de Aetherullyn *(e conversão reversa 1 Bloco → 9 Lingotes)* |
 | **Bancada Removedora de Modificadores** | `GGG` / `DCD` / `OOO` | 3× Barra de Ouro, 2× Diamante, 1× Bancada de Trabalho, 3× Obsidiana |
 | **Monitor Controlador da Fundição** | `BSB` / `GCG` / `BQB` | 4× Tijolo Selado (`ingotBrickSeared`), 1× Vidro Selado, 2× Barra de Ouro, 1× Comparador de Redstone, 1× Quartzo do Nether |
 | **Controlador de Redstone Selado** | `.B.` / `RTR` / `.B.` | 2× Tijolo Selado (`ingotBrickSeared`), 2× Redstone, 1× Tocha de Redstone |

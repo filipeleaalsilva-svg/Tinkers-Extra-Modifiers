@@ -7,13 +7,18 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 ### Adicionado
 
 - **Embossment Expander I e II**: progressão de capacidade de *embossments* (`1 → 2 → 3`) custando 1 slot de modificador cada, aplicada sequencialmente em ferramentas elegíveis (`ToolCore`).
+- **Engrenagens de Alcance (`Reach Gear I & II`)**: modificadores em 2 níveis que concedem `+2` e `+4` blocos de alcance (`EntityPlayer.REACH_DISTANCE`) em qualquer `ToolCore` (Tier II exige Tier I; 1 slot cada).
+- **Engrenagens de Escavação (`Excavation Gear I & II`)**: modificadores endgame em 2 níveis alternáveis pela tecla `H` (`Desligado` → `Linha +2L` → `Área +2×2`), expandindo ferramentas `1×1` para `3×1`/`3×3` e Hammers/Excavators para `5×3`/`5×5` (Tier II exige Tier I; 1 slot cada).
+- **Material Endgame — Aetherullyn**:
+  - Liga na Smeltery (`288 mB Manyullyn + 144 mB Cobalt + 144 mB Ardite → 144 mB Molten Aetherullyn`, `1100 °C`, `#9A3B82`), além de `Lingote de Aetherullyn` e `Bloco de Aetherullyn`.
+  - Traits **Soberania do Nether** (`+30%` velocidade de mineração, `+50%` no Nether; `+25%` a `+40%` de dano escalando com a vida máxima do alvo de `20 HP` a `200+ HP`) e **Ressonância Catalítica** (`+1` slot livre de modificador e `+10%` de durabilidade, velocidade e ataque, aplicado uma única vez por ferramenta).
 - **Gema da Harmonia (Dualidade)**: modificador `silk_fortune_harmony` que permite combinar **Fortuna / Sorte** (preservando o nível real) e **Toque Suave** (incluindo compatibilidade com o trait *Squeaky*) na mesma ferramenta, com alternância pelo atalho `G`.
 - **Modificadores Utilitários**:
   - **Adaptador de Arado para Picareta** (`V`): permite arar terra `1×1` com picaretas do Tinkers.
   - **Núcleo Magnético** (`M`): coleta direta de drops minerados e atração de itens e XP em raio de `6` blocos.
   - **Núcleo de Viagem — Ender Traveler**: destaca *Travel Anchors* e *TelePads* do **Ender IO** em até `64` blocos e teleporta com `Shift + Clique Direito`.
 - **Bancada Removedora de Modificadores**: bloco com GUI paginada que remove modificadores instalados por `1× Estrela do Nether` e devolve os slots correspondentes.
-- **Monitor Controlador da Fundição**: controlador multibloco da Smeltery com telemetria térmica/combustível, lista paginada de fluidos com fixação (*Pin*), **Alloy Guard** com liberação por lote, filtros (`Ambos` / `Mesas` / `Bacias`), vazamento em lote (`1x`, `4x`, `Max`) e **Auto Pour** coordenado entre Faucets.
+- **Monitor Controlador da Fundição**: controlador multibloco da Smeltery com telemetria térmica/combustível, lista paginada de fluidos (`<`/`>` e scroll do mouse) com barra de preenchimento do tanque e barras proporcionais por fluido, fixação (*Pin*), **Alloy Guard** com ciclo de múltiplas ligas (`<`/`>`) e liberação por lote, botão `Parar Lote`, filtros (`Ambos` / `Mesas` / `Bacias`), vazamento em lote (`1x`, `4x`, `Max`), **Auto Pour** coordenado entre Faucets e descarte seguro de resíduo quebrado com `Shift + Clique Direito` (apenas sobras `< 1` lingote/gema).
 - **Controlador de Redstone Selado**: bloco válido para Smeltery e Tinker Tank com modos normal e invertido.
 - **Reciclagem Integral de Peças (100%)**: registro de receitas de fusão devolvendo 100% de `IToolPart.getCost()` sem sobrescrever receitas existentes.
 - **Modelos, Texturas, Receitas e Traduções**: suporte completo em `pt_br` e `en_us` e seção **EmbossLimit** no livro *Materials and You*.
