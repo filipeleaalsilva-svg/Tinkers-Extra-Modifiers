@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::OpenRead($JarPath)
 try {
     $names = @($zip.Entries | ForEach-Object FullName)
-    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet','silk_fortune_harmony','reach_gear_1','reach_gear_2','excavation_gear_1','excavation_gear_2')) {
+    foreach ($item in @('embossment_expander_1','embossment_expander_2','pickaxe_tiller','ender_traveler','magnet','silk_fortune_harmony','reach_gear_1','reach_gear_2','excavation_gear_1','excavation_gear_2','aetherullyn_ingot')) {
         foreach ($resource in @("assets/embosslimit/models/item/$item.json",
                 "assets/embosslimit/textures/items/$item.png",
                 "assets/embosslimit/recipes/$item.json")) {
@@ -46,6 +46,12 @@ try {
             'assets/embosslimit/textures/blocks/seared_monitor_top.png')) {
         if ($resource -notin $names) { throw "Missing resource: $resource" }
     }
+    if ('assets/embosslimit/recipes/aetherullyn_ingot_from_block.json' -notin $names) { throw 'Missing resource: aetherullyn_ingot_from_block.json' }
+    if ('assets/embosslimit/recipes/aetherullyn_block.json' -notin $names) { throw 'Missing resource: aetherullyn_block.json' }
+    if ('assets/embosslimit/blockstates/aetherullyn_block.json' -notin $names) { throw 'Missing resource: aetherullyn_block blockstate' }
+    if ('assets/embosslimit/models/block/aetherullyn_block.json' -notin $names) { throw 'Missing resource: aetherullyn_block block model' }
+    if ('assets/embosslimit/models/item/aetherullyn_block.json' -notin $names) { throw 'Missing resource: aetherullyn_block item model' }
+    if ('assets/embosslimit/textures/blocks/aetherullyn_block.png' -notin $names) { throw 'Missing resource: aetherullyn_block texture' }
     foreach ($entry in $zip.Entries | Where-Object FullName -Like '*.class') {
         if (-not $entry.FullName.StartsWith('br/filipe/embosslimit/') -or $entry.FullName -match '/(?:RuntimeChecks|ClientChecks)(?:\$.*)?\.class$') {
             throw "Unexpected class in release: $($entry.FullName)"

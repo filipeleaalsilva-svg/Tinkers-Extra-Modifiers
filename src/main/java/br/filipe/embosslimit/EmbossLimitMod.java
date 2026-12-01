@@ -1,5 +1,6 @@
 package br.filipe.embosslimit;
 
+import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.ContainerModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.ContainerSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.GuiModifierRemovalBench;
@@ -66,11 +67,16 @@ public final class EmbossLimitMod implements IGuiHandler {
         REACH_GEAR_2 = new ModReachGearTier2();
         EXCAVATION_GEAR_1 = new ModExcavationGearTier1();
         EXCAVATION_GEAR_2 = new ModExcavationGearTier2();
+        AetherullynMaterial.preInit();
+        if (event.getSide().isClient()) {
+            br.filipe.embosslimit.client.ClientRegistration.initMaterialRender();
+        }
     }
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         ToggleTillingMessage.init();
+        AetherullynMaterial.init();
         NetworkRegistry.INSTANCE.registerGuiHandler(this, this);
         if (event.getSide().isClient()) {
             br.filipe.embosslimit.client.ClientRegistration.init();

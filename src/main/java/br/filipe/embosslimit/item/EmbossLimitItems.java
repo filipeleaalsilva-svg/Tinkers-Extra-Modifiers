@@ -1,6 +1,7 @@
 package br.filipe.embosslimit.item;
 
 import br.filipe.embosslimit.EmbossLimitMod;
+import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.BlockModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.BlockSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.BlockSearedRedstoneController;
@@ -14,6 +15,8 @@ import br.filipe.embosslimit.tconstruct.TileSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.TileSearedRedstoneController;
 import br.filipe.embosslimit.tconstruct.ToolMagnet;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.util.ResourceLocation;
@@ -34,6 +37,22 @@ public final class EmbossLimitItems {
     public static final Item REACH_GEAR_2 = new ItemEmbossmentExpander(ReachGear.TIER_2_ID);
     public static final Item EXCAVATION_GEAR_1 = new ItemEmbossmentExpander(ExcavationGear.TIER_1_ID);
     public static final Item EXCAVATION_GEAR_2 = new ItemEmbossmentExpander(ExcavationGear.TIER_2_ID);
+    public static final Item AETHERULLYN_INGOT = new ItemEmbossmentExpander("aetherullyn_ingot");
+
+    public static final Block AETHERULLYN_BLOCK = createAetherullynBlock();
+    public static final Item AETHERULLYN_BLOCK_ITEM = new ItemBlock(AETHERULLYN_BLOCK)
+        .setRegistryName(AETHERULLYN_BLOCK.getRegistryName());
+
+    private static Block createAetherullynBlock() {
+        Block block = new Block(Material.IRON);
+        block.setHardness(5.0F);
+        block.setResistance(30.0F);
+        block.setHarvestLevel("pickaxe", 3);
+        block.setRegistryName(new ResourceLocation(EmbossLimitMod.MOD_ID, "aetherullyn_block"));
+        block.setTranslationKey(EmbossLimitMod.MOD_ID + ".aetherullyn_block");
+        block.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
+        return block;
+    }
 
     public static final Block MODIFIER_REMOVAL_BENCH = new BlockModifierRemovalBench();
     public static final Item MODIFIER_REMOVAL_BENCH_ITEM = new ItemBlock(MODIFIER_REMOVAL_BENCH)
@@ -62,6 +81,9 @@ public final class EmbossLimitItems {
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER);
         GameRegistry.registerTileEntity(TileSearedMonitorController.class,
             new ResourceLocation(EmbossLimitMod.MOD_ID, "seared_monitor_controller"));
+
+        event.getRegistry().register(AETHERULLYN_BLOCK);
+        AetherullynMaterial.registerFluidBlock(event.getRegistry());
     }
 
     @SubscribeEvent
@@ -76,6 +98,8 @@ public final class EmbossLimitItems {
         event.getRegistry().register(REACH_GEAR_2);
         event.getRegistry().register(EXCAVATION_GEAR_1);
         event.getRegistry().register(EXCAVATION_GEAR_2);
+        event.getRegistry().register(AETHERULLYN_INGOT);
+        event.getRegistry().register(AETHERULLYN_BLOCK_ITEM);
         event.getRegistry().register(MODIFIER_REMOVAL_BENCH_ITEM);
         event.getRegistry().register(SEARED_REDSTONE_CONTROLLER_ITEM);
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER_ITEM);

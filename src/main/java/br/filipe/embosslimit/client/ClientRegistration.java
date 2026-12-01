@@ -2,6 +2,7 @@ package br.filipe.embosslimit.client;
 
 import br.filipe.embosslimit.EmbossLimitMod;
 import br.filipe.embosslimit.item.EmbossLimitItems;
+import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.EmbossmentCapacity;
 import br.filipe.embosslimit.tconstruct.EnderTraveler;
 import br.filipe.embosslimit.tconstruct.ExcavationGear;
@@ -41,6 +42,7 @@ import slimeknights.mantle.client.book.repository.FileRepository;
 import slimeknights.tconstruct.common.ModelRegisterUtil;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.book.TinkerBook;
+import slimeknights.tconstruct.library.client.MaterialRenderInfo;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 
 @Mod.EventBusSubscriber(modid = EmbossLimitMod.MOD_ID, value = Side.CLIENT)
@@ -57,6 +59,13 @@ public final class ClientRegistration {
     private static boolean modifierModelsRegistered = false;
 
     private ClientRegistration() { }
+
+    public static void initMaterialRender() {
+        if (AetherullynMaterial.MATERIAL_AETHERULLYN != null) {
+            AetherullynMaterial.MATERIAL_AETHERULLYN.setRenderInfo(
+                new MaterialRenderInfo.Metal(AetherullynMaterial.COLOR, 0.35F, 0.35F, 0.10F));
+        }
+    }
 
     public static void init() {
         TinkerBook.INSTANCE.addRepository(new FileRepository("embosslimit:book"));
@@ -215,6 +224,11 @@ public final class ClientRegistration {
         register(EmbossLimitItems.REACH_GEAR_2);
         register(EmbossLimitItems.EXCAVATION_GEAR_1);
         register(EmbossLimitItems.EXCAVATION_GEAR_2);
+        register(EmbossLimitItems.AETHERULLYN_INGOT);
+        register(EmbossLimitItems.AETHERULLYN_BLOCK_ITEM);
+        if (AetherullynMaterial.INTEGRATION != null) {
+            AetherullynMaterial.INTEGRATION.registerFluidModel();
+        }
         register(EmbossLimitItems.MODIFIER_REMOVAL_BENCH_ITEM);
         register(EmbossLimitItems.SEARED_REDSTONE_CONTROLLER_ITEM);
         register(EmbossLimitItems.SEARED_MONITOR_CONTROLLER_ITEM);
