@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "embosslimit:blocks/seared_redstone_controller_active"
+  }
+}

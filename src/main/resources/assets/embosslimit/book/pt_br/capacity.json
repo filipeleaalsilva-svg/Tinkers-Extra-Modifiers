@@ -1,0 +1,20 @@
+{
+  "text": [
+    {
+      "text": "Ferramentas começam com espaço para 1 embossment. O Expansor I aumenta para 2; o II, para 3. Cada expansor custa 1 slot normal de modificador."
+    },
+    {
+      "text": "\n\n"
+    },
+    {
+      "text": "Aplique o I na Tool Station ou Tool Forge e depois o II em outra operação. Cada um só pode ser usado uma vez. Não funciona em armaduras."
+    },
+    {
+      "text": "\n\n"
+    },
+    {
+      "text": "O tooltip mostra usados/limite. Dourado indica lotação. Embossments antigos são preservados, mesmo acima do limite."
+    }
+  ],
+  "title": "EmbossLimit"
+}

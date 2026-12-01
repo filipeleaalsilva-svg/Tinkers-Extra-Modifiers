@@ -1,0 +1,30 @@
+{
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "gemLapis"
+    },
+    "E": {
+      "type": "forge:ore_dict",
+      "ore": "gemEmerald"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "gemDiamond"
+    }
+  },
+  "result": {
+    "item": "embosslimit:silk_fortune_harmony",
+    "count": 1
+  },
+  "pattern": [
+    "LGL",
+    "EDE",
+    "LGL"
+  ],
+  "type": "forge:ore_shaped"
+}

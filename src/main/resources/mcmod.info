@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "embosslimit",
+    "name": "Tinkers' Extra Modifiers",
+    "description": "Progressive embossment capacity, toggleable Pickaxe Tiller, Ender Traveler (Blink & Travel Anchors), Mining Magnet, and Modifier Removal Bench for Tinkers' Construct tools.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "authorList": ["Filipe"],
+    "dependencies": ["mantle", "tconstruct"]
+  }
+]

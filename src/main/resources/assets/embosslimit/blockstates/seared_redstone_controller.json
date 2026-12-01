@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "inverted=false,powered=false": { "model": "embosslimit:seared_redstone_controller" },
+    "inverted=false,powered=true": { "model": "embosslimit:seared_redstone_controller_powered" },
+    "inverted=true,powered=false": { "model": "embosslimit:seared_redstone_controller" },
+    "inverted=true,powered=true": { "model": "embosslimit:seared_redstone_controller_powered" }
+  }
+}

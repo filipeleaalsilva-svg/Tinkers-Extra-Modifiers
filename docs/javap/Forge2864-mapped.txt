@@ -1,0 +1,67 @@
+Compiled from "IForgeRegistryEntry.java"
+public class net.minecraftforge.registries.IForgeRegistryEntry$Impl<T extends net.minecraftforge.registries.IForgeRegistryEntry<T>> implements net.minecraftforge.registries.IForgeRegistryEntry<T> {
+  private com.google.common.reflect.TypeToken<T> token;
+    descriptor: Lcom/google/common/reflect/TypeToken;
+  public final net.minecraftforge.registries.IRegistryDelegate<T> delegate;
+    descriptor: Lnet/minecraftforge/registries/IRegistryDelegate;
+  private net.minecraft.util.ResourceLocation registryName;
+    descriptor: Lnet/minecraft/util/ResourceLocation;
+  public net.minecraftforge.registries.IForgeRegistryEntry$Impl();
+    descriptor: ()V
+
+  public final T setRegistryName(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+
+  public final T setRegistryName(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+
+  public final T setRegistryName(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+
+  public final net.minecraft.util.ResourceLocation getRegistryName();
+    descriptor: ()Lnet/minecraft/util/ResourceLocation;
+
+  public final java.lang.Class<T> getRegistryType();
+    descriptor: ()Ljava/lang/Class;
+
+  public java.lang.Object setRegistryName(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Ljava/lang/Object;
+}
+Compiled from "IForgeRegistry.java"
+public interface net.minecraftforge.registries.IForgeRegistry<V extends net.minecraftforge.registries.IForgeRegistryEntry<V>> extends java.lang.Iterable<V> {
+  public abstract java.lang.Class<V> getRegistrySuperType();
+    descriptor: ()Ljava/lang/Class;
+
+  public abstract void register(V);
+    descriptor: (Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+
+  public abstract void registerAll(V...);
+    descriptor: ([Lnet/minecraftforge/registries/IForgeRegistryEntry;)V
+
+  public abstract boolean containsKey(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Z
+
+  public abstract boolean containsValue(V);
+    descriptor: (Lnet/minecraftforge/registries/IForgeRegistryEntry;)Z
+
+  public abstract V getValue(net.minecraft.util.ResourceLocation);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;)Lnet/minecraftforge/registries/IForgeRegistryEntry;
+
+  public abstract net.minecraft.util.ResourceLocation getKey(V);
+    descriptor: (Lnet/minecraftforge/registries/IForgeRegistryEntry;)Lnet/minecraft/util/ResourceLocation;
+
+  public abstract java.util.Set<net.minecraft.util.ResourceLocation> getKeys();
+    descriptor: ()Ljava/util/Set;
+
+  public abstract java.util.List<V> getValues();
+    descriptor: ()Ljava/util/List;
+
+  public default java.util.Collection<V> getValuesCollection();
+    descriptor: ()Ljava/util/Collection;
+
+  public abstract java.util.Set<java.util.Map$Entry<net.minecraft.util.ResourceLocation, V>> getEntries();
+    descriptor: ()Ljava/util/Set;
+
+  public abstract <T> T getSlaveMap(net.minecraft.util.ResourceLocation, java.lang.Class<T>);
+    descriptor: (Lnet/minecraft/util/ResourceLocation;Ljava/lang/Class;)Ljava/lang/Object;
+}

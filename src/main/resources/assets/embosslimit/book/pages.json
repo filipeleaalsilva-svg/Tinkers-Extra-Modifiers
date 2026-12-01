@@ -1,0 +1,17 @@
+[
+  {
+    "type": "text",
+    "name": "capacity",
+    "data": "capacity.json"
+  },
+  {
+    "type": "text",
+    "name": "expander_1",
+    "data": "expander_1.json"
+  },
+  {
+    "type": "text",
+    "name": "expander_2",
+    "data": "expander_2.json"
+  }
+]

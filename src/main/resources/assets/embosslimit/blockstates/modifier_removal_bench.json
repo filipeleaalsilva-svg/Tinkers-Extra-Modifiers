@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "embosslimit:modifier_removal_bench"
+    }
+  }
+}

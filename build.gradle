@@ -1,0 +1,133 @@
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.3'
+}
+group = 'br.filipe.embosslimit'
+version = '0.1.0'
+base { archivesName = 'TinkersExtraModifiers' }
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+        vendor = JvmVendorSpec.AZUL
+    }
+    withSourcesJar()
+}
+minecraft {
+    mcVersion.set('1.12.2')
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+}
+// RFG uses 2847 to prepare Minecraft. Compile this addon against the real 2864
+// Forge classes first; remap the official universal artifact's Notch descriptors.
+def forgeApi = tasks.register('remapForgeApi', JavaExec) {
+    dependsOn 'generateForgeSrgMappings', 'verifyDependencies'
+    def input = layout.projectDirectory.file('libs/forge-1.12.2-14.23.5.2864-universal.jar')
+    def output = layout.buildDirectory.file('forge-api/forge-2864-mcp.jar')
+    def mappings = tasks.named('generateForgeSrgMappings').flatMap { it.notchToMcp }
+    inputs.file(input)
+    inputs.file(mappings)
+    outputs.file(output)
+    classpath = files(com.gtnewhorizons.retrofuturagradle.mcp.GenSrgMappingsTask.protectionDomain.codeSource.location)
+    mainClass = 'com.gtnewhorizons.retrofuturagradle.shadow.net.md_5.specialsource.SpecialSource'
+    doFirst {
+        output.get().asFile.parentFile.mkdirs()
+        args = ['--in-jar', input.asFile.absolutePath, '--out-jar', output.get().asFile.absolutePath,
+                '--srg-in', mappings.get().asFile.absolutePath]
+    }
+}
+sourceSets.main.compileClasspath = files(forgeApi.map { it.outputs.files }) + sourceSets.main.compileClasspath
+repositories { mavenCentral() }
+dependencies {
+    implementation rfg.deobf(files('libs/Mantle-1.12-1.3.3.55.jar'))
+    implementation rfg.deobf(files('libs/TinkersAntique-1.12.2-2.13.0.209.jar'))
+    runtimeOnly rfg.deobf(files('libs/tconmodmod-1.12.2-1.0.5.jar'))
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+}
+def expectedDependencies = [
+    'forge-1.12.2-14.23.5.2864-universal.jar': 'ff578d670d2c720a72f8fff31ea3d6868595c7e980ecdecba3254f307ef2c2a9',
+    'Mantle-1.12-1.3.3.55.jar': '0975ad3ef3b8b35fe43461feabe44d406b5521b0a2f3d1965c8d2f6a59ad2e65',
+    'TinkersAntique-1.12.2-2.13.0.209.jar': '17f2d9423d77b9bf76a0d31a8aad8984950dd5961a59c518d1dc9725412e654b',
+    'tconmodmod-1.12.2-1.0.5.jar': '7e3d181f1036df0f69f9274dfa5eb330b33383b848dd43927711e2c68348c3e4'
+]
+tasks.register('verifyDependencies') {
+    inputs.files(expectedDependencies.keySet().collect { file("libs/$it") })
+    doLast {
+        expectedDependencies.each { name, expected ->
+            def artifact = file("libs/$name")
+            if (!artifact.isFile()) throw new GradleException("Missing audited dependency: $artifact")
+            def actual = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            if (actual != expected) throw new GradleException("Dependency SHA-256 mismatch: $name ($actual)")
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn 'verifyDependencies', forgeApi }
+processResources {
+    from('LICENSE') { into 'META-INF' }
+    inputs.property('version', project.version)
+    filesMatching('mcmod.info') { expand(version: project.version) }
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.register('verifyAssets') {
+    doLast {
+        ['embossment_expander_1', 'embossment_expander_2', 'pickaxe_tiller', 'ender_traveler', 'magnet', 'silk_fortune_harmony'].each { item ->
+            def png = javax.imageio.ImageIO.read(file("src/main/resources/assets/embosslimit/textures/items/${item}.png"))
+            if (png == null || png.width != 16 || png.height != 16 || !png.colorModel.hasAlpha())
+                throw new GradleException("Invalid $item texture: expected 16x16 RGBA")
+            if (!(0..<16).any { x -> (0..<16).any { y -> (png.getRGB(x, y) >>> 24) == 0 } })
+                throw new GradleException("$item texture has no transparent pixels")
+        }
+        ['modifier_removal_bench_top', 'modifier_removal_bench_side', 'modifier_removal_bench_bottom',
+         'seared_redstone_controller', 'seared_redstone_controller_active'].each { block ->
+            def png = javax.imageio.ImageIO.read(file("src/main/resources/assets/embosslimit/textures/blocks/${block}.png"))
+            if (png == null || png.width != 16 || png.height != 16)
+                throw new GradleException("Invalid $block texture: expected 16x16")
+        }
+    }
+}
+tasks.register('verifyBytecode') {
+    dependsOn 'classes'
+    doLast {
+        fileTree(layout.buildDirectory.dir('classes/java/main')).matching { include '**/*.class' }.each { cls ->
+            def input = new DataInputStream(new FileInputStream(cls))
+            try {
+                if (input.readInt() != (int)0xCAFEBABE) throw new GradleException("Invalid class: $cls")
+                input.readUnsignedShort()
+                if (input.readUnsignedShort() != 52) throw new GradleException("Not Java 8 bytecode: $cls")
+            } finally { input.close() }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyAssets', 'verifyBytecode' }
+
+// Optional integration addon, never packaged in the distributable mod.
+sourceSets {
+    runtimeTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
+def runtimeTestJar = tasks.register('runtimeTestJar', Jar) {
+    from sourceSets.runtimeTest.output
+    archiveClassifier = 'runtime-tests-dev'
+}
+tasks.register('reobfRuntimeTests', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+    dependsOn runtimeTestJar, 'reobfJar'
+    inputJar.set(runtimeTestJar.flatMap { it.archiveFile })
+    archiveClassifier = 'runtime-tests'
+    def mainReobf = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar)
+    mcVersion.set(mainReobf.flatMap { it.mcVersion })
+    srg.set(mainReobf.flatMap { it.srg })
+    fieldCsv.set(mainReobf.flatMap { it.fieldCsv })
+    methodCsv.set(mainReobf.flatMap { it.methodCsv })
+    exceptorCfg.set(mainReobf.flatMap { it.exceptorCfg })
+    recompMcJar.set(mainReobf.flatMap { it.recompMcJar })
+    referenceClasspath.from(sourceSets.runtimeTest.compileClasspath)
+}

@@ -1,0 +1,447 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/EmbossLimitMod.class
+  Last modified 1 de fev. de 1980; size 4804 bytes
+  SHA-256 checksum 13e8d564f978c14f6d66d8e9708705984c4ce32a750b378dffa3ca632046ecdb
+  Compiled from "EmbossLimitMod.java"
+public final class br.filipe.embosslimit.EmbossLimitMod implements net.minecraftforge.fml.common.network.IGuiHandler
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/EmbossLimitMod
+  super_class: #4                         // java/lang/Object
+  interfaces: 1, fields: 3, methods: 7, attributes: 3
+Constant pool:
+    #1 = Utf8               br/filipe/embosslimit/EmbossLimitMod
+    #2 = Class              #1            // br/filipe/embosslimit/EmbossLimitMod
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               net/minecraftforge/fml/common/network/IGuiHandler
+    #6 = Class              #5            // net/minecraftforge/fml/common/network/IGuiHandler
+    #7 = Utf8               EmbossLimitMod.java
+    #8 = Utf8               Lnet/minecraftforge/fml/common/Mod;
+    #9 = Utf8               modid
+   #10 = Utf8               embosslimit
+   #11 = Utf8               name
+   #12 = Utf8               Tinkers\' Extra Modifiers
+   #13 = Utf8               version
+   #14 = Utf8               0.1.0
+   #15 = Utf8               acceptedMinecraftVersions
+   #16 = Utf8               [1.12.2]
+   #17 = Utf8               dependencies
+   #18 = Utf8               required-after:forge@[14.23.5.2864,);required-after:mantle@[1.12-1.3.3.55];required-after:tconstruct@[1.12.2-2.13.0.209];after:tconmodmod;after:tconevo;after:conarm;after:enderio
+   #19 = Utf8               net/minecraftforge/fml/common/Mod$EventHandler
+   #20 = Class              #19           // net/minecraftforge/fml/common/Mod$EventHandler
+   #21 = Utf8               net/minecraftforge/fml/common/Mod
+   #22 = Class              #21           // net/minecraftforge/fml/common/Mod
+   #23 = Utf8               EventHandler
+   #24 = Utf8               MOD_ID
+   #25 = Utf8               Ljava/lang/String;
+   #26 = String             #10           // embosslimit
+   #27 = Utf8               LOG
+   #28 = Utf8               Lorg/apache/logging/log4j/Logger;
+   #29 = Utf8               aspectAccessor
+   #30 = Utf8               Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+   #31 = Utf8               <init>
+   #32 = Utf8               ()V
+   #33 = NameAndType        #31:#32       // "<init>":()V
+   #34 = Methodref          #4.#33        // java/lang/Object."<init>":()V
+   #35 = Utf8               this
+   #36 = Utf8               Lbr/filipe/embosslimit/EmbossLimitMod;
+   #37 = Utf8               init
+   #38 = Utf8               (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+   #39 = Utf8               Lnet/minecraftforge/fml/common/Mod$EventHandler;
+   #40 = Utf8               br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier1
+   #41 = Class              #40           // br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier1
+   #42 = Methodref          #41.#33       // br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier1."<init>":()V
+   #43 = Utf8               br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier2
+   #44 = Class              #43           // br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier2
+   #45 = Methodref          #44.#33       // br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier2."<init>":()V
+   #46 = Utf8               br/filipe/embosslimit/tconstruct/ModPickaxeTiller
+   #47 = Class              #46           // br/filipe/embosslimit/tconstruct/ModPickaxeTiller
+   #48 = Methodref          #47.#33       // br/filipe/embosslimit/tconstruct/ModPickaxeTiller."<init>":()V
+   #49 = Utf8               br/filipe/embosslimit/tconstruct/ModEnderTraveler
+   #50 = Class              #49           // br/filipe/embosslimit/tconstruct/ModEnderTraveler
+   #51 = Methodref          #50.#33       // br/filipe/embosslimit/tconstruct/ModEnderTraveler."<init>":()V
+   #52 = Utf8               br/filipe/embosslimit/tconstruct/ModToolMagnet
+   #53 = Class              #52           // br/filipe/embosslimit/tconstruct/ModToolMagnet
+   #54 = Methodref          #53.#33       // br/filipe/embosslimit/tconstruct/ModToolMagnet."<init>":()V
+   #55 = Utf8               br/filipe/embosslimit/tconstruct/ToggleTillingMessage
+   #56 = Class              #55           // br/filipe/embosslimit/tconstruct/ToggleTillingMessage
+   #57 = NameAndType        #37:#32       // init:()V
+   #58 = Methodref          #56.#57       // br/filipe/embosslimit/tconstruct/ToggleTillingMessage.init:()V
+   #59 = Utf8               net/minecraftforge/fml/common/network/NetworkRegistry
+   #60 = Class              #59           // net/minecraftforge/fml/common/network/NetworkRegistry
+   #61 = Utf8               INSTANCE
+   #62 = Utf8               Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+   #63 = NameAndType        #61:#62       // INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+   #64 = Fieldref           #60.#63       // net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+   #65 = Utf8               registerGuiHandler
+   #66 = Utf8               (Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+   #67 = NameAndType        #65:#66       // registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+   #68 = Methodref          #60.#67       // net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+   #69 = Utf8               net/minecraftforge/fml/common/event/FMLInitializationEvent
+   #70 = Class              #69           // net/minecraftforge/fml/common/event/FMLInitializationEvent
+   #71 = Utf8               getSide
+   #72 = Utf8               ()Lnet/minecraftforge/fml/relauncher/Side;
+   #73 = NameAndType        #71:#72       // getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+   #74 = Methodref          #70.#73       // net/minecraftforge/fml/common/event/FMLInitializationEvent.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+   #75 = Utf8               net/minecraftforge/fml/relauncher/Side
+   #76 = Class              #75           // net/minecraftforge/fml/relauncher/Side
+   #77 = Utf8               isClient
+   #78 = Utf8               ()Z
+   #79 = NameAndType        #77:#78       // isClient:()Z
+   #80 = Methodref          #76.#79       // net/minecraftforge/fml/relauncher/Side.isClient:()Z
+   #81 = Utf8               br/filipe/embosslimit/client/ClientRegistration
+   #82 = Class              #81           // br/filipe/embosslimit/client/ClientRegistration
+   #83 = Methodref          #82.#57       // br/filipe/embosslimit/client/ClientRegistration.init:()V
+   #84 = Utf8               event
+   #85 = Utf8               Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;
+   #86 = Utf8               postInit
+   #87 = Utf8               (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+   #88 = Utf8               br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+   #89 = Class              #88           // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+   #90 = Methodref          #89.#33       // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor."<init>":()V
+   #91 = NameAndType        #29:#30       // aspectAccessor:Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+   #92 = Fieldref           #2.#91        // br/filipe/embosslimit/EmbossLimitMod.aspectAccessor:Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+   #93 = NameAndType        #27:#28       // LOG:Lorg/apache/logging/log4j/Logger;
+   #94 = Fieldref           #2.#93        // br/filipe/embosslimit/EmbossLimitMod.LOG:Lorg/apache/logging/log4j/Logger;
+   #95 = Utf8               Installed capacity policy on {} embossment modifiers
+   #96 = String             #95           // Installed capacity policy on {} embossment modifiers
+   #97 = Utf8               install
+   #98 = Utf8               ()I
+   #99 = NameAndType        #97:#98       // install:()I
+  #100 = Methodref          #89.#99       // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.install:()I
+  #101 = Utf8               java/lang/Integer
+  #102 = Class              #101          // java/lang/Integer
+  #103 = Utf8               valueOf
+  #104 = Utf8               (I)Ljava/lang/Integer;
+  #105 = NameAndType        #103:#104     // valueOf:(I)Ljava/lang/Integer;
+  #106 = Methodref          #102.#105     // java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  #107 = Utf8               org/apache/logging/log4j/Logger
+  #108 = Class              #107          // org/apache/logging/log4j/Logger
+  #109 = Utf8               info
+  #110 = Utf8               (Ljava/lang/String;Ljava/lang/Object;)V
+  #111 = NameAndType        #109:#110     // info:(Ljava/lang/String;Ljava/lang/Object;)V
+  #112 = InterfaceMethodref #108.#111     // org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+  #113 = Utf8               Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;
+  #114 = Utf8               loadComplete
+  #115 = Utf8               (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+  #116 = Utf8               verify
+  #117 = NameAndType        #116:#32      // verify:()V
+  #118 = Methodref          #89.#117      // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.verify:()V
+  #119 = Utf8               Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;
+  #120 = Utf8               getServerGuiElement
+  #121 = Utf8               (ILnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;III)Ljava/lang/Object;
+  #122 = Utf8               net/minecraft/util/math/BlockPos
+  #123 = Class              #122          // net/minecraft/util/math/BlockPos
+  #124 = Utf8               (III)V
+  #125 = NameAndType        #31:#124      // "<init>":(III)V
+  #126 = Methodref          #123.#125     // net/minecraft/util/math/BlockPos."<init>":(III)V
+  #127 = Utf8               net/minecraft/world/World
+  #128 = Class              #127          // net/minecraft/world/World
+  #129 = Utf8               func_175625_s
+  #130 = Utf8               (Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+  #131 = NameAndType        #129:#130     // func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+  #132 = Methodref          #128.#131     // net/minecraft/world/World.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+  #133 = Utf8               br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+  #134 = Class              #133          // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+  #135 = Utf8               br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+  #136 = Class              #135          // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+  #137 = Utf8               net/minecraft/entity/player/EntityPlayer
+  #138 = Class              #137          // net/minecraft/entity/player/EntityPlayer
+  #139 = Utf8               field_71071_by
+  #140 = Utf8               Lnet/minecraft/entity/player/InventoryPlayer;
+  #141 = NameAndType        #139:#140     // field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+  #142 = Fieldref           #138.#141     // net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+  #143 = Utf8               (Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+  #144 = NameAndType        #31:#143      // "<init>":(Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+  #145 = Methodref          #136.#144     // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench."<init>":(Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+  #146 = Utf8               net/minecraft/tileentity/TileEntity
+  #147 = Class              #146          // net/minecraft/tileentity/TileEntity
+  #148 = Utf8               id
+  #149 = Utf8               I
+  #150 = Utf8               player
+  #151 = Utf8               Lnet/minecraft/entity/player/EntityPlayer;
+  #152 = Utf8               world
+  #153 = Utf8               Lnet/minecraft/world/World;
+  #154 = Utf8               x
+  #155 = Utf8               y
+  #156 = Utf8               z
+  #157 = Utf8               te
+  #158 = Utf8               Lnet/minecraft/tileentity/TileEntity;
+  #159 = Utf8               getClientGuiElement
+  #160 = Utf8               br/filipe/embosslimit/tconstruct/GuiModifierRemovalBench
+  #161 = Class              #160          // br/filipe/embosslimit/tconstruct/GuiModifierRemovalBench
+  #162 = Methodref          #161.#144     // br/filipe/embosslimit/tconstruct/GuiModifierRemovalBench."<init>":(Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+  #163 = Utf8               <clinit>
+  #164 = Utf8               org/apache/logging/log4j/LogManager
+  #165 = Class              #164          // org/apache/logging/log4j/LogManager
+  #166 = Utf8               getLogger
+  #167 = Utf8               (Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+  #168 = NameAndType        #166:#167     // getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+  #169 = Methodref          #165.#168     // org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+  #170 = Utf8               ConstantValue
+  #171 = Utf8               Code
+  #172 = Utf8               LineNumberTable
+  #173 = Utf8               LocalVariableTable
+  #174 = Utf8               StackMapTable
+  #175 = Utf8               RuntimeVisibleAnnotations
+  #176 = Utf8               InnerClasses
+  #177 = Utf8               SourceFile
+{
+  public static final java.lang.String MOD_ID;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String embosslimit
+
+  private static final org.apache.logging.log4j.Logger LOG;
+    descriptor: Lorg/apache/logging/log4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private br.filipe.embosslimit.tconstruct.ModifierAspectAccessor aspectAccessor;
+    descriptor: Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+    flags: (0x0002) ACC_PRIVATE
+
+  public br.filipe.embosslimit.EmbossLimitMod();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 30: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+
+  public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: new           #41                 // class br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier1
+         3: dup
+         4: invokespecial #42                 // Method br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier1."<init>":()V
+         7: pop
+         8: new           #44                 // class br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier2
+        11: dup
+        12: invokespecial #45                 // Method br/filipe/embosslimit/tconstruct/ModEmbossmentExpanderTier2."<init>":()V
+        15: pop
+        16: new           #47                 // class br/filipe/embosslimit/tconstruct/ModPickaxeTiller
+        19: dup
+        20: invokespecial #48                 // Method br/filipe/embosslimit/tconstruct/ModPickaxeTiller."<init>":()V
+        23: pop
+        24: new           #50                 // class br/filipe/embosslimit/tconstruct/ModEnderTraveler
+        27: dup
+        28: invokespecial #51                 // Method br/filipe/embosslimit/tconstruct/ModEnderTraveler."<init>":()V
+        31: pop
+        32: new           #53                 // class br/filipe/embosslimit/tconstruct/ModToolMagnet
+        35: dup
+        36: invokespecial #54                 // Method br/filipe/embosslimit/tconstruct/ModToolMagnet."<init>":()V
+        39: pop
+        40: invokestatic  #58                 // Method br/filipe/embosslimit/tconstruct/ToggleTillingMessage.init:()V
+        43: getstatic     #64                 // Field net/minecraftforge/fml/common/network/NetworkRegistry.INSTANCE:Lnet/minecraftforge/fml/common/network/NetworkRegistry;
+        46: aload_0
+        47: aload_0
+        48: invokevirtual #68                 // Method net/minecraftforge/fml/common/network/NetworkRegistry.registerGuiHandler:(Ljava/lang/Object;Lnet/minecraftforge/fml/common/network/IGuiHandler;)V
+        51: aload_1
+        52: invokevirtual #74                 // Method net/minecraftforge/fml/common/event/FMLInitializationEvent.getSide:()Lnet/minecraftforge/fml/relauncher/Side;
+        55: invokevirtual #80                 // Method net/minecraftforge/fml/relauncher/Side.isClient:()Z
+        58: ifeq          64
+        61: invokestatic  #83                 // Method br/filipe/embosslimit/client/ClientRegistration.init:()V
+        64: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 251 /* same_frame_extended */
+          offset_delta = 64
+      LineNumberTable:
+        line 38: 0
+        line 39: 8
+        line 40: 16
+        line 41: 24
+        line 42: 32
+        line 43: 40
+        line 44: 43
+        line 45: 51
+        line 46: 61
+        line 48: 64
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      65     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+            0      65     1 event   Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;
+    RuntimeVisibleAnnotations:
+      0: #39()
+        net.minecraftforge.fml.common.Mod$EventHandler
+
+  public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: new           #89                 // class br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+         4: dup
+         5: invokespecial #90                 // Method br/filipe/embosslimit/tconstruct/ModifierAspectAccessor."<init>":()V
+         8: putfield      #92                 // Field aspectAccessor:Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+        11: getstatic     #94                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        14: ldc           #96                 // String Installed capacity policy on {} embossment modifiers
+        16: aload_0
+        17: getfield      #92                 // Field aspectAccessor:Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+        20: invokevirtual #100                // Method br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.install:()I
+        23: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        26: invokeinterface #112,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+        31: return
+      LineNumberTable:
+        line 52: 0
+        line 53: 11
+        line 54: 31
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      32     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+            0      32     1 event   Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;
+    RuntimeVisibleAnnotations:
+      0: #39()
+        net.minecraftforge.fml.common.Mod$EventHandler
+
+  public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent);
+    descriptor: (Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #92                 // Field aspectAccessor:Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+         4: invokevirtual #118                // Method br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.verify:()V
+         7: return
+      LineNumberTable:
+        line 58: 0
+        line 59: 7
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+            0       8     1 event   Lnet/minecraftforge/fml/common/event/FMLLoadCompleteEvent;
+    RuntimeVisibleAnnotations:
+      0: #39()
+        net.minecraftforge.fml.common.Mod$EventHandler
+
+  public java.lang.Object getServerGuiElement(int, net.minecraft.entity.player.EntityPlayer, net.minecraft.world.World, int, int, int);
+    descriptor: (ILnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;III)Ljava/lang/Object;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=8, args_size=7
+         0: aload_3
+         1: new           #123                // class net/minecraft/util/math/BlockPos
+         4: dup
+         5: iload         4
+         7: iload         5
+         9: iload         6
+        11: invokespecial #126                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+        14: invokevirtual #132                // Method net/minecraft/world/World.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+        17: astore        7
+        19: iload_1
+        20: ifne          48
+        23: aload         7
+        25: instanceof    #134                // class br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+        28: ifeq          48
+        31: new           #136                // class br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+        34: dup
+        35: aload_2
+        36: getfield      #142                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+        39: aload         7
+        41: checkcast     #134                // class br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+        44: invokespecial #145                // Method br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench."<init>":(Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+        47: areturn
+        48: aconst_null
+        49: areturn
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 48
+          locals = [ class net/minecraft/tileentity/TileEntity ]
+      LineNumberTable:
+        line 63: 0
+        line 64: 19
+        line 65: 31
+        line 67: 48
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+            0      50     1    id   I
+            0      50     2 player   Lnet/minecraft/entity/player/EntityPlayer;
+            0      50     3 world   Lnet/minecraft/world/World;
+            0      50     4     x   I
+            0      50     5     y   I
+            0      50     6     z   I
+           19      31     7    te   Lnet/minecraft/tileentity/TileEntity;
+
+  public java.lang.Object getClientGuiElement(int, net.minecraft.entity.player.EntityPlayer, net.minecraft.world.World, int, int, int);
+    descriptor: (ILnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;III)Ljava/lang/Object;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=8, args_size=7
+         0: aload_3
+         1: new           #123                // class net/minecraft/util/math/BlockPos
+         4: dup
+         5: iload         4
+         7: iload         5
+         9: iload         6
+        11: invokespecial #126                // Method net/minecraft/util/math/BlockPos."<init>":(III)V
+        14: invokevirtual #132                // Method net/minecraft/world/World.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+        17: astore        7
+        19: iload_1
+        20: ifne          48
+        23: aload         7
+        25: instanceof    #134                // class br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+        28: ifeq          48
+        31: new           #161                // class br/filipe/embosslimit/tconstruct/GuiModifierRemovalBench
+        34: dup
+        35: aload_2
+        36: getfield      #142                // Field net/minecraft/entity/player/EntityPlayer.field_71071_by:Lnet/minecraft/entity/player/InventoryPlayer;
+        39: aload         7
+        41: checkcast     #134                // class br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+        44: invokespecial #162                // Method br/filipe/embosslimit/tconstruct/GuiModifierRemovalBench."<init>":(Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+        47: areturn
+        48: aconst_null
+        49: areturn
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 48
+          locals = [ class net/minecraft/tileentity/TileEntity ]
+      LineNumberTable:
+        line 72: 0
+        line 73: 19
+        line 74: 31
+        line 76: 48
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0  this   Lbr/filipe/embosslimit/EmbossLimitMod;
+            0      50     1    id   I
+            0      50     2 player   Lnet/minecraft/entity/player/EntityPlayer;
+            0      50     3 world   Lnet/minecraft/world/World;
+            0      50     4     x   I
+            0      50     5     y   I
+            0      50     6     z   I
+           19      31     7    te   Lnet/minecraft/tileentity/TileEntity;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc           #26                 // String embosslimit
+         2: invokestatic  #169                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #94                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+         8: return
+      LineNumberTable:
+        line 32: 0
+}
+InnerClasses:
+  public static #23= #20 of #22;          // EventHandler=class net/minecraftforge/fml/common/Mod$EventHandler of class net/minecraftforge/fml/common/Mod
+SourceFile: "EmbossLimitMod.java"
+RuntimeVisibleAnnotations:
+  0: #8(#9=s#10,#11=s#12,#13=s#14,#15=s#16,#17=s#18)
+    net.minecraftforge.fml.common.Mod(
+      modid="embosslimit"
+      name="Tinkers\' Extra Modifiers"
+      version="0.1.0"
+      acceptedMinecraftVersions="[1.12.2]"
+      dependencies="required-after:forge@[14.23.5.2864,);required-after:mantle@[1.12-1.3.3.55];required-after:tconstruct@[1.12.2-2.13.0.209];after:tconmodmod;after:tconevo;after:conarm;after:enderio"
+    )

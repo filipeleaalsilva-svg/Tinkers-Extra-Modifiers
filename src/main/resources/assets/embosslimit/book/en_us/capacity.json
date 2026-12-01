@@ -1,0 +1,20 @@
+{
+  "text": [
+    {
+      "text": "Tools start with room for 1 embossment. Expander I raises capacity to 2; Expander II raises it to 3. Each expander costs 1 normal modifier slot."
+    },
+    {
+      "text": "\n\n"
+    },
+    {
+      "text": "Apply I at a Tool Station or Tool Forge, then II in a separate operation. Each can be used once. Armor is not supported."
+    },
+    {
+      "text": "\n\n"
+    },
+    {
+      "text": "The tooltip shows used/limit. Gold means full. Existing embossments are preserved, including tools above their limit."
+    }
+  ],
+  "title": "EmbossLimit"
+}

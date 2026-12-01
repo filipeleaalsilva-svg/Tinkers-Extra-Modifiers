@@ -1,0 +1,184 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/tconstruct/ModToolMagnet.class
+  Last modified 1 de fev. de 1980; size 1914 bytes
+  SHA-256 checksum 02bddf2231050820afb31307a6079b1149b986b1c08536a1fbb2ee1f1b4676ab
+  Compiled from "ModToolMagnet.java"
+public final class br.filipe.embosslimit.tconstruct.ModToolMagnet extends slimeknights.tconstruct.tools.modifiers.ToolModifier
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/tconstruct/ModToolMagnet
+  super_class: #4                         // slimeknights/tconstruct/tools/modifiers/ToolModifier
+  interfaces: 0, fields: 0, methods: 3, attributes: 2
+Constant pool:
+   #1 = Utf8               br/filipe/embosslimit/tconstruct/ModToolMagnet
+   #2 = Class              #1             // br/filipe/embosslimit/tconstruct/ModToolMagnet
+   #3 = Utf8               slimeknights/tconstruct/tools/modifiers/ToolModifier
+   #4 = Class              #3             // slimeknights/tconstruct/tools/modifiers/ToolModifier
+   #5 = Utf8               ModToolMagnet.java
+   #6 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+   #7 = Class              #6             // slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+   #8 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect
+   #9 = Class              #8             // slimeknights/tconstruct/library/modifiers/ModifierAspect
+  #10 = Utf8               SingleAspect
+  #11 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+  #12 = Class              #11            // slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+  #13 = Utf8               DataAspect
+  #14 = Utf8               <init>
+  #15 = Utf8               ()V
+  #16 = Utf8               magnet
+  #17 = String             #16            // magnet
+  #18 = Integer            14039867
+  #19 = Utf8               (Ljava/lang/String;I)V
+  #20 = NameAndType        #14:#19        // "<init>":(Ljava/lang/String;I)V
+  #21 = Methodref          #4.#20         // slimeknights/tconstruct/tools/modifiers/ToolModifier."<init>":(Ljava/lang/String;I)V
+  #22 = Utf8               br/filipe/embosslimit/item/EmbossLimitItems
+  #23 = Class              #22            // br/filipe/embosslimit/item/EmbossLimitItems
+  #24 = Utf8               MAGNET_CORE
+  #25 = Utf8               Lnet/minecraft/item/Item;
+  #26 = NameAndType        #24:#25        // MAGNET_CORE:Lnet/minecraft/item/Item;
+  #27 = Fieldref           #23.#26        // br/filipe/embosslimit/item/EmbossLimitItems.MAGNET_CORE:Lnet/minecraft/item/Item;
+  #28 = Utf8               addItem
+  #29 = Utf8               (Lnet/minecraft/item/Item;)V
+  #30 = NameAndType        #28:#29        // addItem:(Lnet/minecraft/item/Item;)V
+  #31 = Methodref          #2.#30         // br/filipe/embosslimit/tconstruct/ModToolMagnet.addItem:(Lnet/minecraft/item/Item;)V
+  #32 = Utf8               (Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #33 = NameAndType        #14:#32        // "<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #34 = Methodref          #7.#33         // slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #35 = Methodref          #12.#33        // slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #36 = Utf8               freeModifier
+  #37 = Utf8               Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #38 = NameAndType        #36:#37        // freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #39 = Fieldref           #9.#38         // slimeknights/tconstruct/library/modifiers/ModifierAspect.freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #40 = Utf8               addAspects
+  #41 = Utf8               ([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #42 = NameAndType        #40:#41        // addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #43 = Methodref          #2.#42         // br/filipe/embosslimit/tconstruct/ModToolMagnet.addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #44 = Utf8               this
+  #45 = Utf8               Lbr/filipe/embosslimit/tconstruct/ModToolMagnet;
+  #46 = Utf8               canApplyCustom
+  #47 = Utf8               (Lnet/minecraft/item/ItemStack;)Z
+  #48 = Utf8               slimeknights/tconstruct/library/modifiers/TinkerGuiException
+  #49 = Class              #48            // slimeknights/tconstruct/library/modifiers/TinkerGuiException
+  #50 = Utf8               br/filipe/embosslimit/tconstruct/ToolMagnet
+  #51 = Class              #50            // br/filipe/embosslimit/tconstruct/ToolMagnet
+  #52 = Utf8               isEligibleTool
+  #53 = NameAndType        #52:#47        // isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #54 = Methodref          #51.#53        // br/filipe/embosslimit/tconstruct/ToolMagnet.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #55 = Utf8               stack
+  #56 = Utf8               Lnet/minecraft/item/ItemStack;
+  #57 = Utf8               applyEffect
+  #58 = Utf8               (Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/nbt/NBTTagCompound;)V
+  #59 = Utf8               embosslimit_magnet_active
+  #60 = String             #59            // embosslimit_magnet_active
+  #61 = Utf8               net/minecraft/nbt/NBTTagCompound
+  #62 = Class              #61            // net/minecraft/nbt/NBTTagCompound
+  #63 = Utf8               func_74764_b
+  #64 = Utf8               (Ljava/lang/String;)Z
+  #65 = NameAndType        #63:#64        // func_74764_b:(Ljava/lang/String;)Z
+  #66 = Methodref          #62.#65        // net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+  #67 = Utf8               func_74757_a
+  #68 = Utf8               (Ljava/lang/String;Z)V
+  #69 = NameAndType        #67:#68        // func_74757_a:(Ljava/lang/String;Z)V
+  #70 = Methodref          #62.#69        // net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+  #71 = Utf8               root
+  #72 = Utf8               Lnet/minecraft/nbt/NBTTagCompound;
+  #73 = Utf8               modifierTag
+  #74 = Utf8               Code
+  #75 = Utf8               LineNumberTable
+  #76 = Utf8               LocalVariableTable
+  #77 = Utf8               Exceptions
+  #78 = Utf8               StackMapTable
+  #79 = Utf8               InnerClasses
+  #80 = Utf8               SourceFile
+{
+  public br.filipe.embosslimit.tconstruct.ModToolMagnet();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #17                 // String magnet
+         3: ldc           #18                 // int 14039867
+         5: invokespecial #21                 // Method slimeknights/tconstruct/tools/modifiers/ToolModifier."<init>":(Ljava/lang/String;I)V
+         8: aload_0
+         9: getstatic     #27                 // Field br/filipe/embosslimit/item/EmbossLimitItems.MAGNET_CORE:Lnet/minecraft/item/Item;
+        12: invokevirtual #31                 // Method addItem:(Lnet/minecraft/item/Item;)V
+        15: aload_0
+        16: iconst_3
+        17: anewarray     #9                  // class slimeknights/tconstruct/library/modifiers/ModifierAspect
+        20: dup
+        21: iconst_0
+        22: new           #7                  // class slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+        25: dup
+        26: aload_0
+        27: invokespecial #34                 // Method slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+        30: aastore
+        31: dup
+        32: iconst_1
+        33: new           #12                 // class slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+        36: dup
+        37: aload_0
+        38: invokespecial #35                 // Method slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+        41: aastore
+        42: dup
+        43: iconst_2
+        44: getstatic     #39                 // Field slimeknights/tconstruct/library/modifiers/ModifierAspect.freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+        47: aastore
+        48: invokevirtual #43                 // Method addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+        51: return
+      LineNumberTable:
+        line 12: 0
+        line 13: 8
+        line 14: 15
+        line 16: 51
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      52     0  this   Lbr/filipe/embosslimit/tconstruct/ModToolMagnet;
+
+  protected boolean canApplyCustom(net.minecraft.item.ItemStack) throws slimeknights.tconstruct.library.modifiers.TinkerGuiException;
+    descriptor: (Lnet/minecraft/item/ItemStack;)Z
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokestatic  #54                 // Method br/filipe/embosslimit/tconstruct/ToolMagnet.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+         4: ireturn
+      LineNumberTable:
+        line 20: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lbr/filipe/embosslimit/tconstruct/ModToolMagnet;
+            0       5     1 stack   Lnet/minecraft/item/ItemStack;
+    Exceptions:
+      throws slimeknights.tconstruct.library.modifiers.TinkerGuiException
+
+  public void applyEffect(net.minecraft.nbt.NBTTagCompound, net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/nbt/NBTTagCompound;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_1
+         1: ldc           #60                 // String embosslimit_magnet_active
+         3: invokevirtual #66                 // Method net/minecraft/nbt/NBTTagCompound.func_74764_b:(Ljava/lang/String;)Z
+         6: ifne          16
+         9: aload_1
+        10: ldc           #60                 // String embosslimit_magnet_active
+        12: iconst_0
+        13: invokevirtual #70                 // Method net/minecraft/nbt/NBTTagCompound.func_74757_a:(Ljava/lang/String;Z)V
+        16: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 16 /* same */
+      LineNumberTable:
+        line 25: 0
+        line 26: 9
+        line 28: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      17     0  this   Lbr/filipe/embosslimit/tconstruct/ModToolMagnet;
+            0      17     1  root   Lnet/minecraft/nbt/NBTTagCompound;
+            0      17     2 modifierTag   Lnet/minecraft/nbt/NBTTagCompound;
+}
+InnerClasses:
+  public static #10= #7 of #9;            // SingleAspect=class slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect of class slimeknights/tconstruct/library/modifiers/ModifierAspect
+  public static #13= #12 of #9;           // DataAspect=class slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect of class slimeknights/tconstruct/library/modifiers/ModifierAspect
+SourceFile: "ModToolMagnet.java"

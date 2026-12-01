@@ -1,0 +1,29 @@
+{
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "gemDiamond"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "O": {
+      "type": "forge:ore_dict",
+      "ore": "obsidian"
+    }
+  },
+  "result": {
+    "item": "embosslimit:modifier_removal_bench",
+    "count": 1
+  },
+  "pattern": [
+    "GGG",
+    "DCD",
+    "OOO"
+  ],
+  "type": "forge:ore_shaped"
+}

@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "default": "embosslimit:items/modifiers/ender_traveler",
+    "pickaxe": "embosslimit:items/modifiers/pickaxe/ender_traveler",
+    "shovel": "embosslimit:items/modifiers/shovel/ender_traveler",
+    "hatchet": "embosslimit:items/modifiers/hatchet/ender_traveler",
+    "mattock": "embosslimit:items/modifiers/hatchet/ender_traveler",
+    "hammer": "embosslimit:items/modifiers/pickaxe/ender_traveler",
+    "excavator": "embosslimit:items/modifiers/shovel/ender_traveler",
+    "lumberaxe": "embosslimit:items/modifiers/hatchet/ender_traveler",
+    "broadsword": "embosslimit:items/modifiers/broadsword/ender_traveler",
+    "longsword": "embosslimit:items/modifiers/broadsword/ender_traveler",
+    "rapier": "embosslimit:items/modifiers/broadsword/ender_traveler",
+    "cleaver": "embosslimit:items/modifiers/broadsword/ender_traveler",
+    "scythe": "embosslimit:items/modifiers/broadsword/ender_traveler",
+    "frypan": "embosslimit:items/modifiers/ender_traveler",
+    "battlesign": "embosslimit:items/modifiers/ender_traveler",
+    "kama": "embosslimit:items/modifiers/ender_traveler",
+    "shortbow": "embosslimit:items/modifiers/ender_traveler",
+    "longbow": "embosslimit:items/modifiers/ender_traveler",
+    "crossbow": "embosslimit:items/modifiers/ender_traveler",
+    "arrow": "embosslimit:items/modifiers/ender_traveler",
+    "bolt": "embosslimit:items/modifiers/ender_traveler",
+    "shuriken": "embosslimit:items/modifiers/ender_traveler"
+  }
+}

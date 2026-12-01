@@ -1,0 +1,11 @@
+[
+  {
+    "name": "embosslimit",
+    "icon": {
+      "item": {
+        "id": "embosslimit:embossment_expander_1"
+      }
+    },
+    "data": "pages.json"
+  }
+]

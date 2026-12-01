@@ -1,0 +1,30 @@
+{
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "gemLapis"
+    }
+  },
+  "result": {
+    "item": "embosslimit:magnet",
+    "count": 1
+  },
+  "pattern": [
+    "RIR",
+    "IGI",
+    "LIL"
+  ],
+  "type": "forge:ore_shaped"
+}

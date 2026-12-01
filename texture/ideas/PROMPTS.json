@@ -1,0 +1,17 @@
+[
+  {
+    "concept": 1,
+    "prompt": "Use case: stylized-concept. Create a Minecraft 1.12.2 inventory sprite sheet for the EmbossLimit mod. Concept 1: FORGE SEAL. Exactly TWO sprites, Tier I on left, Tier II on right. Image is a horizontal 2:1 sheet consisting of two equally sized square transparent tiles. Each tile represents EXACTLY a 16x16 logical pixel grid, sprite confined to central 14x14 pixels with 1 pixel transparent margin. Render enlarged with nearest-neighbor, every logical pixel a flat sharp square, NO fine details smaller than one grid cell, NO antialiasing, NO gradients, NO text, NO labels, NO ground shadow, NO painted checkerboard. Tier I: chunky square steel/cobalt smithing seal with four clipped corners, dark blue metal border, cyan inset rune that resembles two opening brackets. Tier II: visibly upgraded same silhouette, golden manyullyn forging seal with warm gold border, purple inset, two small cyan rune notches. Limited classic vanilla Minecraft palette, strong readable silhouettes. Fully transparent actual alpha background. These must read as practical smithing upgrades, not jewelry or rings.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "concept": 2,
+    "prompt": "Use case: stylized-concept. Minecraft 1.12.2 item texture concept 2 for EmbossLimit: RUNIC CRYSTAL. Exactly two sprites Tier I left and Tier II right in a horizontal 2:1 sprite sheet of two equally sized square transparent tiles. Every tile represents EXACTLY a 16x16 logical pixel grid. One logical pixel transparent margin all sides. Hard chunky grid-aligned pixels. Tier I a single pointed diamond-shaped cyan crystal shard embedded in a dark iron U-shaped forging clamp with a copper bottom pin. Tier II two violet crystal prongs in a richer golden clamp, cyan center pixel, visibly upgraded same object family. Vanilla Minecraft inventory-item style, flat 5-8 color palette per sprite with discrete pixel highlights and shadows, diagonal stepped outlines, instantly readable at 16x16. No smooth gradients, no antialiasing, no small fine artwork, no text, no labels, no rings, no floating sparkle effects, no checkerboard or floor. Actual transparent background. Display the logical 16x16 sprites at a large nearest-neighbor scale; every pixel is a uniform square. Isolated sprites only.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "concept": 3,
+    "prompt": "Use case: stylized-concept. Minecraft 1.12.2 inventory sprite sheet, EmbossLimit concept 3: EXPANSION GEAR. Exactly two sprites side by side on a horizontal 2:1 transparent sheet split into equal square tiles. Each tile is EXACTLY a 16x16 logical pixel grid, all shapes aligned to that grid. Enlarge the sprites with nearest-neighbor. Tier I left: chunky eight-toothed dark iron cog with copper face, square cyan core and short simple cyan outward-pointing left/right arrow notches. Tier II right: same recognizable gear upgraded to golden teeth, dark purple manyullyn face and brilliant diamond-blue square core, four simple outward notches to suggest more capacity. Mechanical and smithing themed, clear equipment upgrade item, NOT a ring. Each sprite fills 14x14 logical pixels with 1px transparent border. Vanilla Minecraft pixel art, only flat discrete square pixels, 6-8 colors per sprite, strong contrast, upper-left highlights. No text or labels, no ground, no shadow outside sprite, no antialiasing, no gradients, no smooth circles, no realistic material, no checkerboard. True transparent alpha background.",
+    "mode": "built-in image_gen"
+  }
+]

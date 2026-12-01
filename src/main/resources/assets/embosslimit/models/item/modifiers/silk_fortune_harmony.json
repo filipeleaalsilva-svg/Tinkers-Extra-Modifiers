@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "default": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "pickaxe": "embosslimit:items/modifiers/pickaxe/silk_fortune_harmony",
+    "shovel": "embosslimit:items/modifiers/shovel/silk_fortune_harmony",
+    "hatchet": "embosslimit:items/modifiers/hatchet/silk_fortune_harmony",
+    "mattock": "embosslimit:items/modifiers/hatchet/silk_fortune_harmony",
+    "hammer": "embosslimit:items/modifiers/pickaxe/silk_fortune_harmony",
+    "excavator": "embosslimit:items/modifiers/shovel/silk_fortune_harmony",
+    "lumberaxe": "embosslimit:items/modifiers/hatchet/silk_fortune_harmony",
+    "broadsword": "embosslimit:items/modifiers/broadsword/silk_fortune_harmony",
+    "longsword": "embosslimit:items/modifiers/broadsword/silk_fortune_harmony",
+    "rapier": "embosslimit:items/modifiers/broadsword/silk_fortune_harmony",
+    "cleaver": "embosslimit:items/modifiers/broadsword/silk_fortune_harmony",
+    "scythe": "embosslimit:items/modifiers/broadsword/silk_fortune_harmony",
+    "frypan": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "battlesign": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "kama": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "shortbow": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "longbow": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "crossbow": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "arrow": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "bolt": "embosslimit:items/modifiers/silk_fortune_harmony",
+    "shuriken": "embosslimit:items/modifiers/silk_fortune_harmony"
+  }
+}

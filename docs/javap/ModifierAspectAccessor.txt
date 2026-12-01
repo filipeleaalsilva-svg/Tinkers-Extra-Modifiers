@@ -1,0 +1,675 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.class
+  Last modified 1 de fev. de 1980; size 5200 bytes
+  SHA-256 checksum 6f8a01368d4c773f6c7e704c0c13668b03b492c75cd4d2d9ab0e35df55e6ddd7
+  Compiled from "ModifierAspectAccessor.java"
+public final class br.filipe.embosslimit.tconstruct.ModifierAspectAccessor
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 6, attributes: 1
+Constant pool:
+    #1 = Utf8               br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+    #2 = Class              #1            // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               ModifierAspectAccessor.java
+    #6 = Utf8               ORIGINAL
+    #7 = Utf8               Ljava/lang/String;
+    #8 = Utf8               slimeknights.tconstruct.tools.modifiers.ModExtraTrait$ExtraTraitAspect
+    #9 = String             #8            // slimeknights.tconstruct.tools.modifiers.ModExtraTrait$ExtraTraitAspect
+   #10 = Utf8               aspectsField
+   #11 = Utf8               Ljava/lang/reflect/Field;
+   #12 = Utf8               <init>
+   #13 = Utf8               ()V
+   #14 = Utf8               java/lang/ReflectiveOperationException
+   #15 = Class              #14           // java/lang/ReflectiveOperationException
+   #16 = Utf8               java/lang/SecurityException
+   #17 = Class              #16           // java/lang/SecurityException
+   #18 = NameAndType        #12:#13       // "<init>":()V
+   #19 = Methodref          #4.#18        // java/lang/Object."<init>":()V
+   #20 = Utf8               slimeknights/tconstruct/library/modifiers/Modifier
+   #21 = Class              #20           // slimeknights/tconstruct/library/modifiers/Modifier
+   #22 = Utf8               aspects
+   #23 = String             #22           // aspects
+   #24 = Utf8               java/lang/Class
+   #25 = Class              #24           // java/lang/Class
+   #26 = Utf8               getDeclaredField
+   #27 = Utf8               (Ljava/lang/String;)Ljava/lang/reflect/Field;
+   #28 = NameAndType        #26:#27       // getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+   #29 = Methodref          #25.#28       // java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+   #30 = NameAndType        #10:#11       // aspectsField:Ljava/lang/reflect/Field;
+   #31 = Fieldref           #2.#30        // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.aspectsField:Ljava/lang/reflect/Field;
+   #32 = Utf8               java/util/List
+   #33 = Class              #32           // java/util/List
+   #34 = Utf8               java/lang/reflect/Field
+   #35 = Class              #34           // java/lang/reflect/Field
+   #36 = Utf8               getType
+   #37 = Utf8               ()Ljava/lang/Class;
+   #38 = NameAndType        #36:#37       // getType:()Ljava/lang/Class;
+   #39 = Methodref          #35.#38       // java/lang/reflect/Field.getType:()Ljava/lang/Class;
+   #40 = Utf8               isAssignableFrom
+   #41 = Utf8               (Ljava/lang/Class;)Z
+   #42 = NameAndType        #40:#41       // isAssignableFrom:(Ljava/lang/Class;)Z
+   #43 = Methodref          #25.#42       // java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+   #44 = Utf8               java/lang/NoSuchFieldException
+   #45 = Class              #44           // java/lang/NoSuchFieldException
+   #46 = Utf8               aspects is not a List
+   #47 = String             #46           // aspects is not a List
+   #48 = Utf8               (Ljava/lang/String;)V
+   #49 = NameAndType        #12:#48       // "<init>":(Ljava/lang/String;)V
+   #50 = Methodref          #45.#49       // java/lang/NoSuchFieldException."<init>":(Ljava/lang/String;)V
+   #51 = Utf8               setAccessible
+   #52 = Utf8               (Z)V
+   #53 = NameAndType        #51:#52       // setAccessible:(Z)V
+   #54 = Methodref          #35.#53       // java/lang/reflect/Field.setAccessible:(Z)V
+   #55 = Utf8               java/lang/Exception
+   #56 = Class              #55           // java/lang/Exception
+   #57 = Utf8               java/lang/IllegalStateException
+   #58 = Class              #57           // java/lang/IllegalStateException
+   #59 = Utf8               EmbossLimit cannot access the audited Tinkers aspects field
+   #60 = String             #59           // EmbossLimit cannot access the audited Tinkers aspects field
+   #61 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+   #62 = NameAndType        #12:#61       // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #63 = Methodref          #58.#62       // java/lang/IllegalStateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #64 = Utf8               e
+   #65 = Utf8               Ljava/lang/Exception;
+   #66 = Utf8               this
+   #67 = Utf8               Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+   #68 = Utf8               (Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+   #69 = Utf8               (Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List<Lslimeknights/tconstruct/library/modifiers/ModifierAspect;>;
+   #70 = Utf8               java/lang/IllegalAccessException
+   #71 = Class              #70           // java/lang/IllegalAccessException
+   #72 = Utf8               get
+   #73 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #74 = NameAndType        #72:#73       // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #75 = Methodref          #35.#74       // java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #76 = Utf8               java/lang/StringBuilder
+   #77 = Class              #76           // java/lang/StringBuilder
+   #78 = Methodref          #77.#18       // java/lang/StringBuilder."<init>":()V
+   #79 = Utf8               EmbossLimit cannot read aspects for
+   #80 = String             #79           // EmbossLimit cannot read aspects for
+   #81 = Utf8               append
+   #82 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #83 = NameAndType        #81:#82       // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #84 = Methodref          #77.#83       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #85 = Utf8               getIdentifier
+   #86 = Utf8               ()Ljava/lang/String;
+   #87 = NameAndType        #85:#86       // getIdentifier:()Ljava/lang/String;
+   #88 = Methodref          #21.#87       // slimeknights/tconstruct/library/modifiers/Modifier.getIdentifier:()Ljava/lang/String;
+   #89 = Utf8               toString
+   #90 = NameAndType        #89:#86       // toString:()Ljava/lang/String;
+   #91 = Methodref          #77.#90       // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #92 = Utf8               Ljava/lang/IllegalAccessException;
+   #93 = Utf8               modifier
+   #94 = Utf8               Lslimeknights/tconstruct/library/modifiers/Modifier;
+   #95 = Utf8               install
+   #96 = Utf8               ()I
+   #97 = Utf8               targets
+   #98 = Utf8               ()Ljava/util/List;
+   #99 = NameAndType        #97:#98       // targets:()Ljava/util/List;
+  #100 = Methodref          #2.#99        // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.targets:()Ljava/util/List;
+  #101 = Utf8               isEmpty
+  #102 = Utf8               ()Z
+  #103 = NameAndType        #101:#102     // isEmpty:()Z
+  #104 = InterfaceMethodref #33.#103      // java/util/List.isEmpty:()Z
+  #105 = Utf8               EmbossLimit found no embossment modifiers
+  #106 = String             #105          // EmbossLimit found no embossment modifiers
+  #107 = Methodref          #58.#49       // java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+  #108 = Utf8               iterator
+  #109 = Utf8               ()Ljava/util/Iterator;
+  #110 = NameAndType        #108:#109     // iterator:()Ljava/util/Iterator;
+  #111 = InterfaceMethodref #33.#110      // java/util/List.iterator:()Ljava/util/Iterator;
+  #112 = Utf8               java/util/Iterator
+  #113 = Class              #112          // java/util/Iterator
+  #114 = Utf8               hasNext
+  #115 = NameAndType        #114:#102     // hasNext:()Z
+  #116 = InterfaceMethodref #113.#115     // java/util/Iterator.hasNext:()Z
+  #117 = Utf8               next
+  #118 = Utf8               ()Ljava/lang/Object;
+  #119 = NameAndType        #117:#118     // next:()Ljava/lang/Object;
+  #120 = InterfaceMethodref #113.#119     // java/util/Iterator.next:()Ljava/lang/Object;
+  #121 = Utf8               slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+  #122 = Class              #121          // slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+  #123 = Utf8               validate
+  #124 = Utf8               (Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+  #125 = NameAndType        #123:#124     // validate:(Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+  #126 = Methodref          #2.#125       // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.validate:(Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+  #127 = NameAndType        #22:#68       // aspects:(Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+  #128 = Methodref          #2.#127       // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.aspects:(Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+  #129 = Utf8               size
+  #130 = NameAndType        #129:#96      // size:()I
+  #131 = InterfaceMethodref #33.#130      // java/util/List.size:()I
+  #132 = Utf8               (I)Ljava/lang/Object;
+  #133 = NameAndType        #72:#132      // get:(I)Ljava/lang/Object;
+  #134 = InterfaceMethodref #33.#133      // java/util/List.get:(I)Ljava/lang/Object;
+  #135 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect
+  #136 = Class              #135          // slimeknights/tconstruct/library/modifiers/ModifierAspect
+  #137 = Utf8               getClass
+  #138 = NameAndType        #137:#37      // getClass:()Ljava/lang/Class;
+  #139 = Methodref          #4.#138       // java/lang/Object.getClass:()Ljava/lang/Class;
+  #140 = Utf8               getName
+  #141 = NameAndType        #140:#86      // getName:()Ljava/lang/String;
+  #142 = Methodref          #25.#141      // java/lang/Class.getName:()Ljava/lang/String;
+  #143 = Utf8               java/lang/String
+  #144 = Class              #143          // java/lang/String
+  #145 = Utf8               equals
+  #146 = Utf8               (Ljava/lang/Object;)Z
+  #147 = NameAndType        #145:#146     // equals:(Ljava/lang/Object;)Z
+  #148 = Methodref          #144.#147     // java/lang/String.equals:(Ljava/lang/Object;)Z
+  #149 = Utf8               br/filipe/embosslimit/tconstruct/EmbossLimitAspect
+  #150 = Class              #149          // br/filipe/embosslimit/tconstruct/EmbossLimitAspect
+  #151 = Utf8               (Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #152 = NameAndType        #12:#151      // "<init>":(Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #153 = Methodref          #150.#152     // br/filipe/embosslimit/tconstruct/EmbossLimitAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #154 = Utf8               set
+  #155 = Utf8               (ILjava/lang/Object;)Ljava/lang/Object;
+  #156 = NameAndType        #154:#155     // set:(ILjava/lang/Object;)Ljava/lang/Object;
+  #157 = InterfaceMethodref #33.#156      // java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+  #158 = Utf8               verify
+  #159 = NameAndType        #158:#13      // verify:()V
+  #160 = Methodref          #2.#159       // br/filipe/embosslimit/tconstruct/ModifierAspectAccessor.verify:()V
+  #161 = Utf8               Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;
+  #162 = Utf8               aspect
+  #163 = Utf8               Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #164 = Utf8               i
+  #165 = Utf8               I
+  #166 = Utf8               Ljava/util/List<Lslimeknights/tconstruct/library/modifiers/ModifierAspect;>;
+  #167 = Utf8               Ljava/util/List;
+  #168 = Utf8               modifiers
+  #169 = Utf8               Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+  #170 = Utf8               EmbossLimit lost its embossment modifiers
+  #171 = String             #170          // EmbossLimit lost its embossment modifiers
+  #172 = Utf8               EmbossLimit incompatible aspects for
+  #173 = String             #172          // EmbossLimit incompatible aspects for
+  #174 = Methodref          #122.#87      // slimeknights/tconstruct/tools/modifiers/ModExtraTrait.getIdentifier:()Ljava/lang/String;
+  #175 = Utf8               : original=
+  #176 = String             #175          // : original=
+  #177 = Utf8               (I)Ljava/lang/StringBuilder;
+  #178 = NameAndType        #81:#177      // append:(I)Ljava/lang/StringBuilder;
+  #179 = Methodref          #77.#178      // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+  #180 = Utf8               , replacement=
+  #181 = String             #180          // , replacement=
+  #182 = Utf8               . Use the audited Tinkers version and TMM globalUnlimitedEmboss=false.
+  #183 = String             #182          // . Use the audited Tinkers version and TMM globalUnlimitedEmboss=false.
+  #184 = Utf8               installed
+  #185 = Utf8               Z
+  #186 = Utf8               originals
+  #187 = Utf8               replacements
+  #188 = Utf8               ()Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+  #189 = Utf8               java/util/ArrayList
+  #190 = Class              #189          // java/util/ArrayList
+  #191 = Methodref          #190.#18      // java/util/ArrayList."<init>":()V
+  #192 = Utf8               slimeknights/tconstruct/library/TinkerRegistry
+  #193 = Class              #192          // slimeknights/tconstruct/library/TinkerRegistry
+  #194 = Utf8               getAllModifiers
+  #195 = Utf8               ()Ljava/util/Collection;
+  #196 = NameAndType        #194:#195     // getAllModifiers:()Ljava/util/Collection;
+  #197 = Methodref          #193.#196     // slimeknights/tconstruct/library/TinkerRegistry.getAllModifiers:()Ljava/util/Collection;
+  #198 = Utf8               java/util/Collection
+  #199 = Class              #198          // java/util/Collection
+  #200 = InterfaceMethodref #199.#110     // java/util/Collection.iterator:()Ljava/util/Iterator;
+  #201 = Utf8               slimeknights/tconstruct/library/modifiers/IModifier
+  #202 = Class              #201          // slimeknights/tconstruct/library/modifiers/IModifier
+  #203 = Utf8               add
+  #204 = NameAndType        #203:#146     // add:(Ljava/lang/Object;)Z
+  #205 = InterfaceMethodref #33.#204      // java/util/List.add:(Ljava/lang/Object;)Z
+  #206 = Utf8               Lslimeknights/tconstruct/library/modifiers/IModifier;
+  #207 = Utf8               result
+  #208 = Utf8               ConstantValue
+  #209 = Utf8               Code
+  #210 = Utf8               StackMapTable
+  #211 = Utf8               LineNumberTable
+  #212 = Utf8               LocalVariableTable
+  #213 = Utf8               Signature
+  #214 = Utf8               LocalVariableTypeTable
+  #215 = Utf8               SourceFile
+{
+  private static final java.lang.String ORIGINAL;
+    descriptor: Ljava/lang/String;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String slimeknights.tconstruct.tools.modifiers.ModExtraTrait$ExtraTraitAspect
+
+  private final java.lang.reflect.Field aspectsField;
+    descriptor: Ljava/lang/reflect/Field;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public br.filipe.embosslimit.tconstruct.ModifierAspectAccessor();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=1
+         0: aload_0
+         1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #21                 // class slimeknights/tconstruct/library/modifiers/Modifier
+         7: ldc           #23                 // String aspects
+         9: invokevirtual #29                 // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+        12: putfield      #31                 // Field aspectsField:Ljava/lang/reflect/Field;
+        15: ldc           #33                 // class java/util/List
+        17: aload_0
+        18: getfield      #31                 // Field aspectsField:Ljava/lang/reflect/Field;
+        21: invokevirtual #39                 // Method java/lang/reflect/Field.getType:()Ljava/lang/Class;
+        24: invokevirtual #43                 // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        27: ifne          40
+        30: new           #45                 // class java/lang/NoSuchFieldException
+        33: dup
+        34: ldc           #47                 // String aspects is not a List
+        36: invokespecial #50                 // Method java/lang/NoSuchFieldException."<init>":(Ljava/lang/String;)V
+        39: athrow
+        40: aload_0
+        41: getfield      #31                 // Field aspectsField:Ljava/lang/reflect/Field;
+        44: iconst_1
+        45: invokevirtual #54                 // Method java/lang/reflect/Field.setAccessible:(Z)V
+        48: goto          63
+        51: astore_1
+        52: new           #58                 // class java/lang/IllegalStateException
+        55: dup
+        56: ldc           #60                 // String EmbossLimit cannot access the audited Tinkers aspects field
+        58: aload_1
+        59: invokespecial #63                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        62: athrow
+        63: return
+      Exception table:
+         from    to  target type
+             4    48    51   Class java/lang/ReflectiveOperationException
+             4    48    51   Class java/lang/SecurityException
+      StackMapTable: number_of_entries = 3
+        frame_type = 255 /* full_frame */
+          offset_delta = 40
+          locals = [ class br/filipe/embosslimit/tconstruct/ModifierAspectAccessor ]
+          stack = []
+        frame_type = 74 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 11 /* same */
+      LineNumberTable:
+        line 16: 0
+        line 18: 4
+        line 19: 15
+        line 20: 40
+        line 23: 48
+        line 21: 51
+        line 22: 52
+        line 24: 63
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           52      11     1     e   Ljava/lang/Exception;
+            0      64     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+
+  private java.util.List<slimeknights.tconstruct.library.modifiers.ModifierAspect> aspects(slimeknights.tconstruct.library.modifiers.Modifier);
+    descriptor: (Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #31                 // Field aspectsField:Ljava/lang/reflect/Field;
+         4: aload_1
+         5: invokevirtual #75                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #33                 // class java/util/List
+        11: areturn
+        12: astore_2
+        13: new           #58                 // class java/lang/IllegalStateException
+        16: dup
+        17: new           #77                 // class java/lang/StringBuilder
+        20: dup
+        21: invokespecial #78                 // Method java/lang/StringBuilder."<init>":()V
+        24: ldc           #80                 // String EmbossLimit cannot read aspects for
+        26: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: aload_1
+        30: invokevirtual #88                 // Method slimeknights/tconstruct/library/modifiers/Modifier.getIdentifier:()Ljava/lang/String;
+        33: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: invokevirtual #91                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        39: aload_2
+        40: invokespecial #63                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        43: athrow
+      Exception table:
+         from    to  target type
+             0    11    12   Class java/lang/IllegalAccessException
+      StackMapTable: number_of_entries = 1
+        frame_type = 76 /* same_locals_1_stack_item */
+          stack = [ class java/lang/IllegalAccessException ]
+      LineNumberTable:
+        line 29: 0
+        line 30: 12
+        line 31: 13
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           13      31     2     e   Ljava/lang/IllegalAccessException;
+            0      44     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+            0      44     1 modifier   Lslimeknights/tconstruct/library/modifiers/Modifier;
+    Signature: #69                          // (Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List<Lslimeknights/tconstruct/library/modifiers/ModifierAspect;>;
+
+  public int install();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=7, args_size=1
+         0: aload_0
+         1: invokespecial #100                // Method targets:()Ljava/util/List;
+         4: astore_1
+         5: aload_1
+         6: invokeinterface #104,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        11: ifeq          24
+        14: new           #58                 // class java/lang/IllegalStateException
+        17: dup
+        18: ldc           #106                // String EmbossLimit found no embossment modifiers
+        20: invokespecial #107                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        23: athrow
+        24: aload_1
+        25: invokeinterface #111,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        30: astore_2
+        31: aload_2
+        32: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        37: ifeq          59
+        40: aload_2
+        41: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        46: checkcast     #122                // class slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+        49: astore_3
+        50: aload_0
+        51: aload_3
+        52: iconst_0
+        53: invokespecial #126                // Method validate:(Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+        56: goto          31
+        59: aload_1
+        60: invokeinterface #111,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        65: astore_2
+        66: aload_2
+        67: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        72: ifeq          165
+        75: aload_2
+        76: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        81: checkcast     #122                // class slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+        84: astore_3
+        85: aload_0
+        86: aload_3
+        87: invokespecial #128                // Method aspects:(Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+        90: astore        4
+        92: iconst_0
+        93: istore        5
+        95: iload         5
+        97: aload         4
+        99: invokeinterface #131,  1          // InterfaceMethod java/util/List.size:()I
+       104: if_icmpge     162
+       107: aload         4
+       109: iload         5
+       111: invokeinterface #134,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       116: checkcast     #136                // class slimeknights/tconstruct/library/modifiers/ModifierAspect
+       119: astore        6
+       121: ldc           #9                  // String slimeknights.tconstruct.tools.modifiers.ModExtraTrait$ExtraTraitAspect
+       123: aload         6
+       125: invokevirtual #139                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       128: invokevirtual #142                // Method java/lang/Class.getName:()Ljava/lang/String;
+       131: invokevirtual #148                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       134: ifeq          156
+       137: aload         4
+       139: iload         5
+       141: new           #150                // class br/filipe/embosslimit/tconstruct/EmbossLimitAspect
+       144: dup
+       145: aload         6
+       147: invokespecial #153                // Method br/filipe/embosslimit/tconstruct/EmbossLimitAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+       150: invokeinterface #157,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+       155: pop
+       156: iinc          5, 1
+       159: goto          95
+       162: goto          66
+       165: aload_0
+       166: invokevirtual #160                // Method verify:()V
+       169: aload_1
+       170: invokeinterface #131,  1          // InterfaceMethod java/util/List.size:()I
+       175: ireturn
+      StackMapTable: number_of_entries = 8
+        frame_type = 252 /* append */
+          offset_delta = 24
+          locals = [ class java/util/List ]
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 27
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ class java/util/Iterator ]
+        frame_type = 254 /* append */
+          offset_delta = 28
+          locals = [ class slimeknights/tconstruct/tools/modifiers/ModExtraTrait, class java/util/List, int ]
+        frame_type = 60 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 5
+        frame_type = 250 /* chop */
+          offset_delta = 2
+      LineNumberTable:
+        line 36: 0
+        line 37: 5
+        line 39: 24
+        line 40: 59
+        line 41: 85
+        line 42: 92
+        line 43: 107
+        line 44: 121
+        line 45: 137
+        line 42: 156
+        line 48: 162
+        line 49: 165
+        line 50: 169
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           50       6     3 modifier   Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;
+          121      35     6 aspect   Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+           95      67     5     i   I
+           92      70     4 aspects   Ljava/util/List;
+           85      77     3 modifier   Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;
+            0     176     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+            5     171     1 modifiers   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           92      70     4 aspects   Ljava/util/List<Lslimeknights/tconstruct/library/modifiers/ModifierAspect;>;
+            5     171     1 modifiers   Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+
+  public void verify();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=1
+         0: aload_0
+         1: invokespecial #100                // Method targets:()Ljava/util/List;
+         4: astore_1
+         5: aload_1
+         6: invokeinterface #104,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        11: ifeq          24
+        14: new           #58                 // class java/lang/IllegalStateException
+        17: dup
+        18: ldc           #171                // String EmbossLimit lost its embossment modifiers
+        20: invokespecial #107                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        23: athrow
+        24: aload_1
+        25: invokeinterface #111,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        30: astore_2
+        31: aload_2
+        32: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        37: ifeq          59
+        40: aload_2
+        41: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        46: checkcast     #122                // class slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+        49: astore_3
+        50: aload_0
+        51: aload_3
+        52: iconst_1
+        53: invokespecial #126                // Method validate:(Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+        56: goto          31
+        59: return
+      StackMapTable: number_of_entries = 3
+        frame_type = 252 /* append */
+          offset_delta = 24
+          locals = [ class java/util/List ]
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 27
+      LineNumberTable:
+        line 54: 0
+        line 55: 5
+        line 56: 24
+        line 57: 59
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           50       6     3 modifier   Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;
+            0      60     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+            5      55     1 modifiers   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            5      55     1 modifiers   Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+
+  private void validate(slimeknights.tconstruct.tools.modifiers.ModExtraTrait, boolean);
+    descriptor: (Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;Z)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=7, args_size=3
+         0: iconst_0
+         1: istore_3
+         2: iconst_0
+         3: istore        4
+         5: aload_0
+         6: aload_1
+         7: invokespecial #128                // Method aspects:(Lslimeknights/tconstruct/library/modifiers/Modifier;)Ljava/util/List;
+        10: invokeinterface #111,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        15: astore        5
+        17: aload         5
+        19: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          72
+        27: aload         5
+        29: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        34: checkcast     #136                // class slimeknights/tconstruct/library/modifiers/ModifierAspect
+        37: astore        6
+        39: ldc           #9                  // String slimeknights.tconstruct.tools.modifiers.ModExtraTrait$ExtraTraitAspect
+        41: aload         6
+        43: invokevirtual #139                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        46: invokevirtual #142                // Method java/lang/Class.getName:()Ljava/lang/String;
+        49: invokevirtual #148                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        52: ifeq          58
+        55: iinc          3, 1
+        58: aload         6
+        60: instanceof    #150                // class br/filipe/embosslimit/tconstruct/EmbossLimitAspect
+        63: ifeq          69
+        66: iinc          4, 1
+        69: goto          17
+        72: iload_3
+        73: iload         4
+        75: iadd
+        76: iconst_1
+        77: if_icmpne     88
+        80: iload_2
+        81: ifeq          142
+        84: iload_3
+        85: ifeq          142
+        88: new           #58                 // class java/lang/IllegalStateException
+        91: dup
+        92: new           #77                 // class java/lang/StringBuilder
+        95: dup
+        96: invokespecial #78                 // Method java/lang/StringBuilder."<init>":()V
+        99: ldc           #173                // String EmbossLimit incompatible aspects for
+       101: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       104: aload_1
+       105: invokevirtual #174                // Method slimeknights/tconstruct/tools/modifiers/ModExtraTrait.getIdentifier:()Ljava/lang/String;
+       108: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       111: ldc           #176                // String : original=
+       113: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       116: iload_3
+       117: invokevirtual #179                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       120: ldc           #181                // String , replacement=
+       122: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       125: iload         4
+       127: invokevirtual #179                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       130: ldc           #183                // String . Use the audited Tinkers version and TMM globalUnlimitedEmboss=false.
+       132: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       135: invokevirtual #91                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       138: invokespecial #107                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       141: athrow
+       142: return
+      StackMapTable: number_of_entries = 6
+        frame_type = 254 /* append */
+          offset_delta = 17
+          locals = [ int, int, class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 40
+          locals = [ class slimeknights/tconstruct/library/modifiers/ModifierAspect ]
+        frame_type = 250 /* chop */
+          offset_delta = 10
+        frame_type = 250 /* chop */
+          offset_delta = 2
+        frame_type = 15 /* same */
+        frame_type = 53 /* same */
+      LineNumberTable:
+        line 60: 0
+        line 61: 2
+        line 62: 5
+        line 63: 39
+        line 64: 58
+        line 65: 69
+        line 66: 72
+        line 67: 88
+        line 71: 142
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           39      30     6 aspect   Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+            0     143     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+            0     143     1 modifier   Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;
+            0     143     2 installed   Z
+            2     141     3 originals   I
+            5     138     4 replacements   I
+
+  private java.util.List<slimeknights.tconstruct.tools.modifiers.ModExtraTrait> targets();
+    descriptor: ()Ljava/util/List;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=4, args_size=1
+         0: new           #190                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #191                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: invokestatic  #197                // Method slimeknights/tconstruct/library/TinkerRegistry.getAllModifiers:()Ljava/util/Collection;
+        11: invokeinterface #200,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          57
+        26: aload_2
+        27: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #202                // class slimeknights/tconstruct/library/modifiers/IModifier
+        35: astore_3
+        36: aload_3
+        37: instanceof    #122                // class slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+        40: ifeq          54
+        43: aload_1
+        44: aload_3
+        45: checkcast     #122                // class slimeknights/tconstruct/tools/modifiers/ModExtraTrait
+        48: invokeinterface #205,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        53: pop
+        54: goto          17
+        57: aload_1
+        58: areturn
+      StackMapTable: number_of_entries = 3
+        frame_type = 253 /* append */
+          offset_delta = 17
+          locals = [ class java/util/List, class java/util/Iterator ]
+        frame_type = 36 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 2
+      LineNumberTable:
+        line 74: 0
+        line 75: 8
+        line 76: 36
+        line 77: 54
+        line 78: 57
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           36      18     3 modifier   Lslimeknights/tconstruct/library/modifiers/IModifier;
+            0      59     0  this   Lbr/filipe/embosslimit/tconstruct/ModifierAspectAccessor;
+            8      51     1 result   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            8      51     1 result   Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+    Signature: #188                         // ()Ljava/util/List<Lslimeknights/tconstruct/tools/modifiers/ModExtraTrait;>;
+}
+SourceFile: "ModifierAspectAccessor.java"

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "embosslimit:items/magnet"
+  },
+  "parent": "item/generated"
+}

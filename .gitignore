@@ -1,0 +1,11 @@
+.gradle/
+.gradle-local/
+.gradle-home/
+build/
+run/
+*.jar
+libs/*.jar
+dist/*.jar
+curseforge/*.jar
+*.zip
+*.log

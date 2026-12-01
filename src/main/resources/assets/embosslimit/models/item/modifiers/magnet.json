@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "default": "embosslimit:items/modifiers/magnet",
+    "pickaxe": "embosslimit:items/modifiers/pickaxe/magnet",
+    "shovel": "embosslimit:items/modifiers/shovel/magnet",
+    "hatchet": "embosslimit:items/modifiers/hatchet/magnet",
+    "mattock": "embosslimit:items/modifiers/hatchet/magnet",
+    "hammer": "embosslimit:items/modifiers/pickaxe/magnet",
+    "excavator": "embosslimit:items/modifiers/shovel/magnet",
+    "lumberaxe": "embosslimit:items/modifiers/hatchet/magnet",
+    "broadsword": "embosslimit:items/modifiers/broadsword/magnet",
+    "longsword": "embosslimit:items/modifiers/broadsword/magnet",
+    "rapier": "embosslimit:items/modifiers/broadsword/magnet",
+    "cleaver": "embosslimit:items/modifiers/broadsword/magnet",
+    "scythe": "embosslimit:items/modifiers/broadsword/magnet",
+    "frypan": "embosslimit:items/modifiers/magnet",
+    "battlesign": "embosslimit:items/modifiers/magnet",
+    "kama": "embosslimit:items/modifiers/magnet",
+    "shortbow": "embosslimit:items/modifiers/magnet",
+    "longbow": "embosslimit:items/modifiers/magnet",
+    "crossbow": "embosslimit:items/modifiers/magnet",
+    "arrow": "embosslimit:items/modifiers/magnet",
+    "bolt": "embosslimit:items/modifiers/magnet",
+    "shuriken": "embosslimit:items/modifiers/magnet"
+  }
+}

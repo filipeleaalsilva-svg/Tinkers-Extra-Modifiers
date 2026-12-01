@@ -1,0 +1,34 @@
+{
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "blockArdite"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGold"
+    },
+    "M": {
+      "type": "forge:ore_dict",
+      "ore": "blockManyullyn"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "blockDiamond"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "blockCobalt"
+    }
+  },
+  "result": {
+    "item": "embosslimit:embossment_expander_1",
+    "count": 1
+  },
+  "pattern": [
+    "GCG",
+    "ADA",
+    "MMM"
+  ],
+  "type": "forge:ore_shaped"
+}

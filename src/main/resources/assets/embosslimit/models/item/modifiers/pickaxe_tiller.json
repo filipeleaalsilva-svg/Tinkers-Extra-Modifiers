@@ -1,0 +1,7 @@
+{
+  "textures": {
+    "default": "embosslimit:items/modifiers/pickaxe_tiller",
+    "pickaxe": "embosslimit:items/modifiers/pickaxe/pickaxe_tiller",
+    "hammer": "embosslimit:items/modifiers/pickaxe/pickaxe_tiller"
+  }
+}

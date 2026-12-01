@@ -1,0 +1,154 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/tconstruct/ModEnderTraveler.class
+  Last modified 1 de fev. de 1980; size 1631 bytes
+  SHA-256 checksum 9ad891aaca04889f751a68d4f8c360df5acb0895580301505eb361e0ed1a69b7
+  Compiled from "ModEnderTraveler.java"
+public final class br.filipe.embosslimit.tconstruct.ModEnderTraveler extends slimeknights.tconstruct.tools.modifiers.ToolModifier
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/tconstruct/ModEnderTraveler
+  super_class: #4                         // slimeknights/tconstruct/tools/modifiers/ToolModifier
+  interfaces: 0, fields: 0, methods: 3, attributes: 2
+Constant pool:
+   #1 = Utf8               br/filipe/embosslimit/tconstruct/ModEnderTraveler
+   #2 = Class              #1             // br/filipe/embosslimit/tconstruct/ModEnderTraveler
+   #3 = Utf8               slimeknights/tconstruct/tools/modifiers/ToolModifier
+   #4 = Class              #3             // slimeknights/tconstruct/tools/modifiers/ToolModifier
+   #5 = Utf8               ModEnderTraveler.java
+   #6 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+   #7 = Class              #6             // slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+   #8 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect
+   #9 = Class              #8             // slimeknights/tconstruct/library/modifiers/ModifierAspect
+  #10 = Utf8               SingleAspect
+  #11 = Utf8               slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+  #12 = Class              #11            // slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+  #13 = Utf8               DataAspect
+  #14 = Utf8               <init>
+  #15 = Utf8               ()V
+  #16 = Utf8               ender_traveler
+  #17 = String             #16            // ender_traveler
+  #18 = Integer            1801068
+  #19 = Utf8               (Ljava/lang/String;I)V
+  #20 = NameAndType        #14:#19        // "<init>":(Ljava/lang/String;I)V
+  #21 = Methodref          #4.#20         // slimeknights/tconstruct/tools/modifiers/ToolModifier."<init>":(Ljava/lang/String;I)V
+  #22 = Utf8               br/filipe/embosslimit/item/EmbossLimitItems
+  #23 = Class              #22            // br/filipe/embosslimit/item/EmbossLimitItems
+  #24 = Utf8               ENDER_TRAVELER
+  #25 = Utf8               Lnet/minecraft/item/Item;
+  #26 = NameAndType        #24:#25        // ENDER_TRAVELER:Lnet/minecraft/item/Item;
+  #27 = Fieldref           #23.#26        // br/filipe/embosslimit/item/EmbossLimitItems.ENDER_TRAVELER:Lnet/minecraft/item/Item;
+  #28 = Utf8               addItem
+  #29 = Utf8               (Lnet/minecraft/item/Item;)V
+  #30 = NameAndType        #28:#29        // addItem:(Lnet/minecraft/item/Item;)V
+  #31 = Methodref          #2.#30         // br/filipe/embosslimit/tconstruct/ModEnderTraveler.addItem:(Lnet/minecraft/item/Item;)V
+  #32 = Utf8               (Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #33 = NameAndType        #14:#32        // "<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #34 = Methodref          #7.#33         // slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #35 = Methodref          #12.#33        // slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+  #36 = Utf8               freeModifier
+  #37 = Utf8               Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #38 = NameAndType        #36:#37        // freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #39 = Fieldref           #9.#38         // slimeknights/tconstruct/library/modifiers/ModifierAspect.freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+  #40 = Utf8               addAspects
+  #41 = Utf8               ([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #42 = NameAndType        #40:#41        // addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #43 = Methodref          #2.#42         // br/filipe/embosslimit/tconstruct/ModEnderTraveler.addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+  #44 = Utf8               this
+  #45 = Utf8               Lbr/filipe/embosslimit/tconstruct/ModEnderTraveler;
+  #46 = Utf8               canApplyCustom
+  #47 = Utf8               (Lnet/minecraft/item/ItemStack;)Z
+  #48 = Utf8               br/filipe/embosslimit/tconstruct/EnderTraveler
+  #49 = Class              #48            // br/filipe/embosslimit/tconstruct/EnderTraveler
+  #50 = Utf8               isEligibleTool
+  #51 = NameAndType        #50:#47        // isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #52 = Methodref          #49.#51        // br/filipe/embosslimit/tconstruct/EnderTraveler.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #53 = Utf8               stack
+  #54 = Utf8               Lnet/minecraft/item/ItemStack;
+  #55 = Utf8               applyEffect
+  #56 = Utf8               (Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/nbt/NBTTagCompound;)V
+  #57 = Utf8               root
+  #58 = Utf8               Lnet/minecraft/nbt/NBTTagCompound;
+  #59 = Utf8               modifierTag
+  #60 = Utf8               Code
+  #61 = Utf8               LineNumberTable
+  #62 = Utf8               LocalVariableTable
+  #63 = Utf8               InnerClasses
+  #64 = Utf8               SourceFile
+{
+  public br.filipe.embosslimit.tconstruct.ModEnderTraveler();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #17                 // String ender_traveler
+         3: ldc           #18                 // int 1801068
+         5: invokespecial #21                 // Method slimeknights/tconstruct/tools/modifiers/ToolModifier."<init>":(Ljava/lang/String;I)V
+         8: aload_0
+         9: getstatic     #27                 // Field br/filipe/embosslimit/item/EmbossLimitItems.ENDER_TRAVELER:Lnet/minecraft/item/Item;
+        12: invokevirtual #31                 // Method addItem:(Lnet/minecraft/item/Item;)V
+        15: aload_0
+        16: iconst_3
+        17: anewarray     #9                  // class slimeknights/tconstruct/library/modifiers/ModifierAspect
+        20: dup
+        21: iconst_0
+        22: new           #7                  // class slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect
+        25: dup
+        26: aload_0
+        27: invokespecial #34                 // Method slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+        30: aastore
+        31: dup
+        32: iconst_1
+        33: new           #12                 // class slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect
+        36: dup
+        37: aload_0
+        38: invokespecial #35                 // Method slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect."<init>":(Lslimeknights/tconstruct/library/modifiers/IModifier;)V
+        41: aastore
+        42: dup
+        43: iconst_2
+        44: getstatic     #39                 // Field slimeknights/tconstruct/library/modifiers/ModifierAspect.freeModifier:Lslimeknights/tconstruct/library/modifiers/ModifierAspect;
+        47: aastore
+        48: invokevirtual #43                 // Method addAspects:([Lslimeknights/tconstruct/library/modifiers/ModifierAspect;)V
+        51: return
+      LineNumberTable:
+        line 11: 0
+        line 12: 8
+        line 13: 15
+        line 15: 51
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      52     0  this   Lbr/filipe/embosslimit/tconstruct/ModEnderTraveler;
+
+  protected boolean canApplyCustom(net.minecraft.item.ItemStack);
+    descriptor: (Lnet/minecraft/item/ItemStack;)Z
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokestatic  #52                 // Method br/filipe/embosslimit/tconstruct/EnderTraveler.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+         4: ireturn
+      LineNumberTable:
+        line 19: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lbr/filipe/embosslimit/tconstruct/ModEnderTraveler;
+            0       5     1 stack   Lnet/minecraft/item/ItemStack;
+
+  public void applyEffect(net.minecraft.nbt.NBTTagCompound, net.minecraft.nbt.NBTTagCompound);
+    descriptor: (Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/nbt/NBTTagCompound;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=3, args_size=3
+         0: return
+      LineNumberTable:
+        line 23: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       1     0  this   Lbr/filipe/embosslimit/tconstruct/ModEnderTraveler;
+            0       1     1  root   Lnet/minecraft/nbt/NBTTagCompound;
+            0       1     2 modifierTag   Lnet/minecraft/nbt/NBTTagCompound;
+}
+InnerClasses:
+  public static #10= #7 of #9;            // SingleAspect=class slimeknights/tconstruct/library/modifiers/ModifierAspect$SingleAspect of class slimeknights/tconstruct/library/modifiers/ModifierAspect
+  public static #13= #12 of #9;           // DataAspect=class slimeknights/tconstruct/library/modifiers/ModifierAspect$DataAspect of class slimeknights/tconstruct/library/modifiers/ModifierAspect
+SourceFile: "ModEnderTraveler.java"

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "embosslimit:items/embossment_expander_1"
+  },
+  "parent": "item/generated"
+}

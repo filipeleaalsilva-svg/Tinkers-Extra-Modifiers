@@ -1,0 +1,29 @@
+{
+  "key": {
+    "M": {
+      "type": "forge:ore_dict",
+      "ore": "blockManyullyn"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "blockDiamond"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGold"
+    }
+  },
+  "result": {
+    "item": "embosslimit:embossment_expander_2",
+    "count": 1
+  },
+  "pattern": [
+    "MDM",
+    "GNG",
+    "MDM"
+  ],
+  "type": "forge:ore_shaped"
+}

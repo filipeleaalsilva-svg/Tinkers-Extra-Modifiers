@@ -1,0 +1,13 @@
+gradle.projectsEvaluated {
+    rootProject.tasks.register('verifyEmbossClasspath') {
+        doLast {
+            def classpath = rootProject.tasks.named('compileJava').get().classpath.files.toList()
+            def expected = rootProject.layout.buildDirectory.file('forge-api/forge-2864-mcp.jar').get().asFile
+            if (classpath.isEmpty() || classpath.first().canonicalFile != expected.canonicalFile)
+                throw new GradleException('The audited Forge 2864 API must be first in the addon compile classpath')
+            if (!expected.isFile()) throw new GradleException('Build the project before verifying the classpath')
+            rootProject.file('docs/CLASSPATH.txt').text = classpath.collect { it.absolutePath }.join('\n') + '\n'
+            println 'FORGE_2864_FIRST_IN_COMPILE_CLASSPATH'
+        }
+    }
+}

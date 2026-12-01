@@ -1,0 +1,25 @@
+{
+  "key": {
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrickSeared"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "result": {
+    "item": "embosslimit:seared_redstone_controller",
+    "count": 1
+  },
+  "pattern": [
+    " B ",
+    "RTR",
+    " B "
+  ],
+  "type": "forge:ore_shaped"
+}

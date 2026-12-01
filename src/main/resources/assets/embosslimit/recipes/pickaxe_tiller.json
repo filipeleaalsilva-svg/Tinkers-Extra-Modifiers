@@ -1,0 +1,26 @@
+{
+  "key": {
+    "K": {
+      "item": "tconstruct:kama_head",
+      "data": 0
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "E": {
+      "type": "forge:ore_dict",
+      "ore": "gemEmerald"
+    }
+  },
+  "result": {
+    "item": "embosslimit:pickaxe_tiller",
+    "count": 1
+  },
+  "pattern": [
+    "GEG",
+    "EKE",
+    "GEG"
+  ],
+  "type": "forge:ore_shaped"
+}

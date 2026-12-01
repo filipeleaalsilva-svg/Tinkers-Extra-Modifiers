@@ -1,0 +1,481 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench.class
+  Last modified 1 de fev. de 1980; size 3631 bytes
+  SHA-256 checksum 8cf851e8873c8cf1e8132820d98e428867aebadb3550b507052b4d96fe8332d4
+  Compiled from "ContainerModifierRemovalBench.java"
+public class br.filipe.embosslimit.tconstruct.ContainerModifierRemovalBench extends net.minecraft.inventory.Container
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+  super_class: #4                         // net/minecraft/inventory/Container
+  interfaces: 0, fields: 1, methods: 4, attributes: 2
+Constant pool:
+    #1 = Utf8               br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+    #2 = Class              #1            // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench
+    #3 = Utf8               net/minecraft/inventory/Container
+    #4 = Class              #3            // net/minecraft/inventory/Container
+    #5 = Utf8               ContainerModifierRemovalBench.java
+    #6 = Utf8               br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1
+    #7 = Class              #6            // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1
+    #8 = Utf8               tile
+    #9 = Utf8               Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+   #10 = Utf8               <init>
+   #11 = Utf8               (Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+   #12 = Utf8               ()V
+   #13 = NameAndType        #10:#12       // "<init>":()V
+   #14 = Methodref          #4.#13        // net/minecraft/inventory/Container."<init>":()V
+   #15 = NameAndType        #8:#9         // tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+   #16 = Fieldref           #2.#15        // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench.tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+   #17 = Utf8               br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+   #18 = Class              #17           // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench
+   #19 = Utf8               getInventory
+   #20 = Utf8               ()Lnet/minecraftforge/items/ItemStackHandler;
+   #21 = NameAndType        #19:#20       // getInventory:()Lnet/minecraftforge/items/ItemStackHandler;
+   #22 = Methodref          #18.#21       // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.getInventory:()Lnet/minecraftforge/items/ItemStackHandler;
+   #23 = Utf8               (Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;Lnet/minecraftforge/items/IItemHandler;III)V
+   #24 = NameAndType        #10:#23       // "<init>":(Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;Lnet/minecraftforge/items/IItemHandler;III)V
+   #25 = Methodref          #7.#24        // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1."<init>":(Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;Lnet/minecraftforge/items/IItemHandler;III)V
+   #26 = Utf8               func_75146_a
+   #27 = Utf8               (Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+   #28 = NameAndType        #26:#27       // func_75146_a:(Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+   #29 = Methodref          #2.#28        // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench.func_75146_a:(Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+   #30 = Utf8               net/minecraft/entity/player/InventoryPlayer
+   #31 = Class              #30           // net/minecraft/entity/player/InventoryPlayer
+   #32 = Utf8               net/minecraft/inventory/Slot
+   #33 = Class              #32           // net/minecraft/inventory/Slot
+   #34 = Utf8               (Lnet/minecraft/inventory/IInventory;III)V
+   #35 = NameAndType        #10:#34       // "<init>":(Lnet/minecraft/inventory/IInventory;III)V
+   #36 = Methodref          #33.#35       // net/minecraft/inventory/Slot."<init>":(Lnet/minecraft/inventory/IInventory;III)V
+   #37 = Utf8               col
+   #38 = Utf8               I
+   #39 = Utf8               row
+   #40 = Utf8               this
+   #41 = Utf8               Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;
+   #42 = Utf8               playerInv
+   #43 = Utf8               Lnet/minecraft/entity/player/InventoryPlayer;
+   #44 = Utf8               getTile
+   #45 = Utf8               ()Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+   #46 = Utf8               func_75145_c
+   #47 = Utf8               (Lnet/minecraft/entity/player/EntityPlayer;)Z
+   #48 = Utf8               func_145837_r
+   #49 = Utf8               ()Z
+   #50 = NameAndType        #48:#49       // func_145837_r:()Z
+   #51 = Methodref          #18.#50       // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_145837_r:()Z
+   #52 = Utf8               func_145831_w
+   #53 = Utf8               ()Lnet/minecraft/world/World;
+   #54 = NameAndType        #52:#53       // func_145831_w:()Lnet/minecraft/world/World;
+   #55 = Methodref          #18.#54       // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_145831_w:()Lnet/minecraft/world/World;
+   #56 = Utf8               func_174877_v
+   #57 = Utf8               ()Lnet/minecraft/util/math/BlockPos;
+   #58 = NameAndType        #56:#57       // func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+   #59 = Methodref          #18.#58       // br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+   #60 = Utf8               net/minecraft/world/World
+   #61 = Class              #60           // net/minecraft/world/World
+   #62 = Utf8               func_175625_s
+   #63 = Utf8               (Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+   #64 = NameAndType        #62:#63       // func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+   #65 = Methodref          #61.#64       // net/minecraft/world/World.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+   #66 = Utf8               net/minecraft/util/math/BlockPos
+   #67 = Class              #66           // net/minecraft/util/math/BlockPos
+   #68 = Utf8               func_177958_n
+   #69 = Utf8               ()I
+   #70 = NameAndType        #68:#69       // func_177958_n:()I
+   #71 = Methodref          #67.#70       // net/minecraft/util/math/BlockPos.func_177958_n:()I
+   #72 = Double             0.5d
+   #74 = Utf8               func_177956_o
+   #75 = NameAndType        #74:#69       // func_177956_o:()I
+   #76 = Methodref          #67.#75       // net/minecraft/util/math/BlockPos.func_177956_o:()I
+   #77 = Utf8               func_177952_p
+   #78 = NameAndType        #77:#69       // func_177952_p:()I
+   #79 = Methodref          #67.#78       // net/minecraft/util/math/BlockPos.func_177952_p:()I
+   #80 = Utf8               net/minecraft/entity/player/EntityPlayer
+   #81 = Class              #80           // net/minecraft/entity/player/EntityPlayer
+   #82 = Utf8               func_70092_e
+   #83 = Utf8               (DDD)D
+   #84 = NameAndType        #82:#83       // func_70092_e:(DDD)D
+   #85 = Methodref          #81.#84       // net/minecraft/entity/player/EntityPlayer.func_70092_e:(DDD)D
+   #86 = Double             64.0d
+   #88 = Utf8               playerIn
+   #89 = Utf8               Lnet/minecraft/entity/player/EntityPlayer;
+   #90 = Utf8               func_82846_b
+   #91 = Utf8               (Lnet/minecraft/entity/player/EntityPlayer;I)Lnet/minecraft/item/ItemStack;
+   #92 = Utf8               net/minecraft/item/ItemStack
+   #93 = Class              #92           // net/minecraft/item/ItemStack
+   #94 = Utf8               field_190927_a
+   #95 = Utf8               Lnet/minecraft/item/ItemStack;
+   #96 = NameAndType        #94:#95       // field_190927_a:Lnet/minecraft/item/ItemStack;
+   #97 = Fieldref           #93.#96       // net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+   #98 = Utf8               field_75151_b
+   #99 = Utf8               Ljava/util/List;
+  #100 = NameAndType        #98:#99       // field_75151_b:Ljava/util/List;
+  #101 = Fieldref           #2.#100       // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench.field_75151_b:Ljava/util/List;
+  #102 = Utf8               java/util/List
+  #103 = Class              #102          // java/util/List
+  #104 = Utf8               get
+  #105 = Utf8               (I)Ljava/lang/Object;
+  #106 = NameAndType        #104:#105     // get:(I)Ljava/lang/Object;
+  #107 = InterfaceMethodref #103.#106     // java/util/List.get:(I)Ljava/lang/Object;
+  #108 = Utf8               func_75216_d
+  #109 = NameAndType        #108:#49      // func_75216_d:()Z
+  #110 = Methodref          #33.#109      // net/minecraft/inventory/Slot.func_75216_d:()Z
+  #111 = Utf8               func_75211_c
+  #112 = Utf8               ()Lnet/minecraft/item/ItemStack;
+  #113 = NameAndType        #111:#112     // func_75211_c:()Lnet/minecraft/item/ItemStack;
+  #114 = Methodref          #33.#113      // net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+  #115 = Utf8               func_77946_l
+  #116 = NameAndType        #115:#112     // func_77946_l:()Lnet/minecraft/item/ItemStack;
+  #117 = Methodref          #93.#116      // net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+  #118 = Utf8               size
+  #119 = NameAndType        #118:#69      // size:()I
+  #120 = InterfaceMethodref #103.#119     // java/util/List.size:()I
+  #121 = Utf8               func_75135_a
+  #122 = Utf8               (Lnet/minecraft/item/ItemStack;IIZ)Z
+  #123 = NameAndType        #121:#122     // func_75135_a:(Lnet/minecraft/item/ItemStack;IIZ)Z
+  #124 = Methodref          #2.#123       // br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench.func_75135_a:(Lnet/minecraft/item/ItemStack;IIZ)Z
+  #125 = Utf8               br/filipe/embosslimit/tconstruct/ModifierRemovalLogic
+  #126 = Class              #125          // br/filipe/embosslimit/tconstruct/ModifierRemovalLogic
+  #127 = Utf8               isEligibleTool
+  #128 = Utf8               (Lnet/minecraft/item/ItemStack;)Z
+  #129 = NameAndType        #127:#128     // isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #130 = Methodref          #126.#129     // br/filipe/embosslimit/tconstruct/ModifierRemovalLogic.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+  #131 = Utf8               func_190926_b
+  #132 = NameAndType        #131:#49      // func_190926_b:()Z
+  #133 = Methodref          #93.#132      // net/minecraft/item/ItemStack.func_190926_b:()Z
+  #134 = Utf8               func_75215_d
+  #135 = Utf8               (Lnet/minecraft/item/ItemStack;)V
+  #136 = NameAndType        #134:#135     // func_75215_d:(Lnet/minecraft/item/ItemStack;)V
+  #137 = Methodref          #33.#136      // net/minecraft/inventory/Slot.func_75215_d:(Lnet/minecraft/item/ItemStack;)V
+  #138 = Utf8               func_75218_e
+  #139 = NameAndType        #138:#12      // func_75218_e:()V
+  #140 = Methodref          #33.#139      // net/minecraft/inventory/Slot.func_75218_e:()V
+  #141 = Utf8               itemstack1
+  #142 = Utf8               index
+  #143 = Utf8               itemstack
+  #144 = Utf8               slot
+  #145 = Utf8               Lnet/minecraft/inventory/Slot;
+  #146 = Utf8               Code
+  #147 = Utf8               StackMapTable
+  #148 = Utf8               LineNumberTable
+  #149 = Utf8               LocalVariableTable
+  #150 = Utf8               InnerClasses
+  #151 = Utf8               SourceFile
+{
+  private final br.filipe.embosslimit.tconstruct.TileModifierRemovalBench tile;
+    descriptor: Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public br.filipe.embosslimit.tconstruct.ContainerModifierRemovalBench(net.minecraft.entity.player.InventoryPlayer, br.filipe.embosslimit.tconstruct.TileModifierRemovalBench);
+    descriptor: (Lnet/minecraft/entity/player/InventoryPlayer;Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=9, locals=5, args_size=3
+         0: aload_0
+         1: invokespecial #14                 // Method net/minecraft/inventory/Container."<init>":()V
+         4: aload_0
+         5: aload_2
+         6: putfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+         9: aload_0
+        10: new           #7                  // class br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1
+        13: dup
+        14: aload_0
+        15: aload_2
+        16: invokevirtual #22                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.getInventory:()Lnet/minecraftforge/items/ItemStackHandler;
+        19: iconst_0
+        20: bipush        26
+        22: bipush        35
+        24: invokespecial #25                 // Method br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1."<init>":(Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;Lnet/minecraftforge/items/IItemHandler;III)V
+        27: invokevirtual #29                 // Method func_75146_a:(Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+        30: pop
+        31: iconst_0
+        32: istore_3
+        33: iload_3
+        34: iconst_3
+        35: if_icmpge     98
+        38: iconst_0
+        39: istore        4
+        41: iload         4
+        43: bipush        9
+        45: if_icmpge     92
+        48: aload_0
+        49: new           #33                 // class net/minecraft/inventory/Slot
+        52: dup
+        53: aload_1
+        54: iload         4
+        56: iload_3
+        57: bipush        9
+        59: imul
+        60: iadd
+        61: bipush        9
+        63: iadd
+        64: bipush        8
+        66: iload         4
+        68: bipush        18
+        70: imul
+        71: iadd
+        72: bipush        84
+        74: iload_3
+        75: bipush        18
+        77: imul
+        78: iadd
+        79: invokespecial #36                 // Method net/minecraft/inventory/Slot."<init>":(Lnet/minecraft/inventory/IInventory;III)V
+        82: invokevirtual #29                 // Method func_75146_a:(Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+        85: pop
+        86: iinc          4, 1
+        89: goto          41
+        92: iinc          3, 1
+        95: goto          33
+        98: iconst_0
+        99: istore_3
+       100: iload_3
+       101: bipush        9
+       103: if_icmpge     136
+       106: aload_0
+       107: new           #33                 // class net/minecraft/inventory/Slot
+       110: dup
+       111: aload_1
+       112: iload_3
+       113: bipush        8
+       115: iload_3
+       116: bipush        18
+       118: imul
+       119: iadd
+       120: sipush        142
+       123: invokespecial #36                 // Method net/minecraft/inventory/Slot."<init>":(Lnet/minecraft/inventory/IInventory;III)V
+       126: invokevirtual #29                 // Method func_75146_a:(Lnet/minecraft/inventory/Slot;)Lnet/minecraft/inventory/Slot;
+       129: pop
+       130: iinc          3, 1
+       133: goto          100
+       136: return
+      StackMapTable: number_of_entries = 6
+        frame_type = 255 /* full_frame */
+          offset_delta = 33
+          locals = [ class br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench, class net/minecraft/entity/player/InventoryPlayer, class br/filipe/embosslimit/tconstruct/TileModifierRemovalBench, int ]
+          stack = []
+        frame_type = 252 /* append */
+          offset_delta = 7
+          locals = [ int ]
+        frame_type = 250 /* chop */
+          offset_delta = 50
+        frame_type = 250 /* chop */
+          offset_delta = 5
+        frame_type = 252 /* append */
+          offset_delta = 1
+          locals = [ int ]
+        frame_type = 250 /* chop */
+          offset_delta = 35
+      LineNumberTable:
+        line 13: 0
+        line 14: 4
+        line 15: 9
+        line 27: 31
+        line 28: 38
+        line 29: 48
+        line 28: 86
+        line 27: 92
+        line 33: 98
+        line 34: 106
+        line 33: 130
+        line 36: 136
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           41      51     4   col   I
+           33      65     3   row   I
+          100      36     3   col   I
+            0     137     0  this   Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;
+            0     137     1 playerInv   Lnet/minecraft/entity/player/InventoryPlayer;
+            0     137     2  tile   Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+
+  public br.filipe.embosslimit.tconstruct.TileModifierRemovalBench getTile();
+    descriptor: ()Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+         4: areturn
+      LineNumberTable:
+        line 39: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;
+
+  public boolean func_75145_c(net.minecraft.entity.player.EntityPlayer);
+    descriptor: (Lnet/minecraft/entity/player/EntityPlayer;)Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=9, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+         4: ifnull        17
+         7: aload_0
+         8: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        11: invokevirtual #51                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_145837_r:()Z
+        14: ifeq          19
+        17: iconst_0
+        18: ireturn
+        19: aload_0
+        20: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        23: invokevirtual #55                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_145831_w:()Lnet/minecraft/world/World;
+        26: ifnull        55
+        29: aload_0
+        30: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        33: invokevirtual #55                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_145831_w:()Lnet/minecraft/world/World;
+        36: aload_0
+        37: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        40: invokevirtual #59                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+        43: invokevirtual #65                 // Method net/minecraft/world/World.func_175625_s:(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity;
+        46: aload_0
+        47: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        50: if_acmpeq     55
+        53: iconst_0
+        54: ireturn
+        55: aload_1
+        56: aload_0
+        57: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        60: invokevirtual #59                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+        63: invokevirtual #71                 // Method net/minecraft/util/math/BlockPos.func_177958_n:()I
+        66: i2d
+        67: ldc2_w        #72                 // double 0.5d
+        70: dadd
+        71: aload_0
+        72: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        75: invokevirtual #59                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+        78: invokevirtual #76                 // Method net/minecraft/util/math/BlockPos.func_177956_o:()I
+        81: i2d
+        82: ldc2_w        #72                 // double 0.5d
+        85: dadd
+        86: aload_0
+        87: getfield      #16                 // Field tile:Lbr/filipe/embosslimit/tconstruct/TileModifierRemovalBench;
+        90: invokevirtual #59                 // Method br/filipe/embosslimit/tconstruct/TileModifierRemovalBench.func_174877_v:()Lnet/minecraft/util/math/BlockPos;
+        93: invokevirtual #79                 // Method net/minecraft/util/math/BlockPos.func_177952_p:()I
+        96: i2d
+        97: ldc2_w        #72                 // double 0.5d
+       100: dadd
+       101: invokevirtual #85                 // Method net/minecraft/entity/player/EntityPlayer.func_70092_e:(DDD)D
+       104: ldc2_w        #86                 // double 64.0d
+       107: dcmpg
+       108: ifgt          115
+       111: iconst_1
+       112: goto          116
+       115: iconst_0
+       116: ireturn
+      StackMapTable: number_of_entries = 5
+        frame_type = 17 /* same */
+        frame_type = 1 /* same */
+        frame_type = 35 /* same */
+        frame_type = 59 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+      LineNumberTable:
+        line 44: 0
+        line 45: 19
+        line 46: 55
+        line 47: 60
+        line 48: 75
+        line 49: 90
+        line 46: 101
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     117     0  this   Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;
+            0     117     1 playerIn   Lnet/minecraft/entity/player/EntityPlayer;
+
+  public net.minecraft.item.ItemStack func_82846_b(net.minecraft.entity.player.EntityPlayer, int);
+    descriptor: (Lnet/minecraft/entity/player/EntityPlayer;I)Lnet/minecraft/item/ItemStack;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=6, args_size=3
+         0: getstatic     #97                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+         3: astore_3
+         4: aload_0
+         5: getfield      #101                // Field field_75151_b:Ljava/util/List;
+         8: iload_2
+         9: invokeinterface #107,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        14: checkcast     #33                 // class net/minecraft/inventory/Slot
+        17: astore        4
+        19: aload         4
+        21: ifnull        125
+        24: aload         4
+        26: invokevirtual #110                // Method net/minecraft/inventory/Slot.func_75216_d:()Z
+        29: ifeq          125
+        32: aload         4
+        34: invokevirtual #114                // Method net/minecraft/inventory/Slot.func_75211_c:()Lnet/minecraft/item/ItemStack;
+        37: astore        5
+        39: aload         5
+        41: invokevirtual #117                // Method net/minecraft/item/ItemStack.func_77946_l:()Lnet/minecraft/item/ItemStack;
+        44: astore_3
+        45: iload_2
+        46: ifne          73
+        49: aload_0
+        50: aload         5
+        52: iconst_1
+        53: aload_0
+        54: getfield      #101                // Field field_75151_b:Ljava/util/List;
+        57: invokeinterface #120,  1          // InterfaceMethod java/util/List.size:()I
+        62: iconst_1
+        63: invokevirtual #124                // Method func_75135_a:(Lnet/minecraft/item/ItemStack;IIZ)Z
+        66: ifne          101
+        69: getstatic     #97                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        72: areturn
+        73: aload         5
+        75: invokestatic  #130                // Method br/filipe/embosslimit/tconstruct/ModifierRemovalLogic.isEligibleTool:(Lnet/minecraft/item/ItemStack;)Z
+        78: ifeq          97
+        81: aload_0
+        82: aload         5
+        84: iconst_0
+        85: iconst_1
+        86: iconst_0
+        87: invokevirtual #124                // Method func_75135_a:(Lnet/minecraft/item/ItemStack;IIZ)Z
+        90: ifne          101
+        93: getstatic     #97                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+        96: areturn
+        97: getstatic     #97                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       100: areturn
+       101: aload         5
+       103: invokevirtual #133                // Method net/minecraft/item/ItemStack.func_190926_b:()Z
+       106: ifeq          120
+       109: aload         4
+       111: getstatic     #97                 // Field net/minecraft/item/ItemStack.field_190927_a:Lnet/minecraft/item/ItemStack;
+       114: invokevirtual #137                // Method net/minecraft/inventory/Slot.func_75215_d:(Lnet/minecraft/item/ItemStack;)V
+       117: goto          125
+       120: aload         4
+       122: invokevirtual #140                // Method net/minecraft/inventory/Slot.func_75218_e:()V
+       125: aload_3
+       126: areturn
+      StackMapTable: number_of_entries = 5
+        frame_type = 254 /* append */
+          offset_delta = 73
+          locals = [ class net/minecraft/item/ItemStack, class net/minecraft/inventory/Slot, class net/minecraft/item/ItemStack ]
+        frame_type = 23 /* same */
+        frame_type = 3 /* same */
+        frame_type = 18 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 4
+      LineNumberTable:
+        line 54: 0
+        line 55: 4
+        line 56: 19
+        line 57: 32
+        line 58: 39
+        line 59: 45
+        line 60: 49
+        line 61: 69
+        line 63: 73
+        line 64: 81
+        line 65: 93
+        line 68: 97
+        line 71: 101
+        line 72: 109
+        line 74: 120
+        line 77: 125
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           39      86     5 itemstack1   Lnet/minecraft/item/ItemStack;
+            0     127     0  this   Lbr/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench;
+            0     127     1 playerIn   Lnet/minecraft/entity/player/EntityPlayer;
+            0     127     2 index   I
+            4     123     3 itemstack   Lnet/minecraft/item/ItemStack;
+           19     108     4  slot   Lnet/minecraft/inventory/Slot;
+}
+InnerClasses:
+  #7;                                     // class br/filipe/embosslimit/tconstruct/ContainerModifierRemovalBench$1
+SourceFile: "ContainerModifierRemovalBench.java"

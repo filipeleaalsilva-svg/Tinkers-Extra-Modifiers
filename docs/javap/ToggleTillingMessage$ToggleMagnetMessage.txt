@@ -1,0 +1,82 @@
+Classfile jar:file:///C:/Users/Leal/Documents/Leal/Codex%20Projetos/Minecraft%20Mods/Embosslimit/build/libs/TinkersExtraModifiers-0.1.0.jar!/br/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage.class
+  Last modified 1 de fev. de 1980; size 789 bytes
+  SHA-256 checksum b6c96cbcf36d852e772f1af25ff039b08ed7c307b5c24e1d9bd26aa4bbc5a08e
+  Compiled from "ToggleTillingMessage.java"
+public final class br.filipe.embosslimit.tconstruct.ToggleTillingMessage$ToggleMagnetMessage implements net.minecraftforge.fml.common.network.simpleimpl.IMessage
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // br/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage
+  super_class: #4                         // java/lang/Object
+  interfaces: 1, fields: 0, methods: 3, attributes: 2
+Constant pool:
+   #1 = Utf8               br/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage
+   #2 = Class              #1             // br/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               net/minecraftforge/fml/common/network/simpleimpl/IMessage
+   #6 = Class              #5             // net/minecraftforge/fml/common/network/simpleimpl/IMessage
+   #7 = Utf8               ToggleTillingMessage.java
+   #8 = Utf8               br/filipe/embosslimit/tconstruct/ToggleTillingMessage
+   #9 = Class              #8             // br/filipe/embosslimit/tconstruct/ToggleTillingMessage
+  #10 = Utf8               ToggleMagnetMessage
+  #11 = Utf8               <init>
+  #12 = Utf8               ()V
+  #13 = NameAndType        #11:#12        // "<init>":()V
+  #14 = Methodref          #4.#13         // java/lang/Object."<init>":()V
+  #15 = Utf8               this
+  #16 = Utf8               Lbr/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage;
+  #17 = Utf8               fromBytes
+  #18 = Utf8               (Lio/netty/buffer/ByteBuf;)V
+  #19 = Utf8               buf
+  #20 = Utf8               Lio/netty/buffer/ByteBuf;
+  #21 = Utf8               toBytes
+  #22 = Utf8               Code
+  #23 = Utf8               LineNumberTable
+  #24 = Utf8               LocalVariableTable
+  #25 = Utf8               InnerClasses
+  #26 = Utf8               SourceFile
+{
+  public br.filipe.embosslimit.tconstruct.ToggleTillingMessage$ToggleMagnetMessage();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 119: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lbr/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage;
+
+  public void fromBytes(io.netty.buffer.ByteBuf);
+    descriptor: (Lio/netty/buffer/ByteBuf;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=2, args_size=2
+         0: return
+      LineNumberTable:
+        line 121: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       1     0  this   Lbr/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage;
+            0       1     1   buf   Lio/netty/buffer/ByteBuf;
+
+  public void toBytes(io.netty.buffer.ByteBuf);
+    descriptor: (Lio/netty/buffer/ByteBuf;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=2, args_size=2
+         0: return
+      LineNumberTable:
+        line 124: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       1     0  this   Lbr/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage;
+            0       1     1   buf   Lio/netty/buffer/ByteBuf;
+}
+InnerClasses:
+  public static final #10= #2 of #9;      // ToggleMagnetMessage=class br/filipe/embosslimit/tconstruct/ToggleTillingMessage$ToggleMagnetMessage of class br/filipe/embosslimit/tconstruct/ToggleTillingMessage
+SourceFile: "ToggleTillingMessage.java"

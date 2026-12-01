@@ -1,0 +1,2 @@
+4c5950f15507fadd7872b45be1d7fef8534b51d7cd714389e7b0da2f491fc669  EmbossLimit-0.1.0.jar
+8fb2985e1a8c66e5ec8a7e0d117ec76aeb04725ca8ed8cd5f7bb08926b021d50  EmbossLimit-0.1.0-project.zip

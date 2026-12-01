@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "embosslimit:items/silk_fortune_harmony"
+  },
+  "parent": "item/generated"
+}

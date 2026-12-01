@@ -1,0 +1,24 @@
+{
+  "key": {
+    "P": {
+      "item": "minecraft:ender_pearl"
+    },
+    "E": {
+      "type": "forge:ore_dict",
+      "ore": "gemEmerald"
+    },
+    "Y": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "embosslimit:ender_traveler",
+    "count": 1
+  },
+  "pattern": [
+    "PEP",
+    "EYE",
+    "PEP"
+  ],
+  "type": "forge:ore_shaped"
+}

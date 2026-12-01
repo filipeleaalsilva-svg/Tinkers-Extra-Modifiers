@@ -1,0 +1,33 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "BSB",
+    "GCG",
+    "BQB"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrickSeared"
+    },
+    "S": {
+      "item": "tconstruct:seared_glass",
+      "data": 0
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "Q": {
+      "type": "forge:ore_dict",
+      "ore": "gemQuartz"
+    }
+  },
+  "result": {
+    "item": "embosslimit:seared_monitor_controller",
+    "count": 1
+  }
+}
