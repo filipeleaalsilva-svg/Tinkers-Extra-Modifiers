@@ -2,6 +2,10 @@
 
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
+## Ainda não lançado
+
+- O monitor da Smeltery preserva o estado e a fila de fundição quando o indicador de atividade acende ou apaga.
+
 ## [0.1.0] — Tinker's Extra Modifiers
 
 ### Adicionado

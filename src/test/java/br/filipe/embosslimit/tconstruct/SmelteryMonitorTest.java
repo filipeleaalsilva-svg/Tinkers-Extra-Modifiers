@@ -1,6 +1,10 @@
 package br.filipe.embosslimit.tconstruct;
 
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Bootstrap;
+import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
@@ -9,6 +13,17 @@ import slimeknights.tconstruct.library.smeltery.AlloyRecipe;
 import static org.junit.Assert.*;
 
 public class SmelteryMonitorTest {
+    @Test
+    public void monitorSurvivesBothIndicatorTransitionsUntilReplaced() {
+        Bootstrap.register();
+        IBlockState off = new BlockSearedMonitorController().getDefaultState();
+        IBlockState on = off.withProperty(BlockSearedMonitorController.ACTIVE, true);
+        TileSearedMonitorController tile = new TileSearedMonitorController();
+        assertFalse(tile.shouldRefresh(null, BlockPos.ORIGIN, off, on));
+        assertFalse(tile.shouldRefresh(null, BlockPos.ORIGIN, on, off));
+        assertTrue(tile.shouldRefresh(null, BlockPos.ORIGIN, on, Blocks.AIR.getDefaultState()));
+    }
+
     @Test
     public void testFluidFormatterMetalGemAndRemainder() {
         SmelteryFluidFormatter.Breakdown metal =
