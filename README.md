@@ -190,7 +190,7 @@ Liga metálica endgame obtida na **Smeltery** pela fusão de **Manyullyn**, **Co
 ### Estrutura do Repositório
 
 ```text
-├── curseforge/        # Descrição, changelog e guia de publicação no CurseForge
+├── curseforge/        # Descrição, changelog e imagens do CurseForge
 ├── docs/              # Documentação técnica, checklist in-game e evidências
 ├── gradle/wrapper/    # Gradle Wrapper fixado (9.7.0)
 ├── libs/              # JARs auditados de terceiros (não versionados; hashes em docs/DEPENDENCIES.sha256)
@@ -236,6 +236,5 @@ O artefato final reobfuscado é gerado em `build/libs/TinkersExtraModifiers-0.1.
 - [Documentação Técnica (`docs/TECNICO.md`)](docs/TECNICO.md)
 - [Relatório de Validação (`docs/VALIDACAO.md`)](docs/VALIDACAO.md)
 - [Checklist de Testes In-Game (`docs/CHECKLIST.md`)](docs/CHECKLIST.md)
-- [Histórico do Planejamento Inicial (`docs/HISTORICO_PLANEJAMENTO.md`)](docs/HISTORICO_PLANEJAMENTO.md)
 
 Distribuído sob a **[Licença MIT](LICENSE)**.
