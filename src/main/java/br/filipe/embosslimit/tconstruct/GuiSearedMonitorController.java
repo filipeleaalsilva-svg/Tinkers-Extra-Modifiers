@@ -35,55 +35,55 @@ public class GuiSearedMonitorController extends GuiContainer {
     public static final ResourceLocation GUI_TEXTURE =
         new ResourceLocation(EmbossLimitMod.MOD_ID, "textures/gui/seared_monitor_controller.png");
 
-    private static final int GUI_W = 246;
+    private static final int GUI_W = 233;
     private static final int GUI_H = 186;
 
     // Top-left tank/lava bar & pagination
-    private static final int BAR_X = 9;
-    private static final int BAR_Y = 22;
-    private static final int BAR_W = 60;
-    private static final int BAR_H = 14;
+    private static final int BAR_X = 12;
+    private static final int BAR_Y = 19;
+    private static final int BAR_W = 85;
+    private static final int BAR_H = 16;
 
-    private static final int PAGE_PREV_X = 72;
-    private static final int PAGE_NEXT_X = 106;
-    private static final int PAGE_BTN_Y = 22;
+    private static final int PAGE_PREV_X = 96;
+    private static final int PAGE_NEXT_X = 132;
+    private static final int PAGE_BTN_Y = 4;
     private static final int PAGE_BTN_W = 12;
     private static final int PAGE_BTN_H = 14;
 
     // Vertical visual Smeltery tank interior
-    private static final int TANK_X = 25;
-    private static final int TANK_Y = 43;
-    private static final int TANK_W = 66;
+    private static final int TANK_X = 18;
+    private static final int TANK_Y = 41;
+    private static final int TANK_W = 77;
     private static final int TANK_H = 98;
     private static final int FLUIDS_PER_PAGE = 8;
 
     // Right station cards (Casting Table & Casting Basin)
-    private static final int TABLE_CARD_X = 124;
-    private static final int BASIN_CARD_X = 183;
+    private static final int TABLE_CARD_X = 112;
+    private static final int BASIN_CARD_X = 169;
     private static final int CARD_Y = 22;
     private static final int CARD_W = 54;
     private static final int CARD_H = 54;
 
     // Selected fluid slot
-    private static final int OUT_SLOT_X = 124;
+    private static final int OUT_SLOT_X = 111;
     private static final int OUT_SLOT_Y = 84;
 
     // 4 square action buttons
     private static final int BTN_Y = 114;
     private static final int BTN_SIZE = 26;
-    private static final int BTN_1X_X = 124;
-    private static final int BTN_4X_X = 153;
-    private static final int BTN_MAX_X = 182;
-    private static final int BTN_AUTO_X = 211;
+    private static final int BTN_1X_X = 112;
+    private static final int BTN_4X_X = 141;
+    private static final int BTN_MAX_X = 170;
+    private static final int BTN_AUTO_X = 199;
 
     // Bottom Alloy Guard bar
-    private static final int SHIELD_X = 9;
+    private static final int SHIELD_X = 10;
     private static final int SHIELD_Y = 150;
     private static final int SHIELD_SIZE = 28;
-    private static final int ALLOY_PANEL_X = 40;
-    private static final int ALLOY_PANEL_Y = 150;
-    private static final int ALLOY_PANEL_W = 197;
-    private static final int ALLOY_PANEL_H = 28;
+    private static final int ALLOY_PANEL_X = 41;
+    private static final int ALLOY_PANEL_Y = 151;
+    private static final int ALLOY_PANEL_W = 181;
+    private static final int ALLOY_PANEL_H = 26;
 
     private final TileSearedMonitorController tile;
     private final ContainerSearedMonitorController container;
@@ -154,7 +154,7 @@ public class GuiSearedMonitorController extends GuiContainer {
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         }
 
-        // 2. Pagination arrow buttons (< 1/1 >)
+        // 2. Pagination arrow buttons (< 1/1 >) in header
         drawArrowButton(left + PAGE_PREV_X, top + PAGE_BTN_Y, true, fluidPage > 0, mouseX, mouseY);
         drawArrowButton(left + PAGE_NEXT_X, top + PAGE_BTN_Y, false, fluidPage < maxPage, mouseX, mouseY);
 
@@ -226,15 +226,15 @@ public class GuiSearedMonitorController extends GuiContainer {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         drawTexturedModalRect(left + SHIELD_X + 6, top + SHIELD_Y + 6, guardOn ? 60 : 80, 220, 16, 16);
 
-        // Alloy cycle & allow mini controls inside bottom bar (leaving hazard stripes visible at x=223..234)
+        // Alloy cycle & allow mini controls inside bottom bar
         List<SmelteryAlloyDetector.DetectedAlloy> alloys = getDetectedAlloys(smeltery);
         SmelteryAlloyDetector.DetectedAlloy selectedAlloy = getSelectedAlloy(alloys);
         if (alloys.size() > 1) {
-            drawMiniInlineButton(left + 148, top + ALLOY_PANEL_Y + 2, 11, 11, "<", true, false, mouseX, mouseY);
-            drawMiniInlineButton(left + 160, top + ALLOY_PANEL_Y + 2, 11, 11, ">", true, false, mouseX, mouseY);
+            drawMiniInlineButton(left + 138, top + ALLOY_PANEL_Y + 2, 11, 11, "<", true, false, mouseX, mouseY);
+            drawMiniInlineButton(left + 150, top + ALLOY_PANEL_Y + 2, 11, 11, ">", true, false, mouseX, mouseY);
         }
         if (guardOn && selectedAlloy != null && selectedAlloy.readyInTank) {
-            drawMiniInlineButton(left + 174, top + ALLOY_PANEL_Y + 2, 46, 11,
+            drawMiniInlineButton(left + 164, top + ALLOY_PANEL_Y + 2, 46, 11,
                 I18n.format("gui.embosslimit.monitor_allow_short"), true, true, mouseX, mouseY);
         }
 
@@ -274,13 +274,13 @@ public class GuiSearedMonitorController extends GuiContainer {
         int pctW = this.fontRenderer.getStringWidth(pctStr);
         this.fontRenderer.drawStringWithShadow(pctStr, BAR_X + (BAR_W - pctW) / 2, BAR_Y + 3, 0xFFFFFF);
 
-        // Page counter (1/1)
+        // Page counter (1/1) centered between header arrows
         List<FluidStack> fluids = getFluids(smeltery);
         int maxPage = Math.max(0, (fluids.size() - 1) / FLUIDS_PER_PAGE);
         if (fluidPage > maxPage) fluidPage = maxPage;
         String pageStr = (fluidPage + 1) + "/" + (maxPage + 1);
         int pw = this.fontRenderer.getStringWidth(pageStr);
-        this.fontRenderer.drawStringWithShadow(pageStr, 85 + (20 - pw) / 2, PAGE_BTN_Y + 3, 0xFFD4D8E0);
+        this.fontRenderer.drawStringWithShadow(pageStr, 109 + (22 - pw) / 2, PAGE_BTN_Y + 3, 0xFFD4D8E0);
 
         // Empty / disconnected tank message
         if (!isConnected) {
@@ -531,18 +531,18 @@ public class GuiSearedMonitorController extends GuiContainer {
         // Alloy cycle & selective allow
         List<SmelteryAlloyDetector.DetectedAlloy> alloys = getDetectedAlloys(smeltery);
         if (alloys.size() > 1) {
-            if (isInRect(mouseX, mouseY, left + 148, top + ALLOY_PANEL_Y + 2, 11, 11)) {
+            if (isInRect(mouseX, mouseY, left + 138, top + ALLOY_PANEL_Y + 2, 11, 11)) {
                 selectedAlloyIndex = (selectedAlloyIndex - 1 + alloys.size()) % alloys.size();
                 return;
             }
-            if (isInRect(mouseX, mouseY, left + 160, top + ALLOY_PANEL_Y + 2, 11, 11)) {
+            if (isInRect(mouseX, mouseY, left + 150, top + ALLOY_PANEL_Y + 2, 11, 11)) {
                 selectedAlloyIndex = (selectedAlloyIndex + 1) % alloys.size();
                 return;
             }
         }
         SmelteryAlloyDetector.DetectedAlloy selected = getSelectedAlloy(alloys);
         if (selected != null && tile.isAlloyGuardActive() && selected.readyInTank
-                && isInRect(mouseX, mouseY, left + 174, top + ALLOY_PANEL_Y + 2, 46, 11)) {
+                && isInRect(mouseX, mouseY, left + 164, top + ALLOY_PANEL_Y + 2, 46, 11)) {
             ToggleTillingMessage.sendMonitorAction(tile.getPos(),
                 ToggleTillingMessage.SmelteryMonitorActionMessage.ACTION_ALLOW_ALLOY, 0, selected.resultFluidName);
         }

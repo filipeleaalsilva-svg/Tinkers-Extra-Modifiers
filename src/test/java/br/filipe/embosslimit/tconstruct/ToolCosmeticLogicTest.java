@@ -215,4 +215,19 @@ public class ToolCosmeticLogicTest {
         assertFalse(renderTag.hasKey(ToolCosmeticLogic.VISUAL_TAG));
         assertEquals("keep_me", renderTag.getString("AddonCustomKey"));
     }
+
+    @Test
+    public void multicolorNameFormatsEachCharacterAndRoundTrips() {
+        String multi = ToolCosmeticLogic.formatCustomName("Hi Go", ToolCosmeticLogic.COLOR_MULTICOLOR, true, false);
+        assertTrue(multi.contains(TextFormatting.RED.toString() + TextFormatting.BOLD.toString() + "H"));
+        assertTrue(multi.contains(TextFormatting.GOLD.toString() + TextFormatting.BOLD.toString() + "i"));
+        assertTrue(multi.contains(" " + TextFormatting.YELLOW.toString() + TextFormatting.BOLD.toString() + "G"));
+        assertTrue(multi.contains(TextFormatting.GREEN.toString() + TextFormatting.BOLD.toString() + "o"));
+
+        ToolCosmeticLogic.ParsedName parsed = ToolCosmeticLogic.parseFormattedName(multi);
+        assertEquals("Hi Go", parsed.plainText);
+        assertEquals(ToolCosmeticLogic.COLOR_MULTICOLOR, parsed.colorIndex);
+        assertTrue(parsed.bold);
+        assertFalse(parsed.italic);
+    }
 }

@@ -16,8 +16,8 @@ public class ContainerToolCosmeticBench extends Container {
     public ContainerToolCosmeticBench(InventoryPlayer playerInv, TileToolCosmeticBench tile) {
         this.tile = tile;
 
-        // Slot 0: Tinkers tool (left column)
-        addSlotToContainer(new SlotItemHandler(tile.getInventory(), TileToolCosmeticBench.SLOT_TOOL, 14, 24) {
+        // Slot 0: Tinkers tool (x=21, y=20)
+        addSlotToContainer(new SlotItemHandler(tile.getInventory(), TileToolCosmeticBench.SLOT_TOOL, 21, 20) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return ToolCosmeticLogic.isEligibleTool(stack);
@@ -29,8 +29,8 @@ public class ContainerToolCosmeticBench extends Container {
             }
         });
 
-        // Slot 1: Dye / Lapis pigment (symbolic cost)
-        addSlotToContainer(new SlotItemHandler(tile.getInventory(), TileToolCosmeticBench.SLOT_PIGMENT, 44, 24) {
+        // Slot 1: Lapis Lazuli pigment (x=47, y=20)
+        addSlotToContainer(new SlotItemHandler(tile.getInventory(), TileToolCosmeticBench.SLOT_PIGMENT, 47, 20) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return ToolCosmeticLogic.isValidPigment(stack);
@@ -42,16 +42,16 @@ public class ContainerToolCosmeticBench extends Container {
             }
         });
 
-        // Player Inventory (3x9), centered inside 248px wide GUI: x = (248 - 162)/2 + 1 = 44
+        // Player Inventory (3x9), centered at x=31, y=142 inside 224x222 GUI
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlotToContainer(new Slot(playerInv, col + row * 9 + 9, 44 + col * 18, 128 + row * 18));
+                addSlotToContainer(new Slot(playerInv, col + row * 9 + 9, 31 + col * 18, 142 + row * 18));
             }
         }
 
-        // Player Hotbar (1x9)
+        // Player Hotbar (1x9) at x=31, y=200
         for (int col = 0; col < 9; col++) {
-            addSlotToContainer(new Slot(playerInv, col, 44 + col * 18, 186));
+            addSlotToContainer(new Slot(playerInv, col, 31 + col * 18, 200));
         }
     }
 

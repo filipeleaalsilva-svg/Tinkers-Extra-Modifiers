@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -40,32 +41,38 @@ public class GuiToolCosmeticBench extends GuiContainer {
     public static final ResourceLocation GUI_TEXTURE =
         new ResourceLocation(EmbossLimitMod.MOD_ID, "textures/gui/tool_cosmetic_bench.png");
 
+    private static final int GUI_W = 224;
+    private static final int GUI_H = 222;
+
     private static final int TAB_PARTS = 0;
     private static final int TAB_MODS = 1;
     private static final int TAB_NAME = 2;
 
-    private static final int PREVIEW_X = 8;
-    private static final int PREVIEW_Y = 46;
-    private static final int PREVIEW_W = 64;
-    private static final int PREVIEW_H = 52;
+    // Tabs above right panel (44x16 each)
+    private static final int TAB_Y = 5;
+    private static final int TAB_W = 44;
+    private static final int TAB_H = 16;
+    private static final int TAB_PARTS_X = 84;
+    private static final int TAB_MODS_X = 130;
+    private static final int TAB_NAME_X = 176;
 
-    private static final int APPLY_BTN_X = 7;
-    private static final int APPLY_BTN_Y = 102;
-    private static final int APPLY_BTN_W = 36;
-    private static final int APPLY_BTN_H = 14;
-
+    // Preview box (blueprint grid) & Apply/Reset buttons (32x16)
+    private static final int PREVIEW_X = 11;
+    private static final int PREVIEW_Y = 41;
+    private static final int APPLY_BTN_X = 10;
+    private static final int APPLY_BTN_Y = 104;
     private static final int RESET_BTN_X = 44;
-    private static final int RESET_BTN_Y = 102;
-    private static final int RESET_BTN_W = 29;
-    private static final int RESET_BTN_H = 14;
+    private static final int RESET_BTN_Y = 104;
+    private static final int ACTION_BTN_W = 32;
+    private static final int ACTION_BTN_H = 16;
 
-    private static final int PANEL_X = 78;
-    private static final int PANEL_Y = 20;
-    private static final int PANEL_W = 162;
-    private static final int PANEL_H = 96;
+    // Right panel interior (x=84..219, y=21..121)
+    private static final int PANEL_X = 84;
+    private static final int PANEL_Y = 21;
+    private static final int PANEL_W = 136;
 
     private static final int MATS_PER_PAGE = 4;
-    private static final int MODS_PER_PAGE = 5;
+    private static final int MODS_PER_PAGE = 4;
 
     private static final int[] PALETTE_HEX = new int[] {
         0xFF1A1A1A, 0xFF0000AA, 0xFF00AA00, 0xFF00AAAA,
@@ -76,6 +83,9 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
     private final TileToolCosmeticBench tile;
     private final InventoryPlayer playerInv;
+    private final ItemStack placeholderPick = new ItemStack(Items.IRON_PICKAXE);
+    private final ItemStack placeholderDiamond = new ItemStack(Items.DIAMOND);
+    private final ItemStack placeholderTag = new ItemStack(Items.NAME_TAG);
 
     private int activeTab = TAB_PARTS;
     private int selectedPartIndex = 0;
@@ -100,8 +110,8 @@ public class GuiToolCosmeticBench extends GuiContainer {
         super(new ContainerToolCosmeticBench(playerInv, tile));
         this.playerInv = playerInv;
         this.tile = tile;
-        this.xSize = 248;
-        this.ySize = 210;
+        this.xSize = GUI_W;
+        this.ySize = GUI_H;
         loadMaterialsCatalog();
     }
 
@@ -127,13 +137,13 @@ public class GuiToolCosmeticBench extends GuiContainer {
     public void initGui() {
         super.initGui();
         Keyboard.enableRepeatEvents(true);
-        searchField = new GuiTextField(0, this.fontRenderer, this.guiLeft + 81, this.guiTop + 51, 130, 11);
+        searchField = new GuiTextField(0, this.fontRenderer, this.guiLeft + 99, this.guiTop + 49, 96, 12);
         searchField.setMaxStringLength(32);
-        searchField.setEnableBackgroundDrawing(true);
+        searchField.setEnableBackgroundDrawing(false);
 
-        nameField = new GuiTextField(1, this.fontRenderer, this.guiLeft + 81, this.guiTop + 34, 156, 13);
+        nameField = new GuiTextField(1, this.fontRenderer, this.guiLeft + 91, this.guiTop + 49, 122, 12);
         nameField.setMaxStringLength(ToolCosmeticLogic.MAX_NAME_LENGTH);
-        nameField.setEnableBackgroundDrawing(true);
+        nameField.setEnableBackgroundDrawing(false);
         nameField.setText(draftName);
 
         syncDraftIfToolChanged();
@@ -292,18 +302,22 @@ public class GuiToolCosmeticBench extends GuiContainer {
         this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
         int left = this.guiLeft;
         int top = this.guiTop;
-        drawTexturedModalRect(left, top, 0, 0, this.xSize, this.ySize);
 
-        // Tabs bar
-        drawTab(left + 78, top + 4, 52, 14, I18n.format("gui.embosslimit.cosmetic_tab_parts"), activeTab == TAB_PARTS, mouseX, mouseY);
-        drawTab(left + 133, top + 4, 58, 14, I18n.format("gui.embosslimit.cosmetic_tab_mods"), activeTab == TAB_MODS, mouseX, mouseY);
-        drawTab(left + 194, top + 4, 46, 14, I18n.format("gui.embosslimit.cosmetic_tab_name"), activeTab == TAB_NAME, mouseX, mouseY);
+        // 1. Main panel (224x222)
+        drawTexturedModalRect(left, top, 0, 0, GUI_W, GUI_H);
 
-        // Preview frame
-        drawBox(left + PREVIEW_X, top + PREVIEW_Y, PREVIEW_W, PREVIEW_H, 0xFF3E4452, 0xFF1A1D24);
+        // 2. Lapis Lazuli placeholder silhouette inside cost slot (47, 20) when empty
+        if (tile.getPigmentStack().isEmpty()) {
+            drawTexturedModalRect(left + 47, top + 20, 226, 140, 16, 16);
+        }
 
-        // Right panel frame
-        drawBox(left + PANEL_X, top + PANEL_Y, PANEL_W, PANEL_H, 0xFF3E4452, 0xFF1E2129);
+        // 3. Tabs (44x16 at UV 0/46/92, 224/226/225)
+        drawTab(left + TAB_PARTS_X, top + TAB_Y, I18n.format("gui.embosslimit.cosmetic_tab_parts"),
+            activeTab == TAB_PARTS, placeholderPick, mouseX, mouseY);
+        drawTab(left + TAB_MODS_X, top + TAB_Y, I18n.format("gui.embosslimit.cosmetic_tab_mods"),
+            activeTab == TAB_MODS, placeholderDiamond, mouseX, mouseY);
+        drawTab(left + TAB_NAME_X, top + TAB_Y, I18n.format("gui.embosslimit.cosmetic_tab_name"),
+            activeTab == TAB_NAME, placeholderTag, mouseX, mouseY);
 
         ItemStack tool = tile.getToolStack();
         boolean hasTool = ToolCosmeticLogic.isEligibleTool(tool);
@@ -311,12 +325,12 @@ public class GuiToolCosmeticBench extends GuiContainer {
         boolean pendingChanges = hasTool && hasPendingChanges(tool);
         boolean canReset = hasTool && (ToolCosmeticLogic.hasAnyCustomization(tool) || pendingChanges);
 
-        // Apply and Reset buttons
+        // 4. Apply & Reset buttons (32x16 at UV 138/172/206, 224)
         boolean canApply = hasTool && pendingChanges && hasPigment;
-        drawActionButton(left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H,
-            I18n.format("gui.embosslimit.cosmetic_apply"), canApply, hasTool && pendingChanges && !hasPigment, mouseX, mouseY);
-        drawActionButton(left + RESET_BTN_X, top + RESET_BTN_Y, RESET_BTN_W, RESET_BTN_H,
-            I18n.format("gui.embosslimit.cosmetic_reset"), canReset, false, mouseX, mouseY);
+        drawActionButton(left + APPLY_BTN_X, top + APPLY_BTN_Y, I18n.format("gui.embosslimit.cosmetic_apply"),
+            canApply, mouseX, mouseY);
+        drawActionButton(left + RESET_BTN_X, top + RESET_BTN_Y, I18n.format("gui.embosslimit.cosmetic_reset"),
+            canReset, mouseX, mouseY);
 
         if (hasTool) {
             renderPreviewTool(left, top);
@@ -336,11 +350,12 @@ public class GuiToolCosmeticBench extends GuiContainer {
         GlStateManager.pushMatrix();
         RenderHelper.enableGUIStandardItemLighting();
         GlStateManager.enableDepth();
-        GlStateManager.translate(left + PREVIEW_X + 8.0F, top + PREVIEW_Y + 2.0F, 50.0F);
+        GlStateManager.translate(left + PREVIEW_X + 7.0F, top + PREVIEW_Y + 5.0F, 50.0F);
         GlStateManager.scale(3.0F, 3.0F, 1.0F);
         this.itemRender.renderItemAndEffectIntoGUI(preview, 0, 0);
         RenderHelper.disableStandardItemLighting();
         GlStateManager.popMatrix();
+        GlStateManager.disableLighting();
     }
 
     private void drawPartsTab(int left, int top, ItemStack tool, int mouseX, int mouseY) {
@@ -348,73 +363,88 @@ public class GuiToolCosmeticBench extends GuiContainer {
         if (partCount <= 0) return;
         if (selectedPartIndex >= partCount) selectedPartIndex = 0;
 
-        // Part chips row (y = 22..35)
-        int chipGap = 2;
-        int availW = PANEL_W - 6;
-        int chipW = Math.max(24, (availW - chipGap * (partCount - 1)) / partCount);
-        for (int i = 0; i < partCount; i++) {
-            int cx = left + PANEL_X + 3 + i * (chipW + chipGap);
-            int cy = top + 22;
+        // Part slots (22x22 at UV 226, 0/24/48)
+        int maxShownParts = Math.min(partCount, 3);
+        for (int i = 0; i < maxShownParts; i++) {
+            int sx = left + 87 + i * 24;
+            int sy = top + 24;
             boolean selected = (i == selectedPartIndex);
-            boolean overridden = draftParts.containsKey(i);
-            boolean hovered = isInside(mouseX, mouseY, cx, cy, chipW, 13);
-            int border = selected ? 0xFFE0B45A : (overridden ? 0xFF4CA8B8 : 0xFF454B59);
-            int bg = selected ? 0xFF4A3D28 : (hovered ? 0xFF333845 : 0xFF262A34);
-            drawBox(cx, cy, chipW, 13, border, bg);
-            String label = "P" + (i + 1) + (overridden ? "*" : "");
-            int tw = this.fontRenderer.getStringWidth(label);
-            this.fontRenderer.drawStringWithShadow(label, cx + (chipW - tw) / 2, cy + 3,
-                selected ? 0xFFFFF0A0 : (overridden ? 0xFF88E8F8 : 0xFFD0D4DC));
+            boolean hovered = isInside(mouseX, mouseY, sx, sy, 22, 22);
+            int v = selected ? 24 : (hovered ? 48 : 0);
+            this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            drawTexturedModalRect(sx, sy, 226, v, 22, 22);
+
+            // Real tool part item icon inside slot
+            ItemStack partIcon = getPartIconStack(tool, i);
+            if (!partIcon.isEmpty()) {
+                GlStateManager.pushMatrix();
+                RenderHelper.enableGUIStandardItemLighting();
+                this.itemRender.renderItemAndEffectIntoGUI(partIcon, sx + 3, sy + 3);
+                RenderHelper.disableStandardItemLighting();
+                GlStateManager.popMatrix();
+                GlStateManager.disableLighting();
+            }
+
+            // Cyan + badge (5x5 at UV 206, 245) if overridden
+            if (draftParts.containsKey(i)) {
+                this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+                GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+                drawTexturedModalRect(sx + 16, sy + 1, 206, 245, 5, 5);
+            }
         }
 
-        // Selected part label + quick actions (y = 37..48)
-        String partName = getPartLabel(tool, selectedPartIndex);
-        String trimmedPart = this.fontRenderer.trimStringToWidth(partName, 84);
-        this.fontRenderer.drawStringWithShadow(trimmedPart, left + 81, top + 39, 0xFFE6E6E6);
+        // Orig & All compact buttons (26x22 at UV 226, 74/98)
+        drawCompactButton(left + 163, top + 24, I18n.format("gui.embosslimit.cosmetic_orig"),
+            146, draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
+        drawCompactButton(left + 191, top + 24, I18n.format("gui.embosslimit.cosmetic_all"),
+            134, draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
 
-        drawMiniButton(left + 167, top + 37, 34, 11, I18n.format("gui.embosslimit.cosmetic_orig"),
-            draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
-        drawMiniButton(left + 203, top + 37, 34, 11, I18n.format("gui.embosslimit.cosmetic_all"),
-            draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
-
-        // Search box + pagination
+        // Search box background + Magnifier (10x10 at UV 158, 243) + Arrows
+        Gui.drawRect(left + 87, top + 48, left + 195, top + 60, 0xFF14161A);
+        Gui.drawRect(left + 88, top + 49, left + 194, top + 59, 0xFF1D2026);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(left + 89, top + 49, 158, 243, 10, 10);
         if (searchField != null) {
             searchField.drawTextBox();
         }
+
         List<Material> filtered = getFilteredMaterials();
         int maxPage = Math.max(0, (filtered.size() - 1) / MATS_PER_PAGE);
         if (materialPage > maxPage) materialPage = maxPage;
 
-        drawMiniButton(left + 214, top + 51, 11, 11, "<", materialPage > 0, mouseX, mouseY);
-        drawMiniButton(left + 226, top + 51, 11, 11, ">", materialPage < maxPage, mouseX, mouseY);
+        drawArrow(left + 197, top + 48, true, materialPage > 0, mouseX, mouseY);
+        drawArrow(left + 208, top + 48, false, materialPage < maxPage, mouseX, mouseY);
 
-        // Material list (4 rows at y = 65..115)
+        // Material list (4 rows at y=63..119) + Scrollbar track/thumb
         String currentOverride = draftParts.get(selectedPartIndex);
         String realMat = getRealPartMaterialId(tool, selectedPartIndex);
         int start = materialPage * MATS_PER_PAGE;
         for (int i = 0; i < MATS_PER_PAGE && start + i < filtered.size(); i++) {
             Material mat = filtered.get(start + i);
-            int rx = left + 81;
-            int ry = top + 65 + i * 12;
-            int rw = 156;
-            int rh = 11;
+            int rx = left + 87;
+            int ry = top + 63 + i * 14;
+            int rw = 123;
+            int rh = 13;
             boolean hovered = isInside(mouseX, mouseY, rx, ry, rw, rh);
             boolean isSelected = mat.getIdentifier().equals(currentOverride);
             boolean isReal = currentOverride == null && mat.getIdentifier().equals(realMat);
 
-            int border = isSelected ? 0xFFE0B45A : (isReal ? 0xFF4CA8B8 : (hovered ? 0xFF70788A : 0xFF333844));
-            int bg = isSelected ? 0xFF4B3D24 : (hovered ? 0xFF323744 : 0xFF252932);
+            int border = isSelected ? 0xFFD9A640 : (isReal ? 0xFF4CA8B8 : (hovered ? 0xFF6E8AA3 : 0xFF2D313A));
+            int bg = isSelected ? 0xFF3E321C : (hovered ? 0xFF2F3846 : 0xFF22252D);
             drawBox(rx, ry, rw, rh, border, bg);
 
-            // Swatch
             int swatchColor = 0xFF000000 | (mat.materialTextColor & 0xFFFFFF);
-            Gui.drawRect(rx + 2, ry + 2, rx + 9, ry + 9, swatchColor);
+            Gui.drawRect(rx + 2, ry + 2, rx + 10, ry + 11, swatchColor);
 
             String loc = mat.getLocalizedName() != null ? mat.getLocalizedName() : mat.getIdentifier();
             String trimmed = this.fontRenderer.trimStringToWidth(loc, rw - 16);
-            this.fontRenderer.drawStringWithShadow(trimmed, rx + 12, ry + 2,
-                isSelected ? 0xFFFFF0A0 : 0xFFE4E4E4);
+            this.fontRenderer.drawStringWithShadow(trimmed, rx + 13, ry + 2,
+                isSelected ? 0xFFFFF0A0 : 0xFFEAECEF);
         }
+
+        drawScrollbar(left + 212, top + 63, 55, materialPage, maxPage, mouseX, mouseY);
     }
 
     private void drawModifiersTab(int left, int top, ItemStack tool, int mouseX, int mouseY) {
@@ -422,17 +452,20 @@ public class GuiToolCosmeticBench extends GuiContainer {
         int maxPage = Math.max(0, (mods.size() - 1) / MODS_PER_PAGE);
         if (modifierPage > maxPage) modifierPage = maxPage;
 
-        drawMiniButton(left + 81, top + 23, 64, 12, I18n.format("gui.embosslimit.cosmetic_hide_all"),
-            !mods.isEmpty(), mouseX, mouseY);
-        drawMiniButton(left + 147, top + 23, 64, 12, I18n.format("gui.embosslimit.cosmetic_show_all"),
-            !draftHiddenMods.isEmpty(), mouseX, mouseY);
-        drawMiniButton(left + 214, top + 23, 11, 12, "<", modifierPage > 0, mouseX, mouseY);
-        drawMiniButton(left + 226, top + 23, 11, 12, ">", modifierPage < maxPage, mouseX, mouseY);
+        // Header "Modifier Overlays" + Show All / Hide All (26x22 at UV 226, 74/98)
+        this.fontRenderer.drawStringWithShadow(
+            this.fontRenderer.trimStringToWidth(I18n.format("gui.embosslimit.cosmetic_mod_overlays"), 72),
+            left + 87, top + 30, 0xFFE8D8A0);
+
+        drawCompactButton(left + 163, top + 24, I18n.format("gui.embosslimit.cosmetic_show_all"),
+            170, !draftHiddenMods.isEmpty(), mouseX, mouseY);
+        drawCompactButton(left + 191, top + 24, I18n.format("gui.embosslimit.cosmetic_hide_all"),
+            182, !mods.isEmpty(), mouseX, mouseY);
 
         if (mods.isEmpty()) {
             String empty = I18n.format("gui.embosslimit.bench_no_mods");
             int tw = this.fontRenderer.getStringWidth(empty);
-            this.fontRenderer.drawString(empty, left + PANEL_X + (PANEL_W - tw) / 2, top + 66, 0x888888);
+            this.fontRenderer.drawString(empty, left + PANEL_X + (PANEL_W - tw) / 2, top + 72, 0x888E99);
             return;
         }
 
@@ -440,72 +473,208 @@ public class GuiToolCosmeticBench extends GuiContainer {
         for (int i = 0; i < MODS_PER_PAGE && start + i < mods.size(); i++) {
             String modId = mods.get(start + i);
             boolean hidden = draftHiddenMods.contains(modId);
-            int rx = left + 81;
-            int ry = top + 39 + i * 15;
-            int rw = 156;
-            int rh = 13;
+            int rx = left + 87;
+            int ry = top + 49 + i * 17;
+            int rw = 123;
+            int rh = 16;
             boolean hovered = isInside(mouseX, mouseY, rx, ry, rw, rh);
 
-            int border = hovered ? 0xFF9098AA : (hidden ? 0xFF7A3838 : 0xFF3A6A4A);
-            int bg = hovered ? 0xFF343946 : (hidden ? 0xFF2E2226 : 0xFF222E27);
+            int border = hovered ? 0xFF6E8AA3 : (hidden ? 0xFF3A3034 : 0xFF2D3832);
+            int bg = hovered ? 0xFF2E3540 : (hidden ? 0xFF241E22 : 0xFF202624);
             drawBox(rx, ry, rw, rh, border, bg);
 
-            String badge = hidden ? "[OFF]" : "[ON]";
-            int badgeCol = hidden ? 0xFFFF7070 : 0xFF70FF90;
-            this.fontRenderer.drawStringWithShadow(badge, rx + 3, ry + 3, badgeCol);
+            // Right 14x14 square Eye toggle button (UV 0/16/32/48, 241)
+            int eyeX = rx + rw - 15;
+            int eyeY = ry + 1;
+            boolean eyeHover = isInside(mouseX, mouseY, eyeX, eyeY, 14, 14);
+            int btnU = hidden ? (eyeHover ? 16 : 0) : (eyeHover ? 48 : 48);
+            this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            drawTexturedModalRect(eyeX, eyeY, btnU, 241, 14, 14);
+            // Eye icon 10x10 (170 = green ON, 182 = gray OFF)
+            drawTexturedModalRect(eyeX + 2, eyeY + 2, hidden ? 182 : 170, 243, 10, 10);
 
             String display = GuiModifierRemovalBench.getModifierDisplayName(modId);
-            String trimmed = this.fontRenderer.trimStringToWidth(display, rw - 38);
-            this.fontRenderer.drawStringWithShadow(trimmed, rx + 34, ry + 3, hidden ? 0xFFA0A0A0 : 0xFFEAEAEA);
+            String trimmed = this.fontRenderer.trimStringToWidth(display, rw - 22);
+            this.fontRenderer.drawStringWithShadow(trimmed, rx + 4, ry + 4, hidden ? 0xFF888C94 : 0xFFEAECEF);
         }
+
+        drawScrollbar(left + 212, top + 49, 68, modifierPage, maxPage, mouseX, mouseY);
     }
 
     private void drawNameTab(int left, int top, int mouseX, int mouseY) {
-        this.fontRenderer.drawString(I18n.format("gui.embosslimit.cosmetic_name_label"), left + 81, top + 23, 0xC8CCD4);
+        this.fontRenderer.drawStringWithShadow(I18n.format("gui.embosslimit.cosmetic_name_label"),
+            left + 88, top + 28, 0xFFEAECEF);
+
+        // Clear compact button (26x22) in top-right
+        drawCompactButton(left + 191, top + 24, I18n.format("gui.embosslimit.cosmetic_clear_name"),
+            146, !draftName.isEmpty() || draftColorIndex != ToolCosmeticLogic.COLOR_NONE || draftBold || draftItalic,
+            mouseX, mouseY);
+
+        // Name input field box
+        drawBox(left + 88, top + 47, 128, 14, 0xFF14161A, 0xFF1B1E24);
         if (nameField != null) {
-            nameField.drawTextBox();
+            // Render formatted live preview text inside the input box when not editing raw, or draw field
+            String formattedPreview = ToolCosmeticLogic.formatCustomName(
+                nameField.getText(), draftColorIndex, draftBold, draftItalic);
+            if (!formattedPreview.isEmpty()) {
+                String trimmed = this.fontRenderer.trimStringToWidth(formattedPreview, 122);
+                this.fontRenderer.drawStringWithShadow(trimmed, left + 91, top + 50, 0xFFFFFF);
+                if (nameField.isFocused() && (System.currentTimeMillis() / 500) % 2 == 0) {
+                    int cursorX = left + 91 + this.fontRenderer.getStringWidth(trimmed);
+                    Gui.drawRect(cursorX, top + 49, cursorX + 1, top + 59, 0xFFE0E0E0);
+                }
+            } else {
+                nameField.drawTextBox();
+            }
         }
 
-        // Live formatted name preview
-        String previewName = ToolCosmeticLogic.formatCustomName(draftName, draftColorIndex, draftBold, draftItalic);
-        if (previewName.isEmpty()) {
-            previewName = TextFormatting.DARK_GRAY + I18n.format("gui.embosslimit.cosmetic_name_default");
-        }
-        String trimmedPreview = this.fontRenderer.trimStringToWidth(previewName, 154);
-        this.fontRenderer.drawStringWithShadow(trimmedPreview, left + 82, top + 51, 0xFFFFFF);
+        // B, I, and RGB (Multicolor) 14x14 square buttons (UV 0/16/32/48, 241)
+        drawSquareStyleBtn(left + 88, top + 65, "B", draftBold, false, mouseX, mouseY);
+        drawSquareStyleBtn(left + 104, top + 65, "I", draftItalic, false, mouseX, mouseY);
+        drawSquareStyleBtn(left + 120, top + 65, "M", draftColorIndex == ToolCosmeticLogic.COLOR_MULTICOLOR, true, mouseX, mouseY);
 
-        // 16 color swatches (2 rows x 8) + default color button
+        this.fontRenderer.drawStringWithShadow(
+            this.fontRenderer.trimStringToWidth(I18n.format("gui.embosslimit.cosmetic_palette"), 78),
+            left + 138, top + 68, 0xFFD0D4DC);
+
+        // 8x2 Color Palette (12x12 swatch frames at UV 226/240, 124)
         for (int i = 0; i < PALETTE_HEX.length; i++) {
             int col = i % 8;
             int row = i / 8;
-            int sx = left + 81 + col * 17;
-            int sy = top + 64 + row * 14;
-            boolean selected = (draftColorIndex == i);
-            boolean hovered = isInside(mouseX, mouseY, sx, sy, 14, 11);
-            int border = selected ? 0xFFFFFFFF : (hovered ? 0xFFB0B8C8 : 0xFF3A404D);
-            drawBox(sx, sy, 14, 11, border, PALETTE_HEX[i]);
+            int sx = left + 88 + col * 16;
+            int sy = top + 84 + row * 15;
+            boolean selected = (draftColorIndex == i) || (draftColorIndex == ToolCosmeticLogic.COLOR_MULTICOLOR);
+            this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            drawTexturedModalRect(sx, sy, selected ? 240 : 226, 124, 12, 12);
+            Gui.drawRect(sx + 2, sy + 2, sx + 10, sy + 10, PALETTE_HEX[i]);
         }
-        // Reset color swatch ("X")
-        drawMiniButton(left + 219, top + 64, 18, 25, "X", draftColorIndex != ToolCosmeticLogic.COLOR_NONE, mouseX, mouseY);
+    }
 
-        // Style buttons
-        drawToggleButton(left + 81, top + 96, 48, 14, I18n.format("gui.embosslimit.cosmetic_bold"), draftBold, mouseX, mouseY);
-        drawToggleButton(left + 132, top + 96, 48, 14, I18n.format("gui.embosslimit.cosmetic_italic"), draftItalic, mouseX, mouseY);
-        drawMiniButton(left + 184, top + 96, 53, 14, I18n.format("gui.embosslimit.cosmetic_clear_name"),
-            !draftName.isEmpty() || draftColorIndex != ToolCosmeticLogic.COLOR_NONE || draftBold || draftItalic, mouseX, mouseY);
+    private void drawTab(int x, int y, String label, boolean active, ItemStack icon, int mouseX, int mouseY) {
+        boolean hovered = !active && isInside(mouseX, mouseY, x, y, TAB_W, TAB_H);
+        int v = active ? 224 : (hovered ? 225 : 226);
+        int u = active ? 0 : (hovered ? 92 : 46);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(x, y, u, v, TAB_W, TAB_H);
+
+        if (!icon.isEmpty()) {
+            GlStateManager.pushMatrix();
+            RenderHelper.enableGUIStandardItemLighting();
+            GlStateManager.translate(x + 3.0F, y + 3.0F, 10.0F);
+            GlStateManager.scale(0.625F, 0.625F, 1.0F);
+            this.itemRender.renderItemAndEffectIntoGUI(icon, 0, 0);
+            RenderHelper.disableStandardItemLighting();
+            GlStateManager.popMatrix();
+            GlStateManager.disableLighting();
+        }
+
+        String trimmed = this.fontRenderer.trimStringToWidth(label, TAB_W - 16);
+        this.fontRenderer.drawStringWithShadow(trimmed, x + 14, y + 4, active ? 0xFFFFF0C0 : 0xFFD0D4DC);
+    }
+
+    private void drawActionButton(int x, int y, String label, boolean enabled, int mouseX, int mouseY) {
+        boolean hovered = enabled && isInside(mouseX, mouseY, x, y, ACTION_BTN_W, ACTION_BTN_H);
+        int u = !enabled ? 206 : (hovered ? 172 : 138);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(x, y, u, 224, ACTION_BTN_W, ACTION_BTN_H);
+
+        String trimmed = this.fontRenderer.trimStringToWidth(label, ACTION_BTN_W - 4);
+        int tw = this.fontRenderer.getStringWidth(trimmed);
+        this.fontRenderer.drawStringWithShadow(trimmed, x + (ACTION_BTN_W - tw) / 2, y + 4,
+            enabled ? (hovered ? 0xFFFFF0A0 : 0xFFEAECEF) : 0xFF686C74);
+    }
+
+    private void drawCompactButton(int x, int y, String label, int iconU, boolean enabled, int mouseX, int mouseY) {
+        boolean hovered = enabled && isInside(mouseX, mouseY, x, y, 26, 22);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(x, y, 226, hovered ? 98 : 74, 26, 22);
+        if (!enabled) {
+            GlStateManager.color(0.55F, 0.55F, 0.55F, 1.0F);
+        }
+        drawTexturedModalRect(x + 8, y + 2, iconU, 243, 10, 10);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+
+        String trimmed = this.fontRenderer.trimStringToWidth(label, 24);
+        int tw = this.fontRenderer.getStringWidth(trimmed);
+        this.fontRenderer.drawStringWithShadow(trimmed, x + (26 - tw) / 2, y + 12,
+            enabled ? 0xFFEAECEF : 0xFF70747D);
+    }
+
+    private void drawSquareStyleBtn(int x, int y, String text, boolean active, boolean rainbowLabel,
+            int mouseX, int mouseY) {
+        boolean hovered = isInside(mouseX, mouseY, x, y, 14, 14);
+        int u = active ? 32 : (hovered ? 16 : 0);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(x, y, u, 241, 14, 14);
+
+        if (rainbowLabel) {
+            Gui.drawRect(x + 3, y + 3, x + 6, y + 7, 0xFFFF4444);
+            Gui.drawRect(x + 6, y + 3, x + 9, y + 7, 0xFF44EE44);
+            Gui.drawRect(x + 9, y + 3, x + 11, y + 7, 0xFF4488FF);
+            Gui.drawRect(x + 3, y + 7, x + 6, y + 11, 0xFFFFCC33);
+            Gui.drawRect(x + 6, y + 7, x + 11, y + 11, 0xFFCC44FF);
+        } else {
+            String formatted = ("B".equals(text) ? TextFormatting.BOLD : TextFormatting.ITALIC) + text;
+            int tw = this.fontRenderer.getStringWidth(formatted);
+            this.fontRenderer.drawStringWithShadow(formatted, x + (14 - tw) / 2, y + 3,
+                active ? 0xFFFFF0A0 : 0xFFD0D4DC);
+        }
+    }
+
+    private void drawArrow(int x, int y, boolean leftArrow, boolean enabled, int mouseX, int mouseY) {
+        boolean hovered = enabled && isInside(mouseX, mouseY, x, y, 10, 12);
+        int u = leftArrow ? (hovered ? 96 : 84) : (hovered ? 120 : 108);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(enabled ? 1.0F : 0.45F, enabled ? 1.0F : 0.45F, enabled ? 1.0F : 0.45F, 1.0F);
+        drawTexturedModalRect(x, y, u, 242, 10, 12);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    private void drawScrollbar(int x, int y, int trackH, int page, int maxPage, int mouseX, int mouseY) {
+        Gui.drawRect(x, y, x + 6, y + trackH, 0xFF14161A);
+        int thumbY = y;
+        if (maxPage > 0) {
+            thumbY = y + Math.round((trackH - 15) * (page / (float) maxPage));
+        }
+        boolean hovered = maxPage > 0 && isInside(mouseX, mouseY, x, thumbY, 6, 15);
+        this.mc.getTextureManager().bindTexture(GUI_TEXTURE);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        drawTexturedModalRect(x, thumbY, hovered ? 74 : 66, 241, 6, 15);
+    }
+
+    private ItemStack getPartIconStack(ItemStack tool, int partIndex) {
+        if (!ToolCosmeticLogic.isEligibleTool(tool)) return ItemStack.EMPTY;
+        List<PartMaterialType> components = ((ToolCore) tool.getItem()).getRequiredComponents();
+        if (partIndex < 0 || partIndex >= components.size()) return ItemStack.EMPTY;
+        Set<IToolPart> parts = components.get(partIndex).getPossibleParts();
+        if (parts == null || parts.isEmpty()) return ItemStack.EMPTY;
+        IToolPart part = parts.iterator().next();
+        if (!(part instanceof Item)) return ItemStack.EMPTY;
+        String matId = draftParts.containsKey(partIndex) ? draftParts.get(partIndex) : getRealPartMaterialId(tool, partIndex);
+        Material mat = TinkerRegistry.getMaterial(matId);
+        if (mat != null && mat != Material.UNKNOWN) {
+            return part.getItemstackWithMaterial(mat);
+        }
+        return new ItemStack((Item) part);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         String title = I18n.format("gui.embosslimit.cosmetic_title");
-        this.fontRenderer.drawString(this.fontRenderer.trimStringToWidth(title, 68), 8, 7, 0x404040);
-        this.fontRenderer.drawString(this.playerInv.getDisplayName().getUnformattedText(), 44, 118, 0x404040);
+        this.fontRenderer.drawStringWithShadow(this.fontRenderer.trimStringToWidth(title, 70), 10, 7, 0xFFEAECEF);
+        this.fontRenderer.drawStringWithShadow(this.playerInv.getDisplayName().getUnformattedText(), 31, 131, 0xFFD0D4DC);
 
         ItemStack tool = tile.getToolStack();
         if (!ToolCosmeticLogic.isEligibleTool(tool)) {
             String msg = I18n.format("gui.embosslimit.bench_empty");
             int tw = this.fontRenderer.getStringWidth(msg);
-            this.fontRenderer.drawString(msg, PANEL_X + (PANEL_W - tw) / 2, PANEL_Y + 42, 0x9096A4);
+            this.fontRenderer.drawString(msg, PANEL_X + (PANEL_W - tw) / 2, PANEL_Y + 46, 0x9096A4);
         }
     }
 
@@ -513,17 +682,15 @@ public class GuiToolCosmeticBench extends GuiContainer {
         int left = this.guiLeft;
         int top = this.guiTop;
 
-        // Pigment slot empty tooltip
-        if (tile.getPigmentStack().isEmpty() && isInside(mouseX, mouseY, left + 43, top + 23, 18, 18)) {
+        if (tile.getPigmentStack().isEmpty() && isInside(mouseX, mouseY, left + 46, top + 19, 18, 18)) {
             List<String> lines = new ArrayList<String>();
-            lines.add(TextFormatting.AQUA + I18n.format("gui.embosslimit.cosmetic_pigment_title"));
+            lines.add(TextFormatting.BLUE + I18n.format("gui.embosslimit.cosmetic_pigment_title"));
             lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.cosmetic_pigment_desc"));
             drawHoveringText(lines, mouseX, mouseY);
             return;
         }
 
-        // Apply button tooltip
-        if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H)) {
+        if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, ACTION_BTN_W, ACTION_BTN_H)) {
             List<String> lines = new ArrayList<String>();
             ItemStack currentTool = tile.getToolStack();
             if (!ToolCosmeticLogic.isEligibleTool(currentTool)) {
@@ -539,8 +706,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
             return;
         }
 
-        // Reset button tooltip
-        if (isInside(mouseX, mouseY, left + RESET_BTN_X, top + RESET_BTN_Y, RESET_BTN_W, RESET_BTN_H)) {
+        if (isInside(mouseX, mouseY, left + RESET_BTN_X, top + RESET_BTN_Y, ACTION_BTN_W, ACTION_BTN_H)) {
             List<String> lines = new ArrayList<String>();
             lines.add(TextFormatting.YELLOW + I18n.format("gui.embosslimit.cosmetic_reset_tip"));
             lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.cosmetic_reset_free"));
@@ -548,33 +714,33 @@ public class GuiToolCosmeticBench extends GuiContainer {
             return;
         }
 
-        // Part chip tooltips on Parts tab
         ItemStack tool = tile.getToolStack();
         if (activeTab == TAB_PARTS && ToolCosmeticLogic.isEligibleTool(tool)) {
-            int partCount = getPartCount(tool);
-            if (partCount > 0) {
-                int chipGap = 2;
-                int availW = PANEL_W - 6;
-                int chipW = Math.max(24, (availW - chipGap * (partCount - 1)) / partCount);
-                for (int i = 0; i < partCount; i++) {
-                    int cx = left + PANEL_X + 3 + i * (chipW + chipGap);
-                    int cy = top + 22;
-                    if (isInside(mouseX, mouseY, cx, cy, chipW, 13)) {
-                        List<String> lines = new ArrayList<String>();
-                        lines.add(TextFormatting.GOLD + getPartLabel(tool, i));
-                        String realMat = getRealPartMaterialId(tool, i);
-                        lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.cosmetic_real_mat",
-                            getMaterialDisplayName(realMat)));
-                        String ov = draftParts.get(i);
-                        if (ov != null) {
-                            lines.add(TextFormatting.AQUA + I18n.format("gui.embosslimit.cosmetic_visual_mat",
-                                getMaterialDisplayName(ov)));
-                        }
-                        drawHoveringText(lines, mouseX, mouseY);
-                        return;
+            int partCount = Math.min(getPartCount(tool), 3);
+            for (int i = 0; i < partCount; i++) {
+                int sx = left + 87 + i * 24;
+                int sy = top + 24;
+                if (isInside(mouseX, mouseY, sx, sy, 22, 22)) {
+                    List<String> lines = new ArrayList<String>();
+                    lines.add(TextFormatting.GOLD + getPartLabel(tool, i));
+                    String realMat = getRealPartMaterialId(tool, i);
+                    lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.cosmetic_real_mat",
+                        getMaterialDisplayName(realMat)));
+                    String ov = draftParts.get(i);
+                    if (ov != null) {
+                        lines.add(TextFormatting.AQUA + I18n.format("gui.embosslimit.cosmetic_visual_mat",
+                            getMaterialDisplayName(ov)));
                     }
+                    drawHoveringText(lines, mouseX, mouseY);
+                    return;
                 }
             }
+        }
+
+        if (activeTab == TAB_NAME && ToolCosmeticLogic.isEligibleTool(tool)
+                && isInside(mouseX, mouseY, left + 120, top + 65, 14, 14)) {
+            drawHoveringText(Collections.singletonList(
+                TextFormatting.LIGHT_PURPLE + I18n.format("gui.embosslimit.cosmetic_multicolor")), mouseX, mouseY);
         }
     }
 
@@ -597,16 +763,15 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
         if (mouseButton != 0) return;
 
-        // Tabs
-        if (isInside(mouseX, mouseY, left + 78, top + 4, 52, 14)) {
+        if (isInside(mouseX, mouseY, left + TAB_PARTS_X, top + TAB_Y, TAB_W, TAB_H)) {
             activeTab = TAB_PARTS;
             return;
         }
-        if (isInside(mouseX, mouseY, left + 133, top + 4, 58, 14)) {
+        if (isInside(mouseX, mouseY, left + TAB_MODS_X, top + TAB_Y, TAB_W, TAB_H)) {
             activeTab = TAB_MODS;
             return;
         }
-        if (isInside(mouseX, mouseY, left + 194, top + 4, 46, 14)) {
+        if (isInside(mouseX, mouseY, left + TAB_NAME_X, top + TAB_Y, TAB_W, TAB_H)) {
             activeTab = TAB_NAME;
             return;
         }
@@ -614,8 +779,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
         ItemStack tool = tile.getToolStack();
         if (!ToolCosmeticLogic.isEligibleTool(tool)) return;
 
-        // Apply button
-        if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H)) {
+        if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, ACTION_BTN_W, ACTION_BTN_H)) {
             if (tile.hasPigment() && hasPendingChanges(tool)) {
                 ToggleTillingMessage.sendApplyCosmetic(
                     tile.getPos(), false, draftParts, draftHiddenMods,
@@ -624,8 +788,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
             return;
         }
 
-        // Reset button (free)
-        if (isInside(mouseX, mouseY, left + RESET_BTN_X, top + RESET_BTN_Y, RESET_BTN_W, RESET_BTN_H)) {
+        if (isInside(mouseX, mouseY, left + RESET_BTN_X, top + RESET_BTN_Y, ACTION_BTN_W, ACTION_BTN_H)) {
             boolean hadSaved = ToolCosmeticLogic.hasAnyCustomization(tool);
             draftParts.clear();
             draftHiddenMods.clear();
@@ -656,27 +819,22 @@ public class GuiToolCosmeticBench extends GuiContainer {
         int partCount = getPartCount(tool);
         if (partCount <= 0) return;
 
-        // Part chips
-        int chipGap = 2;
-        int availW = PANEL_W - 6;
-        int chipW = Math.max(24, (availW - chipGap * (partCount - 1)) / partCount);
-        for (int i = 0; i < partCount; i++) {
-            int cx = left + PANEL_X + 3 + i * (chipW + chipGap);
-            int cy = top + 22;
-            if (isInside(mouseX, mouseY, cx, cy, chipW, 13)) {
+        int maxShown = Math.min(partCount, 3);
+        for (int i = 0; i < maxShown; i++) {
+            int sx = left + 87 + i * 24;
+            int sy = top + 24;
+            if (isInside(mouseX, mouseY, sx, sy, 22, 22)) {
                 selectedPartIndex = i;
                 return;
             }
         }
 
-        // Orig button
-        if (isInside(mouseX, mouseY, left + 167, top + 37, 34, 11)) {
+        if (isInside(mouseX, mouseY, left + 163, top + 24, 26, 22)) {
             draftParts.remove(selectedPartIndex);
             return;
         }
 
-        // Apply to All button
-        if (isInside(mouseX, mouseY, left + 203, top + 37, 34, 11)) {
+        if (isInside(mouseX, mouseY, left + 191, top + 24, 26, 22)) {
             String mat = draftParts.get(selectedPartIndex);
             if (mat != null) {
                 for (int i = 0; i < partCount; i++) {
@@ -686,24 +844,22 @@ public class GuiToolCosmeticBench extends GuiContainer {
             return;
         }
 
-        // Pagination
         List<Material> filtered = getFilteredMaterials();
         int maxPage = Math.max(0, (filtered.size() - 1) / MATS_PER_PAGE);
-        if (materialPage > 0 && isInside(mouseX, mouseY, left + 214, top + 51, 11, 11)) {
+        if (materialPage > 0 && isInside(mouseX, mouseY, left + 197, top + 48, 10, 12)) {
             materialPage--;
             return;
         }
-        if (materialPage < maxPage && isInside(mouseX, mouseY, left + 226, top + 51, 11, 11)) {
+        if (materialPage < maxPage && isInside(mouseX, mouseY, left + 208, top + 48, 10, 12)) {
             materialPage++;
             return;
         }
 
-        // Material rows
         int start = materialPage * MATS_PER_PAGE;
         for (int i = 0; i < MATS_PER_PAGE && start + i < filtered.size(); i++) {
-            int rx = left + 81;
-            int ry = top + 65 + i * 12;
-            if (isInside(mouseX, mouseY, rx, ry, 156, 11)) {
+            int rx = left + 87;
+            int ry = top + 63 + i * 14;
+            if (isInside(mouseX, mouseY, rx, ry, 123, 13)) {
                 Material mat = filtered.get(start + i);
                 String realMat = getRealPartMaterialId(tool, selectedPartIndex);
                 if (mat.getIdentifier().equals(realMat)) {
@@ -718,30 +874,21 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
     private void handleModifiersClick(int left, int top, ItemStack tool, int mouseX, int mouseY) {
         List<String> mods = ToolCosmeticLogic.listDisplayableModifiers(tool.getTagCompound());
-        int maxPage = Math.max(0, (mods.size() - 1) / MODS_PER_PAGE);
 
-        if (!mods.isEmpty() && isInside(mouseX, mouseY, left + 81, top + 23, 64, 12)) {
-            draftHiddenMods.addAll(mods);
-            return;
-        }
-        if (!draftHiddenMods.isEmpty() && isInside(mouseX, mouseY, left + 147, top + 23, 64, 12)) {
+        if (!draftHiddenMods.isEmpty() && isInside(mouseX, mouseY, left + 163, top + 24, 26, 22)) {
             draftHiddenMods.clear();
             return;
         }
-        if (modifierPage > 0 && isInside(mouseX, mouseY, left + 214, top + 23, 11, 12)) {
-            modifierPage--;
-            return;
-        }
-        if (modifierPage < maxPage && isInside(mouseX, mouseY, left + 226, top + 23, 11, 12)) {
-            modifierPage++;
+        if (!mods.isEmpty() && isInside(mouseX, mouseY, left + 191, top + 24, 26, 22)) {
+            draftHiddenMods.addAll(mods);
             return;
         }
 
         int start = modifierPage * MODS_PER_PAGE;
         for (int i = 0; i < MODS_PER_PAGE && start + i < mods.size(); i++) {
-            int rx = left + 81;
-            int ry = top + 39 + i * 15;
-            if (isInside(mouseX, mouseY, rx, ry, 156, 13)) {
+            int rx = left + 87;
+            int ry = top + 49 + i * 17;
+            if (isInside(mouseX, mouseY, rx, ry, 123, 16)) {
                 String modId = mods.get(start + i);
                 if (!draftHiddenMods.remove(modId)) {
                     draftHiddenMods.add(modId);
@@ -752,39 +899,41 @@ public class GuiToolCosmeticBench extends GuiContainer {
     }
 
     private void handleNameClick(int left, int top, int mouseX, int mouseY) {
-        for (int i = 0; i < PALETTE_HEX.length; i++) {
-            int col = i % 8;
-            int row = i / 8;
-            int sx = left + 81 + col * 17;
-            int sy = top + 64 + row * 14;
-            if (isInside(mouseX, mouseY, sx, sy, 14, 11)) {
-                draftColorIndex = (draftColorIndex == i) ? ToolCosmeticLogic.COLOR_NONE : i;
-                nameDirty = true;
-                return;
-            }
-        }
-        if (isInside(mouseX, mouseY, left + 219, top + 64, 18, 25)) {
-            draftColorIndex = ToolCosmeticLogic.COLOR_NONE;
-            nameDirty = true;
-            return;
-        }
-        if (isInside(mouseX, mouseY, left + 81, top + 96, 48, 14)) {
-            draftBold = !draftBold;
-            nameDirty = true;
-            return;
-        }
-        if (isInside(mouseX, mouseY, left + 132, top + 96, 48, 14)) {
-            draftItalic = !draftItalic;
-            nameDirty = true;
-            return;
-        }
-        if (isInside(mouseX, mouseY, left + 184, top + 96, 53, 14)) {
+        if (isInside(mouseX, mouseY, left + 191, top + 24, 26, 22)) {
             draftName = "";
             draftColorIndex = ToolCosmeticLogic.COLOR_NONE;
             draftBold = false;
             draftItalic = false;
             nameDirty = true;
             if (nameField != null) nameField.setText("");
+            return;
+        }
+        if (isInside(mouseX, mouseY, left + 88, top + 65, 14, 14)) {
+            draftBold = !draftBold;
+            nameDirty = true;
+            return;
+        }
+        if (isInside(mouseX, mouseY, left + 104, top + 65, 14, 14)) {
+            draftItalic = !draftItalic;
+            nameDirty = true;
+            return;
+        }
+        if (isInside(mouseX, mouseY, left + 120, top + 65, 14, 14)) {
+            draftColorIndex = (draftColorIndex == ToolCosmeticLogic.COLOR_MULTICOLOR)
+                ? ToolCosmeticLogic.COLOR_NONE : ToolCosmeticLogic.COLOR_MULTICOLOR;
+            nameDirty = true;
+            return;
+        }
+        for (int i = 0; i < PALETTE_HEX.length; i++) {
+            int col = i % 8;
+            int row = i / 8;
+            int sx = left + 88 + col * 16;
+            int sy = top + 84 + row * 15;
+            if (isInside(mouseX, mouseY, sx, sy, 12, 12)) {
+                draftColorIndex = (draftColorIndex == i) ? ToolCosmeticLogic.COLOR_NONE : i;
+                nameDirty = true;
+                return;
+            }
         }
     }
 
@@ -826,49 +975,6 @@ public class GuiToolCosmeticBench extends GuiContainer {
             if (wheel < 0 && modifierPage < maxPage) modifierPage++;
             else if (wheel > 0 && modifierPage > 0) modifierPage--;
         }
-    }
-
-    private void drawTab(int x, int y, int w, int h, String label, boolean active, int mouseX, int mouseY) {
-        boolean hovered = isInside(mouseX, mouseY, x, y, w, h);
-        int border = active ? 0xFFE0B45A : (hovered ? 0xFF70788A : 0xFF3E4452);
-        int bg = active ? 0xFF3A3528 : (hovered ? 0xFF2D323E : 0xFF222630);
-        drawBox(x, y, w, h, border, bg);
-        String trimmed = this.fontRenderer.trimStringToWidth(label, w - 4);
-        int tw = this.fontRenderer.getStringWidth(trimmed);
-        this.fontRenderer.drawStringWithShadow(trimmed, x + (w - tw) / 2, y + 3, active ? 0xFFFFF0A0 : 0xFFD0D4DC);
-    }
-
-    private void drawActionButton(int x, int y, int w, int h, String label, boolean enabled, boolean warnMissing,
-            int mouseX, int mouseY) {
-        boolean hovered = enabled && isInside(mouseX, mouseY, x, y, w, h);
-        int border = hovered ? 0xFFE0B45A : (warnMissing ? 0xFF8A3A3A : (enabled ? 0xFF4CA8B8 : 0xFF353944));
-        int bg = hovered ? 0xFF5D482A : (warnMissing ? 0xFF442225 : (enabled ? 0xFF26404A : 0xFF23262E));
-        drawBox(x, y, w, h, border, bg);
-        String trimmed = this.fontRenderer.trimStringToWidth(label, w - 4);
-        int tw = this.fontRenderer.getStringWidth(trimmed);
-        int textCol = enabled ? (hovered ? 0xFFFFF0A0 : 0xFFE8F4F8) : (warnMissing ? 0xFFFF9090 : 0xFF707580);
-        this.fontRenderer.drawStringWithShadow(trimmed, x + (w - tw) / 2, y + 3, textCol);
-    }
-
-    private void drawMiniButton(int x, int y, int w, int h, String label, boolean enabled, int mouseX, int mouseY) {
-        boolean hovered = enabled && isInside(mouseX, mouseY, x, y, w, h);
-        int border = hovered ? 0xFFBF8A52 : (enabled ? 0xFF5A6070 : 0xFF2B2E36);
-        int bg = hovered ? 0xFF6A4E30 : (enabled ? 0xFF343946 : 0xFF22252C);
-        drawBox(x, y, w, h, border, bg);
-        String trimmed = this.fontRenderer.trimStringToWidth(label, w - 2);
-        int tw = this.fontRenderer.getStringWidth(trimmed);
-        int textCol = enabled ? (hovered ? 0xFFFFF0A0 : 0xFFE0E4EC) : 0xFF666A74;
-        this.fontRenderer.drawStringWithShadow(trimmed, x + (w - tw) / 2, y + (h - 8) / 2, textCol);
-    }
-
-    private void drawToggleButton(int x, int y, int w, int h, String label, boolean active, int mouseX, int mouseY) {
-        boolean hovered = isInside(mouseX, mouseY, x, y, w, h);
-        int border = active ? 0xFF66CC88 : (hovered ? 0xFF80889A : 0xFF464C5A);
-        int bg = active ? 0xFF264A34 : (hovered ? 0xFF363C4A : 0xFF262A34);
-        drawBox(x, y, w, h, border, bg);
-        String trimmed = this.fontRenderer.trimStringToWidth(label, w - 4);
-        int tw = this.fontRenderer.getStringWidth(trimmed);
-        this.fontRenderer.drawStringWithShadow(trimmed, x + (w - tw) / 2, y + 3, active ? 0xFF98FFB8 : 0xFFD0D4DC);
     }
 
     private static void drawBox(int x, int y, int w, int h, int borderColor, int bgColor) {

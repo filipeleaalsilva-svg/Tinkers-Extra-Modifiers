@@ -10,13 +10,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import net.minecraft.init.Items;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.common.util.Constants;
-import net.minecraftforge.oredict.OreDictionary;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.tools.ToolCore;
@@ -34,6 +34,17 @@ public final class ToolCosmeticLogic {
     public static final int MAX_NAME_LENGTH = 64;
     public static final int MAX_HIDDEN_MODS = 64;
     public static final int COLOR_NONE = -1;
+    public static final int COLOR_MULTICOLOR = 16;
+
+    private static final TextFormatting[] RAINBOW_COLORS = new TextFormatting[] {
+        TextFormatting.RED,
+        TextFormatting.GOLD,
+        TextFormatting.YELLOW,
+        TextFormatting.GREEN,
+        TextFormatting.AQUA,
+        TextFormatting.BLUE,
+        TextFormatting.LIGHT_PURPLE
+    };
 
     private static final TextFormatting[] NAME_COLORS = new TextFormatting[] {
         TextFormatting.BLACK,
@@ -62,17 +73,7 @@ public final class ToolCosmeticLogic {
 
     public static boolean isValidPigment(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
-        if (stack.getItem() == Items.DYE) return true;
-        try {
-            int dyeId = OreDictionary.getOreID("dye");
-            int[] ids = OreDictionary.getOreIDs(stack);
-            for (int id : ids) {
-                if (id == dyeId) return true;
-            }
-        } catch (Throwable ignored) {
-            // Safe fallback in isolated unit-test environments without OreDictionary init.
-        }
-        return false;
+        return stack.getItem() == Items.DYE && stack.getMetadata() == EnumDyeColor.BLUE.getDyeDamage();
     }
 
     public static boolean hasVisualOverrides(NBTTagCompound root) {
@@ -380,9 +381,9 @@ public final class ToolCosmeticLogic {
     }
 
     /**
-     * Formats a custom tool display name with optional color, bold, and italic codes.
-     * Strips any raw section signs typed by the user and caps length to {@link #MAX_NAME_LENGTH}.
-     * Returns empty string when the cleaned name is blank (signaling to clear custom name).
+     * Formats a custom tool display name with optional single color, multicolor (rainbow per-char),
+     * bold, and italic codes. Strips any raw section signs typed by the user and caps length to
+     * {@link #MAX_NAME_LENGTH}. Returns empty string when the cleaned name is blank.
      */
     public static String formatCustomName(String rawName, int colorIndex, boolean bold, boolean italic) {
         if (rawName == null) return "";
@@ -393,6 +394,29 @@ public final class ToolCosmeticLogic {
         if (clean.length() > MAX_NAME_LENGTH) {
             clean = clean.substring(0, MAX_NAME_LENGTH);
         }
+
+        if (colorIndex == COLOR_MULTICOLOR) {
+            StringBuilder sb = new StringBuilder(clean.length() * 6);
+            int colorStep = 0;
+            for (int i = 0; i < clean.length(); i++) {
+                char ch = clean.charAt(i);
+                if (ch == ' ') {
+                    sb.append(ch);
+                    continue;
+                }
+                sb.append(RAINBOW_COLORS[colorStep % RAINBOW_COLORS.length].toString());
+                if (bold) {
+                    sb.append(TextFormatting.BOLD.toString());
+                }
+                if (italic) {
+                    sb.append(TextFormatting.ITALIC.toString());
+                }
+                sb.append(ch);
+                colorStep++;
+            }
+            return sb.toString();
+        }
+
         StringBuilder sb = new StringBuilder(clean.length() + 8);
         TextFormatting color = getColorByIndex(colorIndex);
         if (color != null) {
@@ -403,9 +427,6 @@ public final class ToolCosmeticLogic {
         }
         if (italic) {
             sb.append(TextFormatting.ITALIC.toString());
-        } else if (color != null || bold) {
-            // ItemStack custom names render italic by default unless reset or explicitly formatted.
-            // Keep explicit formatting clean; Minecraft already resets after display name.
         }
         sb.append(clean);
         return sb.toString();
@@ -422,17 +443,20 @@ public final class ToolCosmeticLogic {
     }
 
     /**
-     * Parses an existing formatted custom name back into plain text, color index, bold, and italic flags.
+     * Parses an existing formatted custom name back into plain text, color index (including
+     * {@link #COLOR_MULTICOLOR}), bold, and italic flags.
      */
     public static ParsedName parseFormattedName(String displayName) {
         if (displayName == null || displayName.isEmpty()) {
             return new ParsedName("", COLOR_NONE, false, false);
         }
-        int colorIdx = COLOR_NONE;
+        int firstColor = COLOR_NONE;
+        int distinctColors = 0;
+        int lastColor = COLOR_NONE;
         boolean bold = false;
         boolean italic = false;
-        int pos = 0;
-        while (pos + 1 < displayName.length() && displayName.charAt(pos) == '\u00A7') {
+        for (int pos = 0; pos + 1 < displayName.length(); pos++) {
+            if (displayName.charAt(pos) != '\u00A7') continue;
             char code = Character.toLowerCase(displayName.charAt(pos + 1));
             if (code == 'l') {
                 bold = true;
@@ -441,14 +465,21 @@ public final class ToolCosmeticLogic {
             } else {
                 int idx = findColorIndexByCode(code);
                 if (idx >= 0) {
-                    colorIdx = idx;
+                    if (firstColor == COLOR_NONE) {
+                        firstColor = idx;
+                    }
+                    if (idx != lastColor) {
+                        distinctColors++;
+                        lastColor = idx;
+                    }
                 }
             }
-            pos += 2;
+            pos++;
         }
         String stripped = TextFormatting.getTextWithoutFormattingCodes(displayName);
         String plain = stripped == null ? "" : stripped.replace("\u00A7", "");
-        return new ParsedName(plain, colorIdx, bold, italic);
+        int resolvedColor = distinctColors > 1 ? COLOR_MULTICOLOR : firstColor;
+        return new ParsedName(plain, resolvedColor, bold, italic);
     }
 
     private static int findColorIndexByCode(char code) {
