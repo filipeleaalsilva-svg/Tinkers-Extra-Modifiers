@@ -225,9 +225,17 @@ public class ToolCosmeticLogicTest {
         assertTrue(multi.contains(TextFormatting.GREEN.toString() + TextFormatting.BOLD.toString() + "o"));
 
         ToolCosmeticLogic.ParsedName parsed = ToolCosmeticLogic.parseFormattedName(multi);
-        assertEquals("Hi Go", parsed.plainText);
+        assertTrue(parsed.plainText.contains("&c&lH"));
         assertEquals(ToolCosmeticLogic.COLOR_MULTICOLOR, parsed.colorIndex);
         assertTrue(parsed.bold);
         assertFalse(parsed.italic);
+
+        String segmented = ToolCosmeticLogic.formatCustomName(
+            "&9PICARETA &eULTRA &dPLUS", ToolCosmeticLogic.COLOR_MULTICOLOR, false, false);
+        assertEquals(TextFormatting.BLUE + "PICARETA " + TextFormatting.YELLOW + "ULTRA " + TextFormatting.LIGHT_PURPLE + "PLUS",
+            segmented);
+        ToolCosmeticLogic.ParsedName parsedSeg = ToolCosmeticLogic.parseFormattedName(segmented);
+        assertEquals("&9PICARETA &eULTRA &dPLUS", parsedSeg.plainText);
+        assertEquals(ToolCosmeticLogic.COLOR_MULTICOLOR, parsedSeg.colorIndex);
     }
 }

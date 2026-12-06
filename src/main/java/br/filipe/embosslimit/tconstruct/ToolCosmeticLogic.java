@@ -381,43 +381,56 @@ public final class ToolCosmeticLogic {
     }
 
     /**
-     * Formats a custom tool display name with optional single color, multicolor (rainbow per-char),
-     * bold, and italic codes. Strips any raw section signs typed by the user and caps length to
-     * {@link #MAX_NAME_LENGTH}. Returns empty string when the cleaned name is blank.
+     * Formats a custom tool display name with optional single color, inline {@code &} color/style
+     * codes (e.g. {@code &9PICARETA &eULTRA &dPLUS}), bold, and italic codes.
+     * Strips any raw section signs typed by the user and caps length to {@link #MAX_NAME_LENGTH}.
+     * Returns empty string when the cleaned name is blank.
      */
     public static String formatCustomName(String rawName, int colorIndex, boolean bold, boolean italic) {
         if (rawName == null) return "";
+        if (colorIndex == COLOR_MULTICOLOR) {
+            String clean = rawName.replace("\u00A7", "").trim();
+            if (clean.isEmpty()) return "";
+            if (clean.length() > MAX_NAME_LENGTH) {
+                clean = clean.substring(0, MAX_NAME_LENGTH);
+            }
+            String translated = translateAmpersandCodes(clean);
+            if (TextFormatting.getTextWithoutFormattingCodes(translated).trim().isEmpty()) {
+                return "";
+            }
+            if (!translated.contains("\u00A7")) {
+                // Fallback rainbow if user toggled Multicolor without inserting & codes
+                StringBuilder rb = new StringBuilder(clean.length() * 6);
+                int step = 0;
+                for (int i = 0; i < clean.length(); i++) {
+                    char ch = clean.charAt(i);
+                    if (ch == ' ') {
+                        rb.append(ch);
+                        continue;
+                    }
+                    rb.append(RAINBOW_COLORS[step % RAINBOW_COLORS.length].toString());
+                    if (bold) rb.append(TextFormatting.BOLD.toString());
+                    if (italic) rb.append(TextFormatting.ITALIC.toString());
+                    rb.append(ch);
+                    step++;
+                }
+                return rb.toString();
+            }
+            StringBuilder prefix = new StringBuilder();
+            if (bold) prefix.append(TextFormatting.BOLD.toString());
+            if (italic) prefix.append(TextFormatting.ITALIC.toString());
+            return prefix.length() > 0 ? prefix.toString() + translated : translated;
+        }
+
         String stripped = TextFormatting.getTextWithoutFormattingCodes(rawName);
         if (stripped == null) return "";
-        String clean = stripped.replace("\u00A7", "").trim();
-        if (clean.isEmpty()) return "";
-        if (clean.length() > MAX_NAME_LENGTH) {
-            clean = clean.substring(0, MAX_NAME_LENGTH);
+        stripped = stripped.replace("\u00A7", "").trim();
+        if (stripped.isEmpty()) return "";
+        if (stripped.length() > MAX_NAME_LENGTH) {
+            stripped = stripped.substring(0, MAX_NAME_LENGTH);
         }
 
-        if (colorIndex == COLOR_MULTICOLOR) {
-            StringBuilder sb = new StringBuilder(clean.length() * 6);
-            int colorStep = 0;
-            for (int i = 0; i < clean.length(); i++) {
-                char ch = clean.charAt(i);
-                if (ch == ' ') {
-                    sb.append(ch);
-                    continue;
-                }
-                sb.append(RAINBOW_COLORS[colorStep % RAINBOW_COLORS.length].toString());
-                if (bold) {
-                    sb.append(TextFormatting.BOLD.toString());
-                }
-                if (italic) {
-                    sb.append(TextFormatting.ITALIC.toString());
-                }
-                sb.append(ch);
-                colorStep++;
-            }
-            return sb.toString();
-        }
-
-        StringBuilder sb = new StringBuilder(clean.length() + 8);
+        StringBuilder sb = new StringBuilder(stripped.length() + 8);
         TextFormatting color = getColorByIndex(colorIndex);
         if (color != null) {
             sb.append(color.toString());
@@ -428,8 +441,39 @@ public final class ToolCosmeticLogic {
         if (italic) {
             sb.append(TextFormatting.ITALIC.toString());
         }
-        sb.append(clean);
+        sb.append(stripped);
         return sb.toString();
+    }
+
+    public static String translateAmpersandCodes(String input) {
+        if (input == null || input.isEmpty()) return "";
+        StringBuilder out = new StringBuilder(input.length());
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if (c == '&' && i + 1 < input.length()) {
+                char code = Character.toLowerCase(input.charAt(i + 1));
+                if ((code >= '0' && code <= '9') || (code >= 'a' && code <= 'f')
+                        || code == 'l' || code == 'o' || code == 'r') {
+                    out.append('\u00A7').append(code);
+                    i++;
+                    continue;
+                }
+            }
+            out.append(c);
+        }
+        return out.toString();
+    }
+
+    public static String toEditableAmpersandText(String displayName) {
+        if (displayName == null || displayName.isEmpty()) return "";
+        return displayName.replace('\u00A7', '&');
+    }
+
+    public static String getColorCodeChar(int colorIndex) {
+        TextFormatting fmt = getColorByIndex(colorIndex);
+        if (fmt == null) return "";
+        String s = fmt.toString();
+        return s.length() >= 2 ? String.valueOf(s.charAt(1)) : "";
     }
 
     public static void applyFormattedName(ItemStack stack, String rawName, int colorIndex, boolean bold, boolean italic) {
@@ -479,7 +523,8 @@ public final class ToolCosmeticLogic {
         String stripped = TextFormatting.getTextWithoutFormattingCodes(displayName);
         String plain = stripped == null ? "" : stripped.replace("\u00A7", "");
         int resolvedColor = distinctColors > 1 ? COLOR_MULTICOLOR : firstColor;
-        return new ParsedName(plain, resolvedColor, bold, italic);
+        String editableText = resolvedColor == COLOR_MULTICOLOR ? toEditableAmpersandText(displayName) : plain;
+        return new ParsedName(editableText, resolvedColor, bold, italic);
     }
 
     private static int findColorIndexByCode(char code) {

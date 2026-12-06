@@ -89,6 +89,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
     private int activeTab = TAB_PARTS;
     private int selectedPartIndex = 0;
+    private int partPage = 0;
     private int materialPage = 0;
     private int modifierPage = 0;
 
@@ -119,15 +120,16 @@ public class GuiToolCosmeticBench extends GuiContainer {
         allMaterials.clear();
         for (Material mat : TinkerRegistry.getAllMaterials()) {
             if (mat == null || mat == Material.UNKNOWN || mat.isHidden()) continue;
+            String id = mat.getIdentifier();
+            if (id == null || id.isEmpty() || id.startsWith("_")) continue;
+            if (mat.getAllStats().isEmpty()) continue;
             allMaterials.add(mat);
         }
         Collections.sort(allMaterials, new Comparator<Material>() {
             @Override
             public int compare(Material a, Material b) {
-                String na = a.getLocalizedName();
-                String nb = b.getLocalizedName();
-                if (na == null) na = a.getIdentifier();
-                if (nb == null) nb = b.getIdentifier();
+                String na = formatMaterialDisplayName(a);
+                String nb = formatMaterialDisplayName(b);
                 return na.compareToIgnoreCase(nb);
             }
         });
@@ -173,6 +175,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
         draftParts.clear();
         draftHiddenMods.clear();
         selectedPartIndex = 0;
+        partPage = 0;
         materialPage = 0;
         modifierPage = 0;
         nameDirty = false;
@@ -222,9 +225,9 @@ public class GuiToolCosmeticBench extends GuiContainer {
         }
         List<Material> filtered = new ArrayList<Material>();
         for (Material mat : allMaterials) {
-            String loc = mat.getLocalizedName();
+            String loc = formatMaterialDisplayName(mat);
             String id = mat.getIdentifier();
-            if ((loc != null && loc.toLowerCase(Locale.ROOT).contains(query))
+            if (loc.toLowerCase(Locale.ROOT).contains(query)
                     || (id != null && id.toLowerCase(Locale.ROOT).contains(query))) {
                 filtered.add(mat);
             }
@@ -282,10 +285,36 @@ public class GuiToolCosmeticBench extends GuiContainer {
     private static String getMaterialDisplayName(String matId) {
         if (matId == null || matId.isEmpty()) return "-";
         Material mat = TinkerRegistry.getMaterial(matId);
-        if (mat != null && mat != Material.UNKNOWN && mat.getLocalizedName() != null) {
-            return mat.getLocalizedName();
+        if (mat != null && mat != Material.UNKNOWN) {
+            return formatMaterialDisplayName(mat);
         }
-        return matId;
+        return prettifyIdentifier(matId);
+    }
+
+    private static String formatMaterialDisplayName(Material mat) {
+        if (mat == null) return "-";
+        String loc = mat.getLocalizedName();
+        String id = mat.getIdentifier();
+        if (loc != null && !loc.isEmpty() && !loc.equals(id) && !loc.startsWith("material.")) {
+            return loc;
+        }
+        return prettifyIdentifier(id);
+    }
+
+    private static String prettifyIdentifier(String id) {
+        if (id == null || id.isEmpty()) return "-";
+        String clean = id;
+        if (clean.startsWith("material.")) clean = clean.substring("material.".length());
+        if (clean.endsWith(".name")) clean = clean.substring(0, clean.length() - ".name".length());
+        String[] parts = clean.split("[._]");
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) {
+            if (p.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(p.charAt(0)));
+            if (p.length() > 1) sb.append(p.substring(1).toLowerCase(Locale.ROOT));
+        }
+        return sb.length() > 0 ? sb.toString() : id;
     }
 
     @Override
@@ -363,10 +392,16 @@ public class GuiToolCosmeticBench extends GuiContainer {
         if (partCount <= 0) return;
         if (selectedPartIndex >= partCount) selectedPartIndex = 0;
 
+        boolean paginatedParts = partCount > 3;
+        int partsPerPage = paginatedParts ? 2 : 3;
+        int maxPartPage = Math.max(0, (partCount - 1) / partsPerPage);
+        if (partPage > maxPartPage) partPage = maxPartPage;
+        int partStart = partPage * partsPerPage;
+
         // Part slots (22x22 at UV 226, 0/24/48)
-        int maxShownParts = Math.min(partCount, 3);
-        for (int i = 0; i < maxShownParts; i++) {
-            int sx = left + 87 + i * 24;
+        for (int slot = 0; slot < partsPerPage && partStart + slot < partCount; slot++) {
+            int i = partStart + slot;
+            int sx = left + 87 + slot * 24;
             int sy = top + 24;
             boolean selected = (i == selectedPartIndex);
             boolean hovered = isInside(mouseX, mouseY, sx, sy, 22, 22);
@@ -394,11 +429,18 @@ public class GuiToolCosmeticBench extends GuiContainer {
             }
         }
 
+        if (paginatedParts) {
+            drawArrow(left + 136, top + 29, true, partPage > 0, mouseX, mouseY);
+            drawArrow(left + 148, top + 29, false, partPage < maxPartPage, mouseX, mouseY);
+        }
+
         // Orig & All compact buttons (26x22 at UV 226, 74/98)
+        String activeMatForAll = draftParts.containsKey(selectedPartIndex)
+            ? draftParts.get(selectedPartIndex) : getRealPartMaterialId(tool, selectedPartIndex);
         drawCompactButton(left + 163, top + 24, I18n.format("gui.embosslimit.cosmetic_orig"),
             146, draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
         drawCompactButton(left + 191, top + 24, I18n.format("gui.embosslimit.cosmetic_all"),
-            134, draftParts.containsKey(selectedPartIndex), mouseX, mouseY);
+            134, activeMatForAll != null && !activeMatForAll.isEmpty(), mouseX, mouseY);
 
         // Search box background + Magnifier (10x10 at UV 158, 243) + Arrows
         Gui.drawRect(left + 87, top + 48, left + 195, top + 60, 0xFF14161A);
@@ -438,7 +480,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
             int swatchColor = 0xFF000000 | (mat.materialTextColor & 0xFFFFFF);
             Gui.drawRect(rx + 2, ry + 2, rx + 10, ry + 11, swatchColor);
 
-            String loc = mat.getLocalizedName() != null ? mat.getLocalizedName() : mat.getIdentifier();
+            String loc = formatMaterialDisplayName(mat);
             String trimmed = this.fontRenderer.trimStringToWidth(loc, rw - 16);
             this.fontRenderer.drawStringWithShadow(trimmed, rx + 13, ry + 2,
                 isSelected ? 0xFFFFF0A0 : 0xFFEAECEF);
@@ -504,29 +546,27 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
     private void drawNameTab(int left, int top, int mouseX, int mouseY) {
         this.fontRenderer.drawStringWithShadow(I18n.format("gui.embosslimit.cosmetic_name_label"),
-            left + 88, top + 28, 0xFFEAECEF);
+            left + 88, top + 24, 0xFFEAECEF);
+
+        // Live formatted preview line right above input box (shows &9PICARETA &eULTRA &dPLUS in full color!)
+        if (nameField != null) {
+            String preview = ToolCosmeticLogic.formatCustomName(
+                nameField.getText(), draftColorIndex, draftBold, draftItalic);
+            if (!preview.isEmpty()) {
+                String trimmedPrev = this.fontRenderer.trimStringToWidth(preview, 100);
+                this.fontRenderer.drawStringWithShadow(trimmedPrev, left + 88, top + 35, 0xFFFFFF);
+            }
+        }
 
         // Clear compact button (26x22) in top-right
-        drawCompactButton(left + 191, top + 24, I18n.format("gui.embosslimit.cosmetic_clear_name"),
+        drawCompactButton(left + 191, top + 23, I18n.format("gui.embosslimit.cosmetic_clear_name"),
             146, !draftName.isEmpty() || draftColorIndex != ToolCosmeticLogic.COLOR_NONE || draftBold || draftItalic,
             mouseX, mouseY);
 
-        // Name input field box
+        // Name input field box (shows raw editable text so cursor/backspace/&codes stay 100% synced)
         drawBox(left + 88, top + 47, 128, 14, 0xFF14161A, 0xFF1B1E24);
         if (nameField != null) {
-            // Render formatted live preview text inside the input box when not editing raw, or draw field
-            String formattedPreview = ToolCosmeticLogic.formatCustomName(
-                nameField.getText(), draftColorIndex, draftBold, draftItalic);
-            if (!formattedPreview.isEmpty()) {
-                String trimmed = this.fontRenderer.trimStringToWidth(formattedPreview, 122);
-                this.fontRenderer.drawStringWithShadow(trimmed, left + 91, top + 50, 0xFFFFFF);
-                if (nameField.isFocused() && (System.currentTimeMillis() / 500) % 2 == 0) {
-                    int cursorX = left + 91 + this.fontRenderer.getStringWidth(trimmed);
-                    Gui.drawRect(cursorX, top + 49, cursorX + 1, top + 59, 0xFFE0E0E0);
-                }
-            } else {
-                nameField.drawTextBox();
-            }
+            nameField.drawTextBox();
         }
 
         // B, I, and RGB (Multicolor) 14x14 square buttons (UV 0/16/32/48, 241)
@@ -716,9 +756,13 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
         ItemStack tool = tile.getToolStack();
         if (activeTab == TAB_PARTS && ToolCosmeticLogic.isEligibleTool(tool)) {
-            int partCount = Math.min(getPartCount(tool), 3);
-            for (int i = 0; i < partCount; i++) {
-                int sx = left + 87 + i * 24;
+            int partCount = getPartCount(tool);
+            boolean paginatedParts = partCount > 3;
+            int partsPerPage = paginatedParts ? 2 : 3;
+            int partStart = partPage * partsPerPage;
+            for (int slot = 0; slot < partsPerPage && partStart + slot < partCount; slot++) {
+                int i = partStart + slot;
+                int sx = left + 87 + slot * 24;
                 int sy = top + 24;
                 if (isInside(mouseX, mouseY, sx, sy, 22, 22)) {
                     List<String> lines = new ArrayList<String>();
@@ -819,12 +863,28 @@ public class GuiToolCosmeticBench extends GuiContainer {
         int partCount = getPartCount(tool);
         if (partCount <= 0) return;
 
-        int maxShown = Math.min(partCount, 3);
-        for (int i = 0; i < maxShown; i++) {
-            int sx = left + 87 + i * 24;
+        boolean paginatedParts = partCount > 3;
+        int partsPerPage = paginatedParts ? 2 : 3;
+        int maxPartPage = Math.max(0, (partCount - 1) / partsPerPage);
+        int partStart = partPage * partsPerPage;
+
+        for (int slot = 0; slot < partsPerPage && partStart + slot < partCount; slot++) {
+            int i = partStart + slot;
+            int sx = left + 87 + slot * 24;
             int sy = top + 24;
             if (isInside(mouseX, mouseY, sx, sy, 22, 22)) {
                 selectedPartIndex = i;
+                return;
+            }
+        }
+
+        if (paginatedParts) {
+            if (partPage > 0 && isInside(mouseX, mouseY, left + 136, top + 29, 10, 12)) {
+                partPage--;
+                return;
+            }
+            if (partPage < maxPartPage && isInside(mouseX, mouseY, left + 148, top + 29, 10, 12)) {
+                partPage++;
                 return;
             }
         }
@@ -835,10 +895,15 @@ public class GuiToolCosmeticBench extends GuiContainer {
         }
 
         if (isInside(mouseX, mouseY, left + 191, top + 24, 26, 22)) {
-            String mat = draftParts.get(selectedPartIndex);
-            if (mat != null) {
+            String mat = draftParts.containsKey(selectedPartIndex)
+                ? draftParts.get(selectedPartIndex) : getRealPartMaterialId(tool, selectedPartIndex);
+            if (mat != null && !mat.isEmpty()) {
                 for (int i = 0; i < partCount; i++) {
-                    draftParts.put(i, mat);
+                    if (mat.equals(getRealPartMaterialId(tool, i))) {
+                        draftParts.remove(i);
+                    } else {
+                        draftParts.put(i, mat);
+                    }
                 }
             }
             return;
@@ -930,8 +995,17 @@ public class GuiToolCosmeticBench extends GuiContainer {
             int sx = left + 88 + col * 16;
             int sy = top + 84 + row * 15;
             if (isInside(mouseX, mouseY, sx, sy, 12, 12)) {
-                draftColorIndex = (draftColorIndex == i) ? ToolCosmeticLogic.COLOR_NONE : i;
-                nameDirty = true;
+                if (draftColorIndex == ToolCosmeticLogic.COLOR_MULTICOLOR && nameField != null) {
+                    String code = ToolCosmeticLogic.getColorCodeChar(i);
+                    if (!code.isEmpty()) {
+                        nameField.writeText("&" + code);
+                        draftName = nameField.getText();
+                        nameDirty = true;
+                    }
+                } else {
+                    draftColorIndex = (draftColorIndex == i) ? ToolCosmeticLogic.COLOR_NONE : i;
+                    nameDirty = true;
+                }
                 return;
             }
         }
