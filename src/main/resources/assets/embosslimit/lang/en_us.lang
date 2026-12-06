@@ -159,3 +159,6 @@ key.embosslimit.toggle_tiller=Toggle Pickaxe Tiller
 key.embosslimit.toggle_magnet=Toggle Mining Magnet
 key.embosslimit.toggle_silk_fortune=Toggle Silk Touch / Fortune
 key.embosslimit.toggle_excavation=Cycle Excavation Area
+
+msg.embosslimit.update_available=[Tinkers' Extra Modifiers] New version available: %s -> %s!
+msg.embosslimit.update_click=[Download on CurseForge]

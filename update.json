@@ -1,0 +1,10 @@
+{
+  "homepage": "https://www.curseforge.com/minecraft/mc-mods/tinkers-extra-modifiers",
+  "1.12.2": {
+    "0.2.1": "Seared Glass Drain, Ender Traveler free blink, Harmony Squeaky fix & Monitor routing (Tool Cosmetic Bench WIP)."
+  },
+  "promos": {
+    "1.12.2-latest": "0.2.1",
+    "1.12.2-recommended": "0.2.1"
+  }
+}

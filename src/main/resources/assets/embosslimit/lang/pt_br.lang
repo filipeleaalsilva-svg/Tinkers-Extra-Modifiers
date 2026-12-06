@@ -159,3 +159,6 @@ key.embosslimit.toggle_tiller=Alternar Arado da Picareta
 key.embosslimit.toggle_magnet=Alternar Ima de Mineracao
 key.embosslimit.toggle_silk_fortune=Alternar Fortuna / Toque Suave
 key.embosslimit.toggle_excavation=Alternar Area de Escavacao
+
+msg.embosslimit.update_available=[Tinkers' Extra Modifiers] Nova versao disponivel: %s -> %s!
+msg.embosslimit.update_click=[Baixar na CurseForge]
