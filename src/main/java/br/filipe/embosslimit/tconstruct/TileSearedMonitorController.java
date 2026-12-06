@@ -1,11 +1,16 @@
 package br.filipe.embosslimit.tconstruct;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.Constants;
 import slimeknights.tconstruct.smeltery.tileentity.TileSmeltery;
 import slimeknights.tconstruct.smeltery.tileentity.TileSmelteryComponent;
 
@@ -19,6 +24,7 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
     private static final String TAG_TARGET_FILTER = "TargetFilter";
     private static final String TAG_AUTO_POUR = "AutoPour";
     private static final String TAG_PENDING_CASTS = "PendingCasts";
+    private static final String TAG_STATION_ROUTES = "StationRoutes";
 
     private String pinnedFluidName;
     private boolean alloyGuardActive = true;
@@ -26,6 +32,7 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
     private boolean autoPour;
     private int pendingCasts;
     private int tickCounter;
+    private final Map<BlockPos, String> stationRoutes = new LinkedHashMap<>();
 
     @Override
     public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
@@ -84,7 +91,8 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
         syncTankPolicies(tank);
 
         if (pendingCasts > 0) {
-            int started = SmelteryCastCoordinator.dispatchPours(this.world, smeltery, targetFilter, pendingCasts);
+            int started = SmelteryCastCoordinator.dispatchPours(
+                this.world, smeltery, targetFilter, pendingCasts, stationRoutes);
             if (started > 0) {
                 pendingCasts = Math.max(0, pendingCasts - started);
                 markDirty();
@@ -94,7 +102,7 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
                 markDirty();
             }
         } else if (autoPour) {
-            SmelteryCastCoordinator.dispatchPours(this.world, smeltery, targetFilter, 64);
+            SmelteryCastCoordinator.dispatchPours(this.world, smeltery, targetFilter, 64, stationRoutes);
         }
     }
 
@@ -190,12 +198,41 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
         return pendingCasts;
     }
 
+    public Map<BlockPos, String> getStationRoutes() {
+        return Collections.unmodifiableMap(stationRoutes);
+    }
+
+    public String getStationRoute(BlockPos castingPos) {
+        return castingPos != null ? stationRoutes.get(castingPos) : null;
+    }
+
+    public void setStationRoute(BlockPos castingPos, String fluidName) {
+        if (castingPos == null) return;
+        if (fluidName == null || fluidName.isEmpty()) {
+            stationRoutes.remove(castingPos);
+        } else {
+            stationRoutes.put(castingPos.toImmutable(), fluidName);
+        }
+        markDirty();
+        syncToClient();
+    }
+
+    public boolean pourSingleStation(BlockPos castingPos) {
+        TileSmeltery smeltery = getMasterSmeltery();
+        if (smeltery == null || !smeltery.isActive() || castingPos == null) {
+            return false;
+        }
+        getControlledTank();
+        return SmelteryCastCoordinator.dispatchSingleStation(this.world, smeltery, castingPos, stationRoutes);
+    }
+
     public void triggerBatchPour(int count) {
         TileSmeltery smeltery = getMasterSmeltery();
         if (smeltery == null || !smeltery.isActive()) return;
         getControlledTank();
         int requested = count < 0 ? 64 : Math.max(1, Math.min(64, count));
-        int started = SmelteryCastCoordinator.dispatchPours(this.world, smeltery, targetFilter, requested);
+        int started = SmelteryCastCoordinator.dispatchPours(
+            this.world, smeltery, targetFilter, requested, stationRoutes);
         int remaining = count < 0 ? 0 : Math.max(0, requested - started);
         this.pendingCasts = remaining;
         markDirty();
@@ -258,6 +295,17 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
         tags.setInteger(TAG_TARGET_FILTER, targetFilter.id);
         tags.setBoolean(TAG_AUTO_POUR, autoPour);
         tags.setInteger(TAG_PENDING_CASTS, pendingCasts);
+        if (!stationRoutes.isEmpty()) {
+            NBTTagList routesList = new NBTTagList();
+            for (Map.Entry<BlockPos, String> entry : stationRoutes.entrySet()) {
+                if (entry.getKey() == null || entry.getValue() == null || entry.getValue().isEmpty()) continue;
+                NBTTagCompound routeTag = new NBTTagCompound();
+                routeTag.setLong("Pos", entry.getKey().toLong());
+                routeTag.setString("Fluid", entry.getValue());
+                routesList.appendTag(routeTag);
+            }
+            tags.setTag(TAG_STATION_ROUTES, routesList);
+        }
         return tags;
     }
 
@@ -269,5 +317,18 @@ public class TileSearedMonitorController extends TileSmelteryComponent implement
         this.targetFilter = SmelteryCastCoordinator.TargetFilter.fromId(tags.getInteger(TAG_TARGET_FILTER));
         this.autoPour = tags.getBoolean(TAG_AUTO_POUR);
         this.pendingCasts = tags.getInteger(TAG_PENDING_CASTS);
+        this.stationRoutes.clear();
+        if (tags.hasKey(TAG_STATION_ROUTES, Constants.NBT.TAG_LIST)) {
+            NBTTagList routesList = tags.getTagList(TAG_STATION_ROUTES, Constants.NBT.TAG_COMPOUND);
+            for (int i = 0; i < routesList.tagCount(); i++) {
+                NBTTagCompound routeTag = routesList.getCompoundTagAt(i);
+                if (routeTag.hasKey("Pos") && routeTag.hasKey("Fluid")) {
+                    String fluid = routeTag.getString("Fluid");
+                    if (!fluid.isEmpty()) {
+                        this.stationRoutes.put(BlockPos.fromLong(routeTag.getLong("Pos")), fluid);
+                    }
+                }
+            }
+        }
     }
 }

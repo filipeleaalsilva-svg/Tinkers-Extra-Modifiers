@@ -68,7 +68,7 @@ public class ContainerSearedMonitorController extends Container {
 
         if (isConnected) {
             SmelteryCastCoordinator.StationSummary summary =
-                SmelteryCastCoordinator.summarize(tile.getWorld(), smeltery, tile.getTargetFilter());
+                SmelteryCastCoordinator.summarize(tile.getWorld(), smeltery, tile.getTargetFilter(), tile.getStationRoutes());
             curReadyT = summary.readyTables;
             curReadyB = summary.readyBasins;
             curTotalT = summary.totalTables;

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.1] - Seared Glass Drain, Ender Blink, Harmony Squeaky & Monitor Routing
+
+### Added
+
+- **Seared Glass Drain**: New transparent (`CUTOUT`) Seared Drain block compatible with both **Smeltery** and **Tinker Tank**, supporting Faucets, Casting Channels, and fluid pipes with custom textures and recipe (`Seared Drain` + `Seared Glass`).
+- **Ender Traveler — Free Blink Mode**: Prioritizes Ender IO Travel Anchors / TelePads on aim (up to `64` blocks) and performs a **free blink** up to `16` blocks along your look vector when no anchor is targeted.
+- **Smeltery Monitor Per-Station Routing (Backend)**: Added `stationRoutes`, `tryDirectPour`, and `dispatchSingleStation` support in `SmelteryCastCoordinator` and `TileSearedMonitorController` for direct per-station fluid routing.
+
+### Fixed
+
+- **Duality Harmony Gem (`silk_fortune_harmony`) + `squeaky` Trait**: Fixed detection of `squeaky` in the `Traits` NBT tag and installed `HarmonySqueaky` across `TinkerRegistry`, `TinkerTraits`, and registered materials, properly gating `luck` + `squeaky` behind the gem and keeping Fortune mode active on tool repair/rebuild.
+
+### Work In Progress (WIP)
+
+- **Tool Cosmetic Bench *(WIP)*:** Please note that the **Tool Cosmetic Bench is still Work In Progress (not 100% complete yet)** and is actively being refined for full material/addon and UI compatibility.
+
 ## [0.2.0] - Tool Cosmetic Bench & Tinkers' Antique 2.13.0.210+
 
 ### Added

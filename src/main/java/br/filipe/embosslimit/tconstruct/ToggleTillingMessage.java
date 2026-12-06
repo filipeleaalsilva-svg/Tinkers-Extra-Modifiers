@@ -376,6 +376,17 @@ public final class ToggleTillingMessage implements IMessage {
         public static final int ACTION_TOGGLE_AUTO = 5;
         public static final int ACTION_CANCEL_BATCH = 6;
         public static final int ACTION_PURGE_REMAINDER = 7;
+        public static final int ACTION_SET_STATION_ROUTE = 8;
+        public static final int ACTION_POUR_STATION = 9;
+
+        public static String encodeStationRoute(BlockPos castingPos, String fluidName) {
+            long packed = castingPos != null ? castingPos.toLong() : 0L;
+            return Long.toString(packed) + "|" + (fluidName != null ? fluidName : "");
+        }
+
+        public static String encodeStationPos(BlockPos castingPos) {
+            return Long.toString(castingPos != null ? castingPos.toLong() : 0L);
+        }
 
         private BlockPos pos;
         private int action;
@@ -464,6 +475,28 @@ public final class ToggleTillingMessage implements IMessage {
                             ITextComponent msg = new TextComponentTranslation("msg.embosslimit.monitor_purged", purged, fluidLabel);
                             msg.getStyle().setColor(TextFormatting.AQUA);
                             player.sendStatusMessage(msg, true);
+                        }
+                        break;
+                    }
+                    case SmelteryMonitorActionMessage.ACTION_SET_STATION_ROUTE: {
+                        int sep = argString != null ? argString.indexOf('|') : -1;
+                        if (sep > 0) {
+                            try {
+                                BlockPos castingPos = BlockPos.fromLong(Long.parseLong(argString.substring(0, sep)));
+                                String fluidName = argString.substring(sep + 1);
+                                monitor.setStationRoute(castingPos, fluidName);
+                            } catch (NumberFormatException ignored) {
+                            }
+                        }
+                        break;
+                    }
+                    case SmelteryMonitorActionMessage.ACTION_POUR_STATION: {
+                        if (argString != null && !argString.isEmpty()) {
+                            try {
+                                BlockPos castingPos = BlockPos.fromLong(Long.parseLong(argString));
+                                monitor.pourSingleStation(castingPos);
+                            } catch (NumberFormatException ignored) {
+                            }
                         }
                         break;
                     }

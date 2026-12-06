@@ -2,6 +2,22 @@
 
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
+## [0.2.1] — Seared Glass Drain, Ender Blink, Harmony Squeaky & Monitor Routing
+
+### Adicionado
+
+- **Seared Glass Drain (`Dreno de Vidro Selado`)**: novo bloco transparente (`CUTOUT`) compatível com *Smeltery* e *Tinker Tank*, mantendo todas as funções do *Seared Drain* nativo (*Faucets*, *Casting Channels* e pipes), com texturas próprias e receita (`Seared Drain` + `Seared Glass`).
+- **Ender Traveler — Modo Blink Livre**: além da prioridade para *Travel Anchors* e *TelePads* do Ender IO na mira (até `64` blocos), agora realiza **blink livre** de até `16` blocos na direção da mira quando nenhuma âncora estiver selecionada.
+- **Roteamento por Estação no Monitor da Fundição**: suporte no backend (`SmelteryCastCoordinator` e `TileSearedMonitorController`) para vincular fluidos específicos por estação (`stationRoutes`) e vazar diretamente para cada estação (`tryDirectPour` / `dispatchSingleStation`).
+
+### Corrigido
+
+- **Gema da Harmonia (`silk_fortune_harmony`) + Trait `squeaky`**: corrigida a detecção de `squeaky` na tag `Traits` do NBT e instalado `HarmonySqueaky` em `TinkerRegistry`, `TinkerTraits` e materiais registrados, permitindo combinar `luck` + `squeaky` apenas com a gema e preservando o modo Fortuna ao reparar ou reconstruir a ferramenta.
+
+### Em Desenvolvimento (WIP)
+
+- **Bancada Cosmética de Ferramentas (`Tool Cosmetic Bench`) *(WIP)*:** este recurso **ainda está em desenvolvimento (WIP — não está 100% finalizado)** e segue recebendo ajustes de compatibilidade com materiais/addons e UI.
+
 ## [0.2.0] — Bancada Cosmética & Tinkers' Antique 2.13.0.210+
 
 ### Adicionado

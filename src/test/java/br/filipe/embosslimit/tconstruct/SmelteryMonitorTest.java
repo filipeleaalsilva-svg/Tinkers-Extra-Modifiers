@@ -161,4 +161,38 @@ public class SmelteryMonitorTest {
         tile.cancelBatchPour();
         assertEquals(0, tile.getPendingCasts());
     }
+
+    @Test
+    public void testStationRoutesNbtRoundtripAndTankLookup() {
+        TileSearedMonitorController tile = new TileSearedMonitorController();
+        BlockPos tablePos = new BlockPos(10, 64, -5);
+        BlockPos basinPos = new BlockPos(12, 64, -5);
+
+        tile.setStationRoute(tablePos, "iron");
+        tile.setStationRoute(basinPos, "gold");
+        assertEquals("iron", tile.getStationRoute(tablePos));
+        assertEquals("gold", tile.getStationRoute(basinPos));
+
+        tile.setStationRoute(basinPos, "");
+        assertNull(tile.getStationRoute(basinPos));
+
+        NBTTagCompound tag = tile.writeCustomNBT(new NBTTagCompound());
+        TileSearedMonitorController restored = new TileSearedMonitorController();
+        restored.readCustomNBT(tag);
+
+        assertEquals("iron", restored.getStationRoute(tablePos));
+        assertNull(restored.getStationRoute(basinPos));
+
+        ControlledSmelteryTank tank = new ControlledSmelteryTank(null, null);
+        tank.setCapacity(10000);
+        tank.getGuardedFluids().add(new FluidStack(FluidRegistry.WATER, 500));
+        tank.getGuardedFluids().add(new FluidStack(FluidRegistry.LAVA, 300));
+        FluidStack found = SmelteryCastCoordinator.findFluidInTank(tank, FluidRegistry.LAVA.getName());
+        assertNotNull(found);
+        assertEquals(300, found.amount);
+        assertNull(SmelteryCastCoordinator.findFluidInTank(tank, "nonexistent_fluid"));
+
+        String packed = ToggleTillingMessage.SmelteryMonitorActionMessage.encodeStationRoute(tablePos, "iron");
+        assertTrue(packed.endsWith("|iron"));
+    }
 }

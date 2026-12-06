@@ -17,7 +17,7 @@ Expand tool progression, visual customization, and Smeltery automation in **Tink
   - **Ender Traveler Core** — Highlight **Ender IO** Travel Anchors & TelePads within 64 blocks and teleport with `Shift + Right-Click`.
 
 ### Workbenches & Visual Customization
-- **Tool Cosmetic Bench** *(New in `0.2.0` — Beta)* — Purely cosmetic customization for any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots:
+- **Tool Cosmetic Bench** *(WIP — Work In Progress, not 100% finished yet)* — Purely cosmetic customization for any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots:
   - **Per-Part Material Transmog**: Swap the appearance of each tool part to any registered Tinkers/addon material, with live search, color swatches, per-part reset (**Orig**), and one-click uniform styling (**All**).
   - **Modifier Overlay Toggle**: Individually show or hide modifier overlays (or **Show All** / **Hide All**).
   - **Colored & Multicolor Names**: Style tool names with a 16-color palette, **Multicolor (Rainbow)** per-character mode, **Bold**, and **Italic**.

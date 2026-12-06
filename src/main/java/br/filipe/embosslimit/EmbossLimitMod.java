@@ -36,7 +36,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = EmbossLimitMod.MOD_ID, name = "Tinkers' Extra Modifiers", version = "0.2.0",
+@Mod(modid = EmbossLimitMod.MOD_ID, name = "Tinkers' Extra Modifiers", version = "0.2.1",
      acceptedMinecraftVersions = "[1.12.2]",
      dependencies = "required-after:forge@[14.23.5.2864,);required-after:mantle@[1.12-1.3.3.55];"
          + "required-after:tconstruct@[1.12.2-2.13.0.209,);after:tconmodmod;after:tconevo;after:conarm;after:enderio")
