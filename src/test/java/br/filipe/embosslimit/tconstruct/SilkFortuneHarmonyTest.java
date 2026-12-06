@@ -131,19 +131,34 @@ public class SilkFortuneHarmonyTest {
     public void harmonyModifiersAllowMutualCompatibility() {
         HarmonySilktouch silk = new HarmonySilktouch();
         HarmonyLuck luck = new HarmonyLuck();
+        HarmonySqueaky squeaky = new HarmonySqueaky();
 
         assertTrue(silk.canApplyTogether(luck));
         assertTrue(silk.canApplyTogether(Enchantments.FORTUNE));
         assertTrue(silk.canApplyTogether(Enchantments.LOOTING));
         assertTrue(luck.canApplyTogether(Enchantments.SILK_TOUCH));
+        assertTrue(squeaky.canApplyTogether(luck));
+        assertTrue(squeaky.canApplyTogether(Enchantments.FORTUNE));
+        assertTrue(squeaky.canApplyTogether(Enchantments.LOOTING));
     }
 
     @Test
-    public void squeakyCountsAsSilkTouchForHarmony() {
-        NBTTagCompound root = tool(SilkFortuneHarmony.MODIFIER_ID,
-            SilkFortuneHarmony.LUCK_ID, SilkFortuneHarmony.SQUEAKY_ID);
+    public void squeakyInTraitsTagWorksWithHarmony() {
+        NBTTagCompound root = tool(SilkFortuneHarmony.MODIFIER_ID, SilkFortuneHarmony.LUCK_ID);
+        NBTTagList traits = new NBTTagList();
+        traits.appendTag(new NBTTagString(SilkFortuneHarmony.SQUEAKY_ID));
+        root.setTag("Traits", traits);
+
         assertTrue(SilkFortuneHarmony.hasSilkTouch(root));
+
+        HarmonySqueaky squeaky = new HarmonySqueaky();
+        SilkFortuneHarmony.setMode(root, SilkFortuneHarmony.MODE_FORTUNE);
+        squeaky.applyEffect(root, new NBTTagCompound());
+        assertEquals(3, getEnchLevel(root, Enchantments.FORTUNE));
+        assertEquals(0, getEnchLevel(root, Enchantments.SILK_TOUCH));
+
         SilkFortuneHarmony.setMode(root, SilkFortuneHarmony.MODE_SILK_TOUCH);
+        squeaky.applyEffect(root, new NBTTagCompound());
         assertEquals(1, getEnchLevel(root, Enchantments.SILK_TOUCH));
         assertEquals(0, getEnchLevel(root, Enchantments.FORTUNE));
     }

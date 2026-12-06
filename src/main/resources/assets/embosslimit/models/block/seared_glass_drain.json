@@ -1,0 +1,9 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "embosslimit:blocks/seared_glass_drain_side",
+    "bottom": "embosslimit:blocks/seared_glass_drain_side",
+    "front": "embosslimit:blocks/seared_glass_drain_front",
+    "side": "embosslimit:blocks/seared_glass_drain_side"
+  }
+}

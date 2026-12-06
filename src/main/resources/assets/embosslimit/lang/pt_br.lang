@@ -14,6 +14,7 @@ fluid.aetherullyn.name=Aetherullyn Fundido
 material.aetherullyn.name=Aetherullyn
 tile.embosslimit.modifier_removal_bench.name=Bancada Removedora de Modificadores
 tile.embosslimit.seared_redstone_controller.name=Controlador de Redstone Selado
+tile.embosslimit.seared_glass_drain.name=Dreno de Vidro Selado
 tile.embosslimit.seared_monitor_controller.name=Monitor Controlador da Fundicao
 tile.embosslimit.tool_cosmetic_bench.name=Bancada Cosmetica de Ferramentas
 
@@ -24,7 +25,7 @@ modifier.embossment_expander_2.desc=Aumenta a capacidade de embossments para 3. 
 modifier.pickaxe_tiller.name=Arado de Picareta
 modifier.pickaxe_tiller.desc=Permite arar terra com a picareta (1x1) quando ativado pelo atalho.
 modifier.ender_traveler.name=Viagem do Fim (Traveler)
-modifier.ender_traveler.desc=Destaca Travel Anchors do Ender IO e permite se teleportar para elas com Shift + Clique Direito.
+modifier.ender_traveler.desc=Destaca Travel Anchors do Ender IO e permite teleportar para elas ou fazer blink livre (ate 16 blocos) com Shift + Clique Direito.
 modifier.magnet.name=Ima de Mineracao
 modifier.magnet.desc=Puxa itens e XP diretamente para o jogador enquanto ativado pelo atalho.
 modifier.silk_fortune_harmony.name=Harmonia Fortuna e Toque Suave

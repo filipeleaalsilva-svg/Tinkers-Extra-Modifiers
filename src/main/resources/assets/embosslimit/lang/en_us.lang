@@ -14,6 +14,7 @@ fluid.aetherullyn.name=Molten Aetherullyn
 material.aetherullyn.name=Aetherullyn
 tile.embosslimit.modifier_removal_bench.name=Modifier Removal Bench
 tile.embosslimit.seared_redstone_controller.name=Seared Redstone Controller
+tile.embosslimit.seared_glass_drain.name=Seared Glass Drain
 tile.embosslimit.seared_monitor_controller.name=Seared Smeltery Monitor Controller
 tile.embosslimit.tool_cosmetic_bench.name=Tool Cosmetic Bench
 
@@ -24,7 +25,7 @@ modifier.embossment_expander_2.desc=Raises embossment capacity to 3. Requires Ex
 modifier.pickaxe_tiller.name=Pickaxe Tiller
 modifier.pickaxe_tiller.desc=Allows the pickaxe to till soil (1x1) when toggled on via keybind.
 modifier.ender_traveler.name=Ender Traveler
-modifier.ender_traveler.desc=Highlights Ender IO Travel Anchors and allows teleporting to them with Shift + Right-Click.
+modifier.ender_traveler.desc=Highlights Ender IO Travel Anchors and lets you teleport to them or free-blink up to 16 blocks with Shift + Right-Click.
 modifier.magnet.name=Mining Magnet
 modifier.magnet.desc=Pulls mined drops and XP directly to the player while toggled on via keybind.
 modifier.silk_fortune_harmony.name=Silk-Fortune Harmony

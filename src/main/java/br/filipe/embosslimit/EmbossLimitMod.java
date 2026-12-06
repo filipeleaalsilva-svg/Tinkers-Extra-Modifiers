@@ -94,10 +94,16 @@ public final class EmbossLimitMod implements IGuiHandler {
         br.filipe.embosslimit.tconstruct.SilkFortuneInstaller.install();
         br.filipe.embosslimit.tconstruct.ToolPartMeltingInstaller.install();
         SmelteryMonitorInstaller.install();
+        slimeknights.tconstruct.smeltery.TinkerSmeltery.validSmelteryBlocks =
+            com.google.common.collect.ImmutableSet.<net.minecraft.block.Block>builder()
+                .addAll(slimeknights.tconstruct.smeltery.TinkerSmeltery.validSmelteryBlocks)
+                .add(br.filipe.embosslimit.item.EmbossLimitItems.SEARED_GLASS_DRAIN)
+                .build();
         slimeknights.tconstruct.smeltery.TinkerSmeltery.validTinkerTankBlocks =
             com.google.common.collect.ImmutableSet.<net.minecraft.block.Block>builder()
                 .addAll(slimeknights.tconstruct.smeltery.TinkerSmeltery.validTinkerTankBlocks)
                 .add(br.filipe.embosslimit.item.EmbossLimitItems.SEARED_REDSTONE_CONTROLLER)
+                .add(br.filipe.embosslimit.item.EmbossLimitItems.SEARED_GLASS_DRAIN)
                 .build();
     }
 

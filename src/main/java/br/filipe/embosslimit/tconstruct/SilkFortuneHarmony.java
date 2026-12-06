@@ -36,7 +36,9 @@ public final class SilkFortuneHarmony {
     }
 
     public static boolean hasSilkTouch(NBTTagCompound root) {
-        return root != null && (TinkerUtil.hasModifier(root, SILKTOUCH_ID) || TinkerUtil.hasModifier(root, SQUEAKY_ID));
+        return root != null && (TinkerUtil.hasModifier(root, SILKTOUCH_ID)
+                || TinkerUtil.hasTrait(root, SQUEAKY_ID)
+                || TinkerUtil.hasModifier(root, SQUEAKY_ID));
     }
 
     public static int getMode(NBTTagCompound root) {

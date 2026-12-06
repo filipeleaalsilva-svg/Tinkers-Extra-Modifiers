@@ -88,6 +88,7 @@ tasks.register('verifyAssets') {
         ['modifier_removal_bench_top', 'modifier_removal_bench_side', 'modifier_removal_bench_bottom',
          'tool_cosmetic_bench_top', 'tool_cosmetic_bench_side', 'tool_cosmetic_bench_bottom',
          'seared_redstone_controller', 'seared_redstone_controller_active',
+         'seared_glass_drain_front', 'seared_glass_drain_side',
          'seared_monitor_front_off', 'seared_monitor_front_on', 'seared_monitor_side', 'seared_monitor_top',
          'aetherullyn_block'].each { block ->
             def png = javax.imageio.ImageIO.read(file("src/main/resources/assets/embosslimit/textures/blocks/${block}.png"))

@@ -249,6 +249,7 @@ public final class ClientRegistration {
         }
         register(EmbossLimitItems.MODIFIER_REMOVAL_BENCH_ITEM);
         register(EmbossLimitItems.SEARED_REDSTONE_CONTROLLER_ITEM);
+        register(EmbossLimitItems.SEARED_GLASS_DRAIN_ITEM);
         register(EmbossLimitItems.SEARED_MONITOR_CONTROLLER_ITEM);
         register(EmbossLimitItems.TOOL_COSMETIC_BENCH_ITEM);
         registerModifierModels();

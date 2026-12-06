@@ -11,6 +11,7 @@ import slimeknights.tconstruct.library.modifiers.IToolMod;
 import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
 import slimeknights.tconstruct.tools.TinkerModifiers;
+import slimeknights.tconstruct.tools.TinkerTraits;
 import slimeknights.tconstruct.tools.modifiers.ModLuck;
 
 public final class HarmonyLuck extends ModLuck {
@@ -20,12 +21,15 @@ public final class HarmonyLuck extends ModLuck {
             @Override
             public boolean canApply(ItemStack stack, ItemStack original) throws TinkerGuiException {
                 NBTTagCompound root = TagUtil.getTagSafe(stack);
-                if (TinkerUtil.hasModifier(root, SilkFortuneHarmony.SILKTOUCH_ID)) {
+                if (SilkFortuneHarmony.hasSilkTouch(root)) {
                     if (!SilkFortuneHarmony.hasModifier(root)) {
+                        String conflictName = TinkerUtil.hasModifier(root, SilkFortuneHarmony.SILKTOUCH_ID)
+                            ? (TinkerModifiers.modSilktouch != null ? TinkerModifiers.modSilktouch.getLocalizedName() : "Silktouch")
+                            : (TinkerTraits.squeaky != null ? TinkerTraits.squeaky.getLocalizedName() : "Squeaky");
                         throw new TinkerGuiException(Util.translateFormatted(
                             "gui.error.incompatible_modifier",
                             getLocalizedName(),
-                            TinkerModifiers.modSilktouch != null ? TinkerModifiers.modSilktouch.getLocalizedName() : "Silktouch"
+                            conflictName
                         ));
                     }
                 }

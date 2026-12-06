@@ -79,4 +79,12 @@ public class PickaxeTillingTest {
         assertEquals(1, TagUtil.getBaseModifiersUsed(root));
         assertEquals(2, TagUtil.getToolTag(root).getInteger("FreeModifiers"));
     }
+
+    @Test
+    public void enderTravelerConstantsAndNullSafetyHold() {
+        assertEquals(64, EnderTraveler.ANCHOR_RANGE);
+        assertEquals(16, EnderTraveler.BLINK_RANGE);
+        assertNull(EnderTraveler.findBlinkDestination(null, null));
+        assertFalse(EnderTraveler.executeTravel(null, null, true));
+    }
 }

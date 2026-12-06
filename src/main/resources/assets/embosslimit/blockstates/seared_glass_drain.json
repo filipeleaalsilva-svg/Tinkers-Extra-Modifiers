@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north,type=drain": { "model": "embosslimit:seared_glass_drain" },
+    "facing=south,type=drain": { "model": "embosslimit:seared_glass_drain", "y": 180 },
+    "facing=west,type=drain":  { "model": "embosslimit:seared_glass_drain", "y": 270 },
+    "facing=east,type=drain":  { "model": "embosslimit:seared_glass_drain", "y": 90 }
+  }
+}

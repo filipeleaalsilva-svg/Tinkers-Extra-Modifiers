@@ -3,6 +3,7 @@ package br.filipe.embosslimit.item;
 import br.filipe.embosslimit.EmbossLimitMod;
 import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.BlockModifierRemovalBench;
+import br.filipe.embosslimit.tconstruct.BlockSearedGlassDrain;
 import br.filipe.embosslimit.tconstruct.BlockSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.BlockSearedRedstoneController;
 import br.filipe.embosslimit.tconstruct.BlockToolCosmeticBench;
@@ -64,6 +65,10 @@ public final class EmbossLimitItems {
     public static final Item SEARED_REDSTONE_CONTROLLER_ITEM = new ItemBlock(SEARED_REDSTONE_CONTROLLER)
         .setRegistryName(SEARED_REDSTONE_CONTROLLER.getRegistryName());
 
+    public static final Block SEARED_GLASS_DRAIN = new BlockSearedGlassDrain();
+    public static final Item SEARED_GLASS_DRAIN_ITEM = new ItemBlock(SEARED_GLASS_DRAIN)
+        .setRegistryName(SEARED_GLASS_DRAIN.getRegistryName());
+
     public static final Block SEARED_MONITOR_CONTROLLER = new BlockSearedMonitorController();
     public static final Item SEARED_MONITOR_CONTROLLER_ITEM = new ItemBlock(SEARED_MONITOR_CONTROLLER)
         .setRegistryName(SEARED_MONITOR_CONTROLLER.getRegistryName());
@@ -83,6 +88,8 @@ public final class EmbossLimitItems {
         event.getRegistry().register(SEARED_REDSTONE_CONTROLLER);
         GameRegistry.registerTileEntity(TileSearedRedstoneController.class,
             new ResourceLocation(EmbossLimitMod.MOD_ID, "seared_redstone_controller"));
+
+        event.getRegistry().register(SEARED_GLASS_DRAIN);
 
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER);
         GameRegistry.registerTileEntity(TileSearedMonitorController.class,
@@ -112,6 +119,7 @@ public final class EmbossLimitItems {
         event.getRegistry().register(AETHERULLYN_BLOCK_ITEM);
         event.getRegistry().register(MODIFIER_REMOVAL_BENCH_ITEM);
         event.getRegistry().register(SEARED_REDSTONE_CONTROLLER_ITEM);
+        event.getRegistry().register(SEARED_GLASS_DRAIN_ITEM);
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER_ITEM);
         event.getRegistry().register(TOOL_COSMETIC_BENCH_ITEM);
     }

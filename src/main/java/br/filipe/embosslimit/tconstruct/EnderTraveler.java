@@ -25,6 +25,7 @@ public final class EnderTraveler {
     public static final String MODIFIER_ID = "ender_traveler";
     public static final String COOLDOWN_TAG = "embosslimit_cooldown_until";
     public static final int ANCHOR_RANGE = 64;
+    public static final int BLINK_RANGE = 16;
     public static final int DURABILITY_COST = 5;
     public static final int COOLDOWN_TICKS = 10;
 
@@ -155,12 +156,37 @@ public final class EnderTraveler {
         return best;
     }
 
-    public static boolean executeTravel(EntityPlayerMP player, BlockPos requestedAnchor, boolean allowBlink) {
-        return executeTravel(player, requestedAnchor);
+    public static Vec3d findBlinkDestination(World world, EntityPlayer player) {
+        if (world == null || player == null) return null;
+        Vec3d eyes = player.getPositionEyes(1.0F);
+        Vec3d look = player.getLookVec().normalize();
+        Vec3d lastSafe = null;
+        double step = 0.5D;
+        int maxSteps = (int) (BLINK_RANGE / step);
+        for (int i = 2; i <= maxSteps; i++) {
+            double dist = i * step;
+            Vec3d sample = eyes.add(look.x * dist, look.y * dist, look.z * dist);
+            BlockPos feet = new BlockPos(sample.x, Math.floor(sample.y), sample.z);
+            if (isSafeStandPos(world, feet)) {
+                lastSafe = new Vec3d(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
+            } else {
+                BlockPos above = feet.up();
+                if (isSafeStandPos(world, above)) {
+                    lastSafe = new Vec3d(above.getX() + 0.5D, above.getY(), above.getZ() + 0.5D);
+                }
+                break;
+            }
+        }
+        return lastSafe;
     }
 
-    public static boolean executeTravel(EntityPlayerMP player, BlockPos requestedAnchor) {
-        if (player == null || requestedAnchor == null) return false;
+    private static boolean isSafeStandPos(World world, BlockPos feet) {
+        return !world.getBlockState(feet).getMaterial().blocksMovement()
+            && !world.getBlockState(feet.up()).getMaterial().blocksMovement();
+    }
+
+    public static boolean executeTravel(EntityPlayerMP player, BlockPos requestedAnchor, boolean allowBlink) {
+        if (player == null) return false;
         ItemStack stack = findTravelerTool(player);
         World world = player.getServerWorld();
         if (stack.isEmpty() || stack.getTagCompound() == null
@@ -168,15 +194,31 @@ public final class EnderTraveler {
                 || world.getTotalWorldTime() < stack.getTagCompound().getLong(COOLDOWN_TAG)) {
             return false;
         }
-        double maxAnchorDistSq = (double) ((ANCHOR_RANGE + 2) * (ANCHOR_RANGE + 2));
-        if (requestedAnchor.distanceSq(player.posX, player.posY, player.posZ) > maxAnchorDistSq
-            || !isTravelAnchor(world, requestedAnchor, world.getTileEntity(requestedAnchor), player)) {
+
+        double destX;
+        double destY;
+        double destZ;
+
+        if (requestedAnchor != null) {
+            double maxAnchorDistSq = (double) ((ANCHOR_RANGE + 2) * (ANCHOR_RANGE + 2));
+            if (requestedAnchor.distanceSq(player.posX, player.posY, player.posZ) > maxAnchorDistSq
+                    || !isTravelAnchor(world, requestedAnchor, world.getTileEntity(requestedAnchor), player)) {
+                return false;
+            }
+            destX = requestedAnchor.getX() + 0.5D;
+            destY = requestedAnchor.getY() + 1.0D;
+            destZ = requestedAnchor.getZ() + 0.5D;
+        } else if (allowBlink) {
+            Vec3d blink = findBlinkDestination(world, player);
+            if (blink == null) {
+                return false;
+            }
+            destX = blink.x;
+            destY = blink.y;
+            destZ = blink.z;
+        } else {
             return false;
         }
-
-        double destX = requestedAnchor.getX() + 0.5D;
-        double destY = requestedAnchor.getY() + 1.0D;
-        double destZ = requestedAnchor.getZ() + 0.5D;
 
         if (player.connection != null) {
             player.setPositionAndUpdate(destX, destY, destZ);
@@ -191,5 +233,9 @@ public final class EnderTraveler {
             player.getCooldownTracker().setCooldown(stack.getItem(), COOLDOWN_TICKS);
         }
         return true;
+    }
+
+    public static boolean executeTravel(EntityPlayerMP player, BlockPos requestedAnchor) {
+        return executeTravel(player, requestedAnchor, false);
     }
 }

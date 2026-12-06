@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "tconstruct:smeltery_io",
+      "data": 0
+    },
+    {
+      "item": "tconstruct:seared_glass",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "embosslimit:seared_glass_drain",
+    "count": 1
+  }
+}

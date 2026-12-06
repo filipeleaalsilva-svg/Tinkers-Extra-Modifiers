@@ -62,13 +62,13 @@ public final class ToggleTillingMessage implements IMessage {
     }
 
     public static void sendTravelRequest(BlockPos anchorPos) {
-        if (anchorPos != null) {
-            CHANNEL.sendToServer(new TravelTeleportMessage(anchorPos));
-        }
+        sendTravelRequest(anchorPos, anchorPos == null);
     }
 
     public static void sendTravelRequest(BlockPos anchorPos, boolean allowBlink) {
-        sendTravelRequest(anchorPos);
+        if (anchorPos != null || allowBlink) {
+            CHANNEL.sendToServer(new TravelTeleportMessage(anchorPos, allowBlink));
+        }
     }
 
     @Override
@@ -178,9 +178,7 @@ public final class ToggleTillingMessage implements IMessage {
                 && EnderTraveler.isEligibleTool(event.getItemStack())
                 && EnderTraveler.hasModifier(event.getItemStack().getTagCompound())) {
             BlockPos target = EnderTraveler.findTargetedAnchor(event.getEntityPlayer(), event.getWorld());
-            if (target != null) {
-                sendTravelRequest(target);
-            }
+            sendTravelRequest(target, target == null);
         }
     }
 
@@ -193,11 +191,9 @@ public final class ToggleTillingMessage implements IMessage {
         }
         if (!event.getEntityPlayer().isSneaking()) return;
         BlockPos target = EnderTraveler.findTargetedAnchor(event.getEntityPlayer(), event.getWorld());
-        if (target != null) {
-            sendTravelRequest(target);
-            event.setCancellationResult(EnumActionResult.SUCCESS);
-            event.setCanceled(true);
-        }
+        sendTravelRequest(target, target == null);
+        event.setCancellationResult(EnumActionResult.SUCCESS);
+        event.setCanceled(true);
     }
 
     public static final class Handler implements IMessageHandler<ToggleTillingMessage, IMessage> {
@@ -229,16 +225,18 @@ public final class ToggleTillingMessage implements IMessage {
     public static final class TravelTeleportMessage implements IMessage {
         private boolean hasAnchor;
         private BlockPos anchorPos;
+        private boolean allowBlink;
 
         public TravelTeleportMessage() { }
 
         public TravelTeleportMessage(BlockPos anchorPos) {
-            this.hasAnchor = anchorPos != null;
-            this.anchorPos = anchorPos;
+            this(anchorPos, anchorPos == null);
         }
 
         public TravelTeleportMessage(BlockPos anchorPos, boolean allowBlink) {
-            this(anchorPos);
+            this.hasAnchor = anchorPos != null;
+            this.anchorPos = anchorPos;
+            this.allowBlink = allowBlink;
         }
 
         @Override
@@ -247,6 +245,7 @@ public final class ToggleTillingMessage implements IMessage {
             if (this.hasAnchor) {
                 this.anchorPos = BlockPos.fromLong(buf.readLong());
             }
+            this.allowBlink = buf.readableBytes() > 0 && buf.readBoolean();
         }
 
         @Override
@@ -255,6 +254,7 @@ public final class ToggleTillingMessage implements IMessage {
             if (this.hasAnchor) {
                 buf.writeLong(this.anchorPos.toLong());
             }
+            buf.writeBoolean(this.allowBlink);
         }
     }
 
@@ -263,8 +263,9 @@ public final class ToggleTillingMessage implements IMessage {
         public IMessage onMessage(TravelTeleportMessage message, MessageContext ctx) {
             EntityPlayerMP player = ctx.getServerHandler().player;
             BlockPos target = message.hasAnchor ? message.anchorPos : null;
-            if (target != null) {
-                player.getServerWorld().addScheduledTask(() -> EnderTraveler.executeTravel(player, target));
+            boolean allowBlink = message.allowBlink;
+            if (target != null || allowBlink) {
+                player.getServerWorld().addScheduledTask(() -> EnderTraveler.executeTravel(player, target, allowBlink));
             }
             return null;
         }
