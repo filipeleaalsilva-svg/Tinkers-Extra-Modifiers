@@ -4,17 +4,20 @@
 
 ### Added
 
-- **Tool Cosmetic Bench *(Beta — In-Game Testing)***: Added a Tool Station-styled workbench for purely cosmetic customization of any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots (no Mixins required). *Currently under in-game testing — bug reports and feedback are welcome!*
-  - **Per-Part Material Transmog**: Swap the visual material of each tool part to any registered Tinkers/addon material, with live search, color swatches, per-part **Orig** reset, and **All** one-click uniform styling.
-  - **Modifier Overlay Toggle**: Individually show or hide modifier visual overlays, plus quick **Hide All** / **Show All** buttons.
-  - **Colored Custom Names**: Rename tools with a clickable 16-color palette plus **Bold** and **Italic** toggles.
-  - **Live 3× Zoomed Preview**: Preview changes live before applying; applying costs `1×` any Dye / Lapis Lazuli, and **Reset** is free.
+- **Tool Cosmetic Bench *(Beta — In-Game Testing)***: Added a Tool Forge-styled workbench (dark Seared Stone top + light metallic legs) with an industrial Seared/Iron GUI for purely cosmetic customization of any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots (no Mixins required, compatible with VintageFix lazy baking). *Currently under in-game testing — bug reports and feedback are welcome!*
+  - **Per-Part Material Transmog**: Visual part slots for each component with live search, color swatches, per-part **Orig** reset, and **All** one-click uniform styling.
+  - **Modifier Overlay Toggle**: Individually toggle modifier visual overlays with eye icons (green/gray) plus quick **Show All** / **Hide All** buttons.
+  - **Colored & Multicolor Custom Names**: Rename tools with a clickable 16-color palette, **Multicolor (Rainbow)** per-character mode, **Bold**, and **Italic** toggles with live preview.
+  - **Live 3× Zoomed Preview**: Preview changes live before applying; applying costs `1×` **Lapis Lazuli** (automatically blocked when no changes are pending), and **Reset** is free.
   - **Cosmetic Tooltip**: Subtle tooltip indicator on customized tools (hold `Shift` for override counts).
 
 ### Changed
 
 - **Tinkers' Antique `2.13.0.210+` Support**: Updated build target and relaxed the `tconstruct` dependency range (`[1.12.2-2.13.0.209,)`) so the mod works seamlessly with **Tinkers' Antique `2.13.0.210`**, future patch releases, and `1.12.2-2.13.0.209`.
-- **Seared Redstone Controller Textures**: Updated block textures to better match Tinkers' native Seared blocks on the Smeltery and Tinker Tank.
+- **Industrial Seared Smeltery Monitor Controller GUI**: Redesigned interface matching the unified Seared/Iron style with a vertical fluid tank rendering real fluid sprites + graduation ruler, top fill/lava bar, interactive 3D station cards (Casting Table & Casting Basin), square icon buttons (`1x`, `4x`, `Max`/`Stop`, `Auto` + LED), and a riveted Alloy Guard footer with status shield.
+- **Seared Monitor & Redstone Controller Textures**:
+  - Redesigned **Seared Smeltery Monitor Controller** front textures (**OFF** dark CRT bezel and clean **ON** cyan readout + status LEDs).
+  - Updated **Seared Redstone Controller** textures to use the official Seared Brick base with a chamfered redstone core.
 
 ### Fixed
 
