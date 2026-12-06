@@ -44,6 +44,7 @@ try {
             'assets/embosslimit/textures/blocks/seared_monitor_front_on.png',
             'assets/embosslimit/textures/blocks/seared_monitor_side.png',
             'assets/embosslimit/textures/blocks/seared_monitor_top.png',
+            'assets/embosslimit/textures/gui/seared_monitor_controller.png',
             'assets/embosslimit/blockstates/tool_cosmetic_bench.json',
             'assets/embosslimit/models/block/tool_cosmetic_bench.json',
             'assets/embosslimit/models/item/tool_cosmetic_bench.json',
