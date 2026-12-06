@@ -597,6 +597,9 @@ public final class ToggleTillingMessage implements IMessage {
                 }
 
                 if (message.resetAll) {
+                    if (!ToolCosmeticLogic.hasAnyCustomization(tool)) {
+                        return;
+                    }
                     ToolCosmeticLogic.clearVisualOverrides(root);
                     tool.clearCustomName();
                     bench.getInventory().setStackInSlot(TileToolCosmeticBench.SLOT_TOOL, tool);
@@ -617,6 +620,10 @@ public final class ToggleTillingMessage implements IMessage {
                     (slimeknights.tconstruct.library.tools.ToolCore) tool.getItem();
                 java.util.Map<Integer, String> sanitizedParts =
                     ToolCosmeticLogic.sanitizePartOverrides(toolCore, message.partOverrides);
+                if (!ToolCosmeticLogic.hasPendingChanges(tool, sanitizedParts, message.hiddenMods,
+                        message.updateName, message.rawName, message.colorIndex, message.bold, message.italic)) {
+                    return;
+                }
                 ToolCosmeticLogic.applyVisualOverrides(root, sanitizedParts, message.hiddenMods);
                 if (message.updateName) {
                     ToolCosmeticLogic.applyFormattedName(

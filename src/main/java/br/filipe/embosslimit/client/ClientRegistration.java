@@ -12,14 +12,12 @@ import br.filipe.embosslimit.tconstruct.SilkFortuneHarmony;
 import br.filipe.embosslimit.tconstruct.ToggleTillingMessage;
 import br.filipe.embosslimit.tconstruct.ToolCosmeticLogic;
 import br.filipe.embosslimit.tconstruct.ToolMagnet;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderGlobal;
-import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.KeyBinding;
@@ -29,7 +27,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.registry.IRegistry;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -50,7 +47,6 @@ import slimeknights.tconstruct.common.ModelRegisterUtil;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.book.TinkerBook;
 import slimeknights.tconstruct.library.client.MaterialRenderInfo;
-import slimeknights.tconstruct.library.client.model.BakedToolModel;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 
 @Mod.EventBusSubscriber(modid = EmbossLimitMod.MOD_ID, value = Side.CLIENT)
@@ -82,6 +78,7 @@ public final class ClientRegistration {
         ClientRegistry.registerKeyBinding(TOGGLE_SILK_FORTUNE_KEY);
         ClientRegistry.registerKeyBinding(TOGGLE_EXCAVATION_KEY);
         registerModifierModels();
+        VisualToolOverrideInstaller.install();
     }
 
     @SubscribeEvent
@@ -259,14 +256,7 @@ public final class ClientRegistration {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onModelBake(ModelBakeEvent event) {
-        IRegistry<ModelResourceLocation, IBakedModel> registry = event.getModelRegistry();
-        List<ModelResourceLocation> keys = new ArrayList<ModelResourceLocation>(registry.getKeys());
-        for (ModelResourceLocation location : keys) {
-            IBakedModel model = registry.getObject(location);
-            if (model instanceof BakedToolModel && !(model instanceof VisualBakedToolModel)) {
-                registry.putObject(location, new VisualBakedToolModel((BakedToolModel) model));
-            }
-        }
+        VisualToolOverrideInstaller.install();
     }
 
     public static void registerModifierModels() {

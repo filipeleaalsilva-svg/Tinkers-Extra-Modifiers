@@ -49,14 +49,14 @@ public class GuiToolCosmeticBench extends GuiContainer {
     private static final int PREVIEW_W = 64;
     private static final int PREVIEW_H = 52;
 
-    private static final int APPLY_BTN_X = 8;
+    private static final int APPLY_BTN_X = 7;
     private static final int APPLY_BTN_Y = 102;
-    private static final int APPLY_BTN_W = 37;
+    private static final int APPLY_BTN_W = 36;
     private static final int APPLY_BTN_H = 14;
 
-    private static final int RESET_BTN_X = 47;
+    private static final int RESET_BTN_X = 44;
     private static final int RESET_BTN_Y = 102;
-    private static final int RESET_BTN_W = 25;
+    private static final int RESET_BTN_W = 29;
     private static final int RESET_BTN_H = 14;
 
     private static final int PANEL_X = 78;
@@ -308,13 +308,15 @@ public class GuiToolCosmeticBench extends GuiContainer {
         ItemStack tool = tile.getToolStack();
         boolean hasTool = ToolCosmeticLogic.isEligibleTool(tool);
         boolean hasPigment = tile.hasPigment();
+        boolean pendingChanges = hasTool && hasPendingChanges(tool);
+        boolean canReset = hasTool && (ToolCosmeticLogic.hasAnyCustomization(tool) || pendingChanges);
 
         // Apply and Reset buttons
-        boolean canApply = hasTool && hasPigment;
+        boolean canApply = hasTool && pendingChanges && hasPigment;
         drawActionButton(left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H,
-            I18n.format("gui.embosslimit.cosmetic_apply"), canApply, hasTool && !hasPigment, mouseX, mouseY);
+            I18n.format("gui.embosslimit.cosmetic_apply"), canApply, hasTool && pendingChanges && !hasPigment, mouseX, mouseY);
         drawActionButton(left + RESET_BTN_X, top + RESET_BTN_Y, RESET_BTN_W, RESET_BTN_H,
-            I18n.format("gui.embosslimit.cosmetic_reset"), hasTool, false, mouseX, mouseY);
+            I18n.format("gui.embosslimit.cosmetic_reset"), canReset, false, mouseX, mouseY);
 
         if (hasTool) {
             renderPreviewTool(left, top);
@@ -523,8 +525,11 @@ public class GuiToolCosmeticBench extends GuiContainer {
         // Apply button tooltip
         if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H)) {
             List<String> lines = new ArrayList<String>();
-            if (!ToolCosmeticLogic.isEligibleTool(tile.getToolStack())) {
+            ItemStack currentTool = tile.getToolStack();
+            if (!ToolCosmeticLogic.isEligibleTool(currentTool)) {
                 lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.bench_empty"));
+            } else if (!hasPendingChanges(currentTool)) {
+                lines.add(TextFormatting.GRAY + I18n.format("gui.embosslimit.cosmetic_no_changes"));
             } else if (tile.hasPigment()) {
                 lines.add(TextFormatting.GREEN + I18n.format("gui.embosslimit.cosmetic_cost_ok"));
             } else {
@@ -611,7 +616,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
         // Apply button
         if (isInside(mouseX, mouseY, left + APPLY_BTN_X, top + APPLY_BTN_Y, APPLY_BTN_W, APPLY_BTN_H)) {
-            if (tile.hasPigment()) {
+            if (tile.hasPigment() && hasPendingChanges(tool)) {
                 ToggleTillingMessage.sendApplyCosmetic(
                     tile.getPos(), false, draftParts, draftHiddenMods,
                     nameDirty, draftName, draftColorIndex, draftBold, draftItalic);
@@ -621,6 +626,7 @@ public class GuiToolCosmeticBench extends GuiContainer {
 
         // Reset button (free)
         if (isInside(mouseX, mouseY, left + RESET_BTN_X, top + RESET_BTN_Y, RESET_BTN_W, RESET_BTN_H)) {
+            boolean hadSaved = ToolCosmeticLogic.hasAnyCustomization(tool);
             draftParts.clear();
             draftHiddenMods.clear();
             draftName = "";
@@ -629,9 +635,11 @@ public class GuiToolCosmeticBench extends GuiContainer {
             draftItalic = false;
             nameDirty = false;
             if (nameField != null) nameField.setText("");
-            ToggleTillingMessage.sendApplyCosmetic(
-                tile.getPos(), true, Collections.<Integer, String>emptyMap(), Collections.<String>emptyList(),
-                false, "", ToolCosmeticLogic.COLOR_NONE, false, false);
+            if (hadSaved) {
+                ToggleTillingMessage.sendApplyCosmetic(
+                    tile.getPos(), true, Collections.<Integer, String>emptyMap(), Collections.<String>emptyList(),
+                    false, "", ToolCosmeticLogic.COLOR_NONE, false, false);
+            }
             return;
         }
 
@@ -866,6 +874,11 @@ public class GuiToolCosmeticBench extends GuiContainer {
     private static void drawBox(int x, int y, int w, int h, int borderColor, int bgColor) {
         Gui.drawRect(x, y, x + w, y + h, borderColor);
         Gui.drawRect(x + 1, y + 1, x + w - 1, y + h - 1, bgColor);
+    }
+
+    private boolean hasPendingChanges(ItemStack tool) {
+        return ToolCosmeticLogic.hasPendingChanges(tool, draftParts, draftHiddenMods,
+            nameDirty, draftName, draftColorIndex, draftBold, draftItalic);
     }
 
     private static boolean isInside(int mx, int my, int x, int y, int w, int h) {

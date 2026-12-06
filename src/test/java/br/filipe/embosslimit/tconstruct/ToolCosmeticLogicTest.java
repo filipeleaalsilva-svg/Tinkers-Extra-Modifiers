@@ -187,4 +187,32 @@ public class ToolCosmeticLogicTest {
         assertFalse("Should reject older Tinkers Construct 1.12.2-2.13.0.183",
             range.containsVersion(new net.minecraftforge.fml.common.versioning.DefaultArtifactVersion("tconstruct", "1.12.2-2.13.0.183")));
     }
+
+    @Test
+    public void hasVisualChangesDetectsNoOpAndRealChanges() {
+        NBTTagCompound root = makeToolTag(
+            new String[] { "wood", "cobalt", "paper" },
+            new String[] { "redstone", "diamond" },
+            false);
+
+        // Unmodified tool with empty draft -> no change (must NOT spend dye)
+        assertFalse(ToolCosmeticLogic.hasVisualChanges(root, Collections.<Integer, String>emptyMap(), Collections.<String>emptyList()));
+
+        // Selecting a part override -> has change
+        Map<Integer, String> parts = Collections.singletonMap(0, "manyullyn");
+        assertTrue(ToolCosmeticLogic.hasVisualChanges(root, parts, Collections.<String>emptyList()));
+
+        // Apply it; re-applying the exact same state -> no change
+        ToolCosmeticLogic.applyVisualOverrides(root, parts, Collections.singletonList("redstone"));
+        assertFalse(ToolCosmeticLogic.hasVisualChanges(root, parts, Collections.singletonList("redstone")));
+
+        // Hiding an additional modifier -> has change
+        assertTrue(ToolCosmeticLogic.hasVisualChanges(root, parts, Arrays.asList("redstone", "diamond")));
+
+        // buildRenderTag strips EmbossLimitVisual and preserves extra addon tags
+        root.setString("AddonCustomKey", "keep_me");
+        NBTTagCompound renderTag = ToolCosmeticLogic.buildRenderTag(root);
+        assertFalse(renderTag.hasKey(ToolCosmeticLogic.VISUAL_TAG));
+        assertEquals("keep_me", renderTag.getString("AddonCustomKey"));
+    }
 }

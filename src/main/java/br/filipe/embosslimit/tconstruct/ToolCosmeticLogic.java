@@ -233,20 +233,22 @@ public final class ToolCosmeticLogic {
     }
 
     /**
-     * Builds a lightweight synthetic NBT tag strictly for client-side BakedToolModel rendering.
-     * Contains only the visual materials list, filtered modifiers list, and broken state.
+     * Builds a synthetic NBT tag strictly for client-side BakedToolModel / BakedBowModel rendering.
+     * Copies {@code originalRoot} so addon/bow/crossbow tags (such as LoadedAmmo or Broken) stay
+     * intact, replaces {@code TinkerData.Materials} with visual overrides, filters hidden modifiers
+     * from both {@code TinkerData.Modifiers} and {@code Modifiers}, and strips {@link #VISUAL_TAG}.
      * Does not mutate {@code originalRoot}.
      */
     public static NBTTagCompound buildRenderTag(NBTTagCompound originalRoot) {
-        NBTTagCompound renderRoot = new NBTTagCompound();
-        if (originalRoot == null) return renderRoot;
+        if (originalRoot == null) return new NBTTagCompound();
+        NBTTagCompound renderRoot = originalRoot.copy();
+        renderRoot.removeTag(VISUAL_TAG);
 
         Map<Integer, String> partOverrides = getPartOverrides(originalRoot);
         Set<String> hiddenMods = getHiddenModifiers(originalRoot);
 
-        // Initialize TinkerData explicitly: TagUtil.setBaseMaterialsTagList in TConstruct 1.12.2
-        // does not attach a newly created base compound back onto renderRoot.
-        NBTTagCompound renderBase = new NBTTagCompound();
+        // Ensure TinkerData is attached on renderRoot (TagUtil.setBaseMaterialsTagList does not attach a new compound).
+        NBTTagCompound renderBase = TagUtil.getBaseTag(renderRoot);
         TagUtil.setBaseTag(renderRoot, renderBase);
 
         // 1. Visual materials list (TinkerData.Materials)
@@ -262,7 +264,7 @@ public final class ToolCosmeticLogic {
         }
         TagUtil.setBaseMaterialsTagList(renderRoot, renderMaterials);
 
-        // 2. Filtered base modifiers list (TinkerData.Modifiers)
+        // 2. Filtered base modifiers list (TinkerData.Modifiers — read by BakedToolModel.addModifierQuads)
         NBTTagList origBaseMods = TagUtil.getBaseModifiersTagList(originalRoot);
         NBTTagList renderBaseMods = new NBTTagList();
         for (int i = 0; i < origBaseMods.tagCount(); i++) {
@@ -285,15 +287,65 @@ public final class ToolCosmeticLogic {
         }
         TagUtil.setModifiersTagList(renderRoot, renderModifiers);
 
-        // 4. Preserve Broken visual state in Stats
-        NBTTagCompound origToolTag = TagUtil.getToolTag(originalRoot);
-        if (origToolTag != null && origToolTag.getBoolean("Broken")) {
-            NBTTagCompound renderToolTag = new NBTTagCompound();
-            renderToolTag.setBoolean("Broken", true);
-            TagUtil.setToolTag(renderRoot, renderToolTag);
+        return renderRoot;
+    }
+
+    public static boolean hasAnyCustomization(ItemStack tool) {
+        if (tool == null || tool.isEmpty()) return false;
+        return hasVisualOverrides(tool.getTagCompound()) || tool.hasDisplayName();
+    }
+
+    /**
+     * Checks whether applying the requested visual overrides / name formatting would actually
+     * change the tool compared to its current state, preventing wasted pigment on no-op clicks.
+     */
+    public static boolean hasPendingChanges(ItemStack tool, Map<Integer, String> requestedParts,
+            Collection<String> requestedHiddenMods, boolean updateName, String rawName,
+            int colorIndex, boolean bold, boolean italic) {
+        if (tool == null || tool.isEmpty()) return false;
+        NBTTagCompound root = tool.getTagCompound();
+        if (hasVisualChanges(root, requestedParts, requestedHiddenMods)) {
+            return true;
+        }
+        if (updateName) {
+            String currentCustomName = tool.hasDisplayName() ? tool.getDisplayName() : "";
+            String targetName = formatCustomName(rawName, colorIndex, bold, italic);
+            return !currentCustomName.equals(targetName);
+        }
+        return false;
+    }
+
+    /**
+     * Tag-only overload (unit-testable without constructing an ItemStack).
+     */
+    public static boolean hasVisualChanges(NBTTagCompound root, Map<Integer, String> requestedParts,
+            Collection<String> requestedHiddenMods) {
+        Map<Integer, String> currentParts = getPartOverrides(root);
+        Map<Integer, String> normalizedParts = new TreeMap<Integer, String>();
+        if (requestedParts != null) {
+            for (Map.Entry<Integer, String> entry : requestedParts.entrySet()) {
+                Integer idx = entry.getKey();
+                String matId = entry.getValue();
+                if (idx != null && idx >= 0 && matId != null && !matId.trim().isEmpty()) {
+                    normalizedParts.put(idx, matId.trim());
+                }
+            }
+        }
+        if (!currentParts.equals(normalizedParts)) {
+            return true;
         }
 
-        return renderRoot;
+        Set<String> currentHidden = getHiddenModifiers(root);
+        Set<String> normalizedHidden = new LinkedHashSet<String>();
+        if (requestedHiddenMods != null) {
+            for (String modId : requestedHiddenMods) {
+                if (normalizedHidden.size() >= MAX_HIDDEN_MODS) break;
+                if (modId != null && !modId.trim().isEmpty()) {
+                    normalizedHidden.add(modId.trim());
+                }
+            }
+        }
+        return !currentHidden.equals(normalizedHidden);
     }
 
     /**
