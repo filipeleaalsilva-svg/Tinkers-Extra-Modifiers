@@ -2,7 +2,7 @@
 
 ![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-62B47A?style=for-the-badge)
 ![Forge 14.23.5.2864](https://img.shields.io/badge/Forge-14.23.5.2864-DF6D1B?style=for-the-badge)
-![Tinkers' Antique 2.13.0.209](https://img.shields.io/badge/Tinkers'_Antique-2.13.0.209-9A4DFF?style=for-the-badge)
+![Tinkers' Antique 2.13.0.210](https://img.shields.io/badge/Tinkers'_Antique-2.13.0.210-9A4DFF?style=for-the-badge)
 ![Java 8 Bytecode | Cleanroom JDK 25](https://img.shields.io/badge/Bytecode-Java_8_%7C_Cleanroom_JDK_25-3B82F6?style=for-the-badge)
 ![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)
 
@@ -165,12 +165,12 @@ Liga metálica endgame obtida na **Smeltery** pela fusão de **Manyullyn**, **Co
 - **Minecraft:** `1.12.2`
 - **Minecraft Forge:** `14.23.5.2864`+
 - **Mantle:** `1.12-1.3.3.55`
-- **Tinkers' Antique:** `1.12.2-2.13.0.209`
+- **Tinkers' Antique:** `2.13.0.210`+ *(compatível também com `1.12.2-2.13.0.209`)*
 
 ### Instalação
 
 1. Faça backup do seu mundo antes do primeiro teste.
-2. Instale **`TinkersExtraModifiers-0.1.0.jar`** na pasta `mods/` do **cliente** e do **servidor**.
+2. Instale **`TinkersExtraModifiers-0.2.0.jar`** na pasta `mods/` do **cliente** e do **servidor**.
 3. **Nunca** instale os arquivos `-dev.jar`, `-sources.jar` ou `-runtime-tests.jar` em mundos de produção.
 
 ### Compatibilidade
@@ -210,7 +210,7 @@ Coloque os 4 JARs auditados em `libs/` (os hashes SHA-256 esperados estão docum
 
 - `forge-1.12.2-14.23.5.2864-universal.jar`
 - `Mantle-1.12-1.3.3.55.jar`
-- `TinkersAntique-1.12.2-2.13.0.209.jar`
+- `TinkersAntique-1.12.2-2.13.0.210.jar`
 - `tconmodmod-1.12.2-1.0.5.jar`
 
 ### Comandos
@@ -226,7 +226,7 @@ Coloque os 4 JARs auditados em `libs/` (os hashes SHA-256 esperados estão docum
 .\tools\test-all.ps1 -JavaHome "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"
 ```
 
-O artefato final reobfuscado é gerado em `build/libs/TinkersExtraModifiers-0.1.0.jar`.
+O artefato final reobfuscado é gerado em `build/libs/TinkersExtraModifiers-0.2.0.jar`.
 
 ---
 

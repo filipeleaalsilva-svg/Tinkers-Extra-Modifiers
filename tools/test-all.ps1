@@ -12,7 +12,7 @@ try {
     & .\gradlew.bat build reobfRuntimeTests --console=plain
     if ($LASTEXITCODE -ne 0) { throw "Gradle build/test failed: $LASTEXITCODE" }
 
-    Write-Output "=== [2/3] Release Artifact Verification (TinkersExtraModifiers-0.1.0.jar) ==="
+    Write-Output "=== [2/3] Release Artifact Verification (TinkersExtraModifiers-0.2.0.jar) ==="
     & (Join-Path $PSScriptRoot 'verify-artifact.ps1') -JavaHome $env:JAVA_HOME
 
     Write-Output "=== [3/3] In-Game Minecraft 1.12.2 Server Runtime Integration Tests ==="
@@ -26,8 +26,8 @@ try {
     Remove-Item -LiteralPath "$testRoot\mods\EmbossLimit-0.1.0.jar",
         "$testRoot\mods\EmbossLimit-0.1.0-runtime-tests.jar",
         "$testRoot\mods\tinkersHoemodiifer-0.1.0.jar" -Force -ErrorAction SilentlyContinue
-    Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.1.0.jar",
-        "$project\build\libs\TinkersExtraModifiers-0.1.0-runtime-tests.jar" -Destination "$testRoot\mods" -Force
+    Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.2.0.jar",
+        "$project\build\libs\TinkersExtraModifiers-0.2.0-runtime-tests.jar" -Destination "$testRoot\mods" -Force
 
     Push-Location $testRoot
     try {

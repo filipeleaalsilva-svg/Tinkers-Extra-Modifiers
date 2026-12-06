@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.0] - Tool Cosmetic Bench & Tinkers' Antique 2.13.0.210+
+
+### Added
+
+- **Tool Cosmetic Bench**: Added a Tool Station-styled workbench for purely cosmetic customization of any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots (no Mixins required):
+  - **Per-Part Material Transmog**: Swap the visual material of each tool part to any registered Tinkers/addon material, with live search, color swatches, per-part **Orig** reset, and **All** one-click uniform styling.
+  - **Modifier Overlay Toggle**: Individually show or hide modifier visual overlays, plus quick **Hide All** / **Show All** buttons.
+  - **Colored Custom Names**: Rename tools with a clickable 16-color palette plus **Bold** and **Italic** toggles.
+  - **Live 3× Zoomed Preview**: Preview changes live before applying; applying costs `1×` any Dye / Lapis Lazuli, and **Reset** is free.
+  - **Cosmetic Tooltip**: Subtle tooltip indicator on customized tools (hold `Shift` for override counts).
+
+### Changed
+
+- **Tinkers' Antique `2.13.0.210+` Support**: Updated build target and relaxed the `tconstruct` dependency range (`[1.12.2-2.13.0.209,)`) so the mod works seamlessly with **Tinkers' Antique `2.13.0.210`**, future patch releases, and `1.12.2-2.13.0.209`.
+
+### Fixed
+
+- Preserved Smeltery Monitor state and casting queue when the active indicator toggles on or off.
+
 ## [0.1.0] - Tinkers' Extra Modifiers (Beta Release)
 
 ### Added

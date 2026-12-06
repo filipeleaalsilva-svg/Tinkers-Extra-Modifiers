@@ -2,7 +2,23 @@
 
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
-## Ainda não lançado
+## [0.2.0] — Bancada Cosmética & Tinkers' Antique 2.13.0.210+
+
+### Adicionado
+
+- **Bancada Cosmética de Ferramentas (`Tool Cosmetic Bench`)**: novo bloco com modelo 3D estilo *Tool Station* para personalização 100% visual de ferramentas e armas do Tinkers' Construct e addons (`ToolCore`), sem alterar atributos, durabilidade, traits ou slots de modificadores e sem uso de Mixins:
+  - **Transmog de Materiais por Peça**: altere o visual de cada componente da ferramenta para qualquer material registrado no Tinkers/addons, com busca, indicador de cor, restauração individual (**Orig**) e aplicação em todas as peças (**Todas**).
+  - **Controle de Overlays de Modificadores**: oculte ou exiba individualmente os overlays de modificadores instalados (ou use **Ocultar Tudo** / **Mostrar Tudo**).
+  - **Nome & Cor**: renomeie ferramentas com paleta clicável das 16 cores vanilla + **Negrito** e **Itálico**.
+  - **Preview Ampliado em Tempo Real (3×)** antes de confirmar; aplicar consome apenas `1×` qualquer Corante ou Lápis-Lazúli, e **Reset** é gratuito.
+  - **Tooltip Discreto**: indica ferramentas personalizadas e detalha os overrides ao segurar `Shift`.
+- **Template de Relato de Bugs**: adicionado [`docs/BUG_REPORT_TEMPLATE.md`](docs/BUG_REPORT_TEMPLATE.md).
+
+### Alterado
+
+- **Compatibilidade com Tinkers' Antique `2.13.0.210+`**: atualizado o build e o range de dependência (`required-after:tconstruct@[1.12.2-2.13.0.209,)`) para suportar `Tinkers' Antique 2.13.0.210` (que removeu o prefixo `1.12.2-` da versão do mod) e futuras atualizações patch, mantendo compatibilidade com `1.12.2-2.13.0.209`.
+
+### Corrigido
 
 - O monitor da Smeltery preserva o estado e a fila de fundição quando o indicador de atividade acende ou apaga.
 

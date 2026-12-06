@@ -3,7 +3,7 @@
 ## Preparação
 
 - [ ] Usar Minecraft 1.12.2 com Forge 14.23.5.2864.
-- [ ] Instalar `TinkersExtraModifiers-0.1.0.jar`, Tinkers’ Antique e dependências.
+- [ ] Instalar `TinkersExtraModifiers-0.2.0.jar`, Tinkers’ Antique e dependências.
 - [ ] Fazer backup do mundo de teste.
 - [ ] Ativar HEI e cheats/op para obter blocos, fluidos e ferramentas.
 - [ ] Registrar versão do mod, Forge e dependências no resultado do teste.

@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path $PSScriptRoot -Parent
-if (-not $JarPath) { $JarPath = Join-Path $project 'build\libs\TinkersExtraModifiers-0.1.0.jar' }
+if (-not $JarPath) { $JarPath = Join-Path $project 'build\libs\TinkersExtraModifiers-0.2.0.jar' }
 if (-not $ReportPath) { $ReportPath = Join-Path $project 'build\reports\javap' }
 $JarPath = (Resolve-Path -LiteralPath $JarPath).ProviderPath
 New-Item -ItemType Directory -Force -Path $ReportPath | Out-Null
@@ -43,7 +43,15 @@ try {
             'assets/embosslimit/textures/blocks/seared_monitor_front_off.png',
             'assets/embosslimit/textures/blocks/seared_monitor_front_on.png',
             'assets/embosslimit/textures/blocks/seared_monitor_side.png',
-            'assets/embosslimit/textures/blocks/seared_monitor_top.png')) {
+            'assets/embosslimit/textures/blocks/seared_monitor_top.png',
+            'assets/embosslimit/blockstates/tool_cosmetic_bench.json',
+            'assets/embosslimit/models/block/tool_cosmetic_bench.json',
+            'assets/embosslimit/models/item/tool_cosmetic_bench.json',
+            'assets/embosslimit/recipes/tool_cosmetic_bench.json',
+            'assets/embosslimit/textures/blocks/tool_cosmetic_bench_top.png',
+            'assets/embosslimit/textures/blocks/tool_cosmetic_bench_side.png',
+            'assets/embosslimit/textures/blocks/tool_cosmetic_bench_bottom.png',
+            'assets/embosslimit/textures/gui/tool_cosmetic_bench.png')) {
         if ($resource -notin $names) { throw "Missing resource: $resource" }
     }
     if ('assets/embosslimit/models/item/aetherullyn_ingot.json' -notin $names) { throw 'Missing resource: aetherullyn_ingot item model' }

@@ -3,8 +3,10 @@ package br.filipe.embosslimit;
 import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.ContainerModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.ContainerSearedMonitorController;
+import br.filipe.embosslimit.tconstruct.ContainerToolCosmeticBench;
 import br.filipe.embosslimit.tconstruct.GuiModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.GuiSearedMonitorController;
+import br.filipe.embosslimit.tconstruct.GuiToolCosmeticBench;
 import br.filipe.embosslimit.tconstruct.ModEmbossmentExpanderTier1;
 import br.filipe.embosslimit.tconstruct.ModEmbossmentExpanderTier2;
 import br.filipe.embosslimit.tconstruct.ModEnderTraveler;
@@ -18,6 +20,7 @@ import br.filipe.embosslimit.tconstruct.ModifierAspectAccessor;
 import br.filipe.embosslimit.tconstruct.SmelteryMonitorInstaller;
 import br.filipe.embosslimit.tconstruct.TileModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.TileSearedMonitorController;
+import br.filipe.embosslimit.tconstruct.TileToolCosmeticBench;
 import br.filipe.embosslimit.tconstruct.ToggleTillingMessage;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
@@ -33,14 +36,15 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = EmbossLimitMod.MOD_ID, name = "Tinkers' Extra Modifiers", version = "0.1.0",
+@Mod(modid = EmbossLimitMod.MOD_ID, name = "Tinkers' Extra Modifiers", version = "0.2.0",
      acceptedMinecraftVersions = "[1.12.2]",
      dependencies = "required-after:forge@[14.23.5.2864,);required-after:mantle@[1.12-1.3.3.55];"
-         + "required-after:tconstruct@[1.12.2-2.13.0.209];after:tconmodmod;after:tconevo;after:conarm;after:enderio")
+         + "required-after:tconstruct@[1.12.2-2.13.0.209,);after:tconmodmod;after:tconevo;after:conarm;after:enderio")
 public final class EmbossLimitMod implements IGuiHandler {
     public static final String MOD_ID = "embosslimit";
     public static final int GUI_REMOVAL_BENCH = 0;
     public static final int GUI_SMELTERY_MONITOR = 1;
+    public static final int GUI_COSMETIC_BENCH = 2;
     private static final Logger LOG = LogManager.getLogger(MOD_ID);
     private ModifierAspectAccessor aspectAccessor;
 
@@ -113,6 +117,9 @@ public final class EmbossLimitMod implements IGuiHandler {
         if (id == GUI_SMELTERY_MONITOR && te instanceof TileSearedMonitorController) {
             return new ContainerSearedMonitorController((TileSearedMonitorController) te);
         }
+        if (id == GUI_COSMETIC_BENCH && te instanceof TileToolCosmeticBench) {
+            return new ContainerToolCosmeticBench(player.inventory, (TileToolCosmeticBench) te);
+        }
         return null;
     }
 
@@ -124,6 +131,9 @@ public final class EmbossLimitMod implements IGuiHandler {
         }
         if (id == GUI_SMELTERY_MONITOR && te instanceof TileSearedMonitorController) {
             return new GuiSearedMonitorController((TileSearedMonitorController) te);
+        }
+        if (id == GUI_COSMETIC_BENCH && te instanceof TileToolCosmeticBench) {
+            return new GuiToolCosmeticBench(player.inventory, (TileToolCosmeticBench) te);
         }
         return null;
     }

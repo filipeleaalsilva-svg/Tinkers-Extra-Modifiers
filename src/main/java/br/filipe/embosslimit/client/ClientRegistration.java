@@ -10,12 +10,16 @@ import br.filipe.embosslimit.tconstruct.PickaxeTilling;
 import br.filipe.embosslimit.tconstruct.ReachGear;
 import br.filipe.embosslimit.tconstruct.SilkFortuneHarmony;
 import br.filipe.embosslimit.tconstruct.ToggleTillingMessage;
+import br.filipe.embosslimit.tconstruct.ToolCosmeticLogic;
 import br.filipe.embosslimit.tconstruct.ToolMagnet;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderGlobal;
+import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.KeyBinding;
@@ -25,7 +29,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.registry.IRegistry;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
@@ -34,6 +40,7 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -43,6 +50,7 @@ import slimeknights.tconstruct.common.ModelRegisterUtil;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.book.TinkerBook;
 import slimeknights.tconstruct.library.client.MaterialRenderInfo;
+import slimeknights.tconstruct.library.client.model.BakedToolModel;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 
 @Mod.EventBusSubscriber(modid = EmbossLimitMod.MOD_ID, value = Side.CLIENT)
@@ -129,6 +137,19 @@ public final class ClientRegistration {
                 : (mode == ExcavationGear.MODE_LINE ? "tooltip.embosslimit.excavation_line" : "tooltip.embosslimit.excavation_off");
             event.getToolTip().add(modeColor + I18n.format("tooltip.embosslimit.excavation_status",
                 I18n.format(modeKey), TOGGLE_EXCAVATION_KEY.getDisplayName()) + TextFormatting.RESET);
+        }
+        if (ToolCosmeticLogic.isEligibleTool(stack) && ToolCosmeticLogic.hasVisualOverrides(stack.getTagCompound())) {
+            int partsCount = ToolCosmeticLogic.getPartOverrides(stack.getTagCompound()).size();
+            int hiddenCount = ToolCosmeticLogic.getHiddenModifiers(stack.getTagCompound()).size();
+            if (GuiScreen.isShiftKeyDown()) {
+                event.getToolTip().add(TextFormatting.LIGHT_PURPLE
+                    + I18n.format("tooltip.embosslimit.cosmetic_detail", partsCount, hiddenCount)
+                    + TextFormatting.RESET);
+            } else {
+                event.getToolTip().add(TextFormatting.LIGHT_PURPLE
+                    + I18n.format("tooltip.embosslimit.cosmetic_active")
+                    + TextFormatting.RESET);
+            }
         }
     }
 
@@ -232,7 +253,20 @@ public final class ClientRegistration {
         register(EmbossLimitItems.MODIFIER_REMOVAL_BENCH_ITEM);
         register(EmbossLimitItems.SEARED_REDSTONE_CONTROLLER_ITEM);
         register(EmbossLimitItems.SEARED_MONITOR_CONTROLLER_ITEM);
+        register(EmbossLimitItems.TOOL_COSMETIC_BENCH_ITEM);
         registerModifierModels();
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onModelBake(ModelBakeEvent event) {
+        IRegistry<ModelResourceLocation, IBakedModel> registry = event.getModelRegistry();
+        List<ModelResourceLocation> keys = new ArrayList<ModelResourceLocation>(registry.getKeys());
+        for (ModelResourceLocation location : keys) {
+            IBakedModel model = registry.getObject(location);
+            if (model instanceof BakedToolModel && !(model instanceof VisualBakedToolModel)) {
+                registry.putObject(location, new VisualBakedToolModel((BakedToolModel) model));
+            }
+        }
     }
 
     public static void registerModifierModels() {

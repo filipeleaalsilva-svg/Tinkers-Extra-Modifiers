@@ -8,7 +8,7 @@ $env:JAVA_HOME = (Resolve-Path -LiteralPath $JavaHome).ProviderPath
 $env:GRADLE_USER_HOME = Join-Path $project '.gradle-home'
 New-Item -ItemType Directory -Force -Path "$project\libs" | Out-Null
 if ($ModsPath) {
-    foreach ($name in @('Mantle-1.12-1.3.3.55.jar','TinkersAntique-1.12.2-2.13.0.209.jar','tconmodmod-1.12.2-1.0.5.jar')) {
+    foreach ($name in @('Mantle-1.12-1.3.3.55.jar','TinkersAntique-1.12.2-2.13.0.210.jar','tconmodmod-1.12.2-1.0.5.jar')) {
         Copy-Item -LiteralPath (Join-Path $ModsPath $name) -Destination "$project\libs\$name"
     }
 }

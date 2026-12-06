@@ -37,6 +37,16 @@ public final class ToggleTillingMessage implements IMessage {
         CHANNEL.registerMessage(SilkFortuneHandler.class, ToggleSilkFortuneMessage.class, 4, Side.SERVER);
         CHANNEL.registerMessage(SmelteryMonitorActionHandler.class, SmelteryMonitorActionMessage.class, 5, Side.SERVER);
         CHANNEL.registerMessage(ExcavationHandler.class, ToggleExcavationMessage.class, 6, Side.SERVER);
+        CHANNEL.registerMessage(ApplyCosmeticHandler.class, ApplyCosmeticMessage.class, 7, Side.SERVER);
+    }
+
+    public static void sendApplyCosmetic(BlockPos pos, boolean resetAll,
+            java.util.Map<Integer, String> partOverrides, java.util.Collection<String> hiddenMods,
+            boolean updateName, String rawName, int colorIndex, boolean bold, boolean italic) {
+        if (pos != null) {
+            CHANNEL.sendToServer(new ApplyCosmeticMessage(
+                pos, resetAll, partOverrides, hiddenMods, updateName, rawName, colorIndex, bold, italic));
+        }
     }
 
     public static void sendMonitorAction(BlockPos pos, int action, int argInt, String argString) {
@@ -459,6 +469,164 @@ public final class ToggleTillingMessage implements IMessage {
                     default:
                         break;
                 }
+                if (player.openContainer != null) {
+                    player.openContainer.detectAndSendChanges();
+                }
+            });
+            return null;
+        }
+    }
+
+    public static final class ApplyCosmeticMessage implements IMessage {
+        private BlockPos pos;
+        private boolean resetAll;
+        private java.util.Map<Integer, String> partOverrides = new java.util.LinkedHashMap<Integer, String>();
+        private java.util.List<String> hiddenMods = new java.util.ArrayList<String>();
+        private boolean updateName;
+        private String rawName = "";
+        private int colorIndex = ToolCosmeticLogic.COLOR_NONE;
+        private boolean bold;
+        private boolean italic;
+
+        public ApplyCosmeticMessage() { }
+
+        public ApplyCosmeticMessage(BlockPos pos, boolean resetAll,
+                java.util.Map<Integer, String> partOverrides, java.util.Collection<String> hiddenMods,
+                boolean updateName, String rawName, int colorIndex, boolean bold, boolean italic) {
+            this.pos = pos;
+            this.resetAll = resetAll;
+            if (partOverrides != null) {
+                this.partOverrides.putAll(partOverrides);
+            }
+            if (hiddenMods != null) {
+                this.hiddenMods.addAll(hiddenMods);
+            }
+            this.updateName = updateName;
+            this.rawName = rawName != null ? rawName : "";
+            this.colorIndex = colorIndex;
+            this.bold = bold;
+            this.italic = italic;
+        }
+
+        private static void writeUtf8(ByteBuf buf, String text) {
+            byte[] bytes = (text != null ? text : "").getBytes(StandardCharsets.UTF_8);
+            int len = Math.min(bytes.length, 256);
+            buf.writeShort(len);
+            buf.writeBytes(bytes, 0, len);
+        }
+
+        private static String readUtf8(ByteBuf buf) {
+            int len = buf.readUnsignedShort();
+            if (len > 256) len = 256;
+            byte[] bytes = new byte[len];
+            buf.readBytes(bytes);
+            return new String(bytes, StandardCharsets.UTF_8);
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.pos = BlockPos.fromLong(buf.readLong());
+            this.resetAll = buf.readBoolean();
+            int partCount = Math.min(buf.readUnsignedByte(), 16);
+            this.partOverrides = new java.util.LinkedHashMap<Integer, String>();
+            for (int i = 0; i < partCount; i++) {
+                int idx = buf.readUnsignedByte();
+                String mat = readUtf8(buf);
+                this.partOverrides.put(idx, mat);
+            }
+            int modCount = Math.min(buf.readUnsignedByte(), ToolCosmeticLogic.MAX_HIDDEN_MODS);
+            this.hiddenMods = new java.util.ArrayList<String>(modCount);
+            for (int i = 0; i < modCount; i++) {
+                this.hiddenMods.add(readUtf8(buf));
+            }
+            this.updateName = buf.readBoolean();
+            this.rawName = readUtf8(buf);
+            this.colorIndex = buf.readByte();
+            this.bold = buf.readBoolean();
+            this.italic = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeLong(this.pos.toLong());
+            buf.writeBoolean(this.resetAll);
+            int partCount = Math.min(this.partOverrides.size(), 16);
+            buf.writeByte(partCount);
+            int writtenParts = 0;
+            for (java.util.Map.Entry<Integer, String> entry : this.partOverrides.entrySet()) {
+                if (writtenParts >= partCount) break;
+                buf.writeByte(entry.getKey() != null ? entry.getKey() : 0);
+                writeUtf8(buf, entry.getValue());
+                writtenParts++;
+            }
+            int modCount = Math.min(this.hiddenMods.size(), ToolCosmeticLogic.MAX_HIDDEN_MODS);
+            buf.writeByte(modCount);
+            for (int i = 0; i < modCount; i++) {
+                writeUtf8(buf, this.hiddenMods.get(i));
+            }
+            buf.writeBoolean(this.updateName);
+            writeUtf8(buf, this.rawName);
+            buf.writeByte(this.colorIndex);
+            buf.writeBoolean(this.bold);
+            buf.writeBoolean(this.italic);
+        }
+    }
+
+    public static final class ApplyCosmeticHandler implements IMessageHandler<ApplyCosmeticMessage, IMessage> {
+        @Override
+        public IMessage onMessage(ApplyCosmeticMessage message, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().player;
+            BlockPos pos = message.pos;
+            player.getServerWorld().addScheduledTask(() -> {
+                if (pos == null || player.getDistanceSq(pos.add(0.5D, 0.5D, 0.5D)) > 64.0D) {
+                    return;
+                }
+                TileEntity te = player.world.getTileEntity(pos);
+                if (!(te instanceof TileToolCosmeticBench)) {
+                    return;
+                }
+                TileToolCosmeticBench bench = (TileToolCosmeticBench) te;
+                ItemStack tool = bench.getToolStack();
+                if (!ToolCosmeticLogic.isEligibleTool(tool)) {
+                    return;
+                }
+                net.minecraft.nbt.NBTTagCompound root = tool.getTagCompound();
+                if (root == null) {
+                    root = new net.minecraft.nbt.NBTTagCompound();
+                    tool.setTagCompound(root);
+                }
+
+                if (message.resetAll) {
+                    ToolCosmeticLogic.clearVisualOverrides(root);
+                    tool.clearCustomName();
+                    bench.getInventory().setStackInSlot(TileToolCosmeticBench.SLOT_TOOL, tool);
+                    bench.markDirty();
+                    player.world.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
+                        SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.5F, 1.35F);
+                    if (player.openContainer != null) {
+                        player.openContainer.detectAndSendChanges();
+                    }
+                    return;
+                }
+
+                if (!bench.hasPigment()) {
+                    return;
+                }
+
+                slimeknights.tconstruct.library.tools.ToolCore toolCore =
+                    (slimeknights.tconstruct.library.tools.ToolCore) tool.getItem();
+                java.util.Map<Integer, String> sanitizedParts =
+                    ToolCosmeticLogic.sanitizePartOverrides(toolCore, message.partOverrides);
+                ToolCosmeticLogic.applyVisualOverrides(root, sanitizedParts, message.hiddenMods);
+                if (message.updateName) {
+                    ToolCosmeticLogic.applyFormattedName(
+                        tool, message.rawName, message.colorIndex, message.bold, message.italic);
+                }
+                bench.consumePigment();
+                bench.getInventory().setStackInSlot(TileToolCosmeticBench.SLOT_TOOL, tool);
+                bench.markDirty();
+                player.world.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
+                    SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.7F, 1.15F);
                 if (player.openContainer != null) {
                     player.openContainer.detectAndSendChanges();
                 }

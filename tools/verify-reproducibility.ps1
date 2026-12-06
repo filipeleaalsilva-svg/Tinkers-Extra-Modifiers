@@ -12,7 +12,7 @@ try {
         $log = Join-Path $reportDir "build-clean-$attempt.log"
         & .\gradlew.bat clean build reobfRuntimeTests --console=plain *> $log
         if ($LASTEXITCODE -ne 0) { Get-Content -LiteralPath $log -Tail 30; throw "Clean build $attempt failed" }
-        $hash = (Get-FileHash -LiteralPath 'build\libs\TinkersExtraModifiers-0.1.0.jar' -Algorithm SHA256).Hash.ToLowerInvariant()
+        $hash = (Get-FileHash -LiteralPath 'build\libs\TinkersExtraModifiers-0.2.0.jar' -Algorithm SHA256).Hash.ToLowerInvariant()
         $results += [PSCustomObject]@{build=$attempt;sha256=$hash}
         Write-Output "Clean build $attempt passed: $hash"
     }

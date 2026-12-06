@@ -4,8 +4,8 @@ $project = Split-Path $PSScriptRoot -Parent
 $dist = Join-Path $project 'dist'
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 & (Join-Path $PSScriptRoot 'verify-artifact.ps1') -JavaHome $JavaHome
-Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.1.0.jar","$project\build\libs\TinkersExtraModifiers-0.1.0.jar.sha256" -Destination $dist
-$zipFile = Join-Path $dist 'TinkersExtraModifiers-0.1.0-project.zip'
+Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.2.0.jar","$project\build\libs\TinkersExtraModifiers-0.2.0.jar.sha256" -Destination $dist
+$zipFile = Join-Path $dist 'TinkersExtraModifiers-0.2.0-project.zip'
 $paths = @('build.gradle','settings.gradle','gradle.properties','gradlew','gradlew.bat','.gitignore',
     'README.md','CHANGELOG.md','LICENSE','libs\README.md','gradle','src','tools','docs','curseforge')
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -19,7 +19,7 @@ try {
         }
     }
 } finally { $zip.Dispose(); $output.Dispose() }
-Get-FileHash -LiteralPath "$dist\TinkersExtraModifiers-0.1.0.jar",$zipFile -Algorithm SHA256 |
+Get-FileHash -LiteralPath "$dist\TinkersExtraModifiers-0.2.0.jar",$zipFile -Algorithm SHA256 |
     ForEach-Object { $_.Hash.ToLowerInvariant() + '  ' + [IO.Path]::GetFileName($_.Path) } |
     Set-Content -LiteralPath "$dist\SHA256SUMS.txt" -Encoding ascii
 Write-Output "Release and source project packaged in $dist"

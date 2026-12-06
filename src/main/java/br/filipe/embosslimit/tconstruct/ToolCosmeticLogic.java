@@ -1,0 +1,425 @@
+package br.filipe.embosslimit.tconstruct;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.nbt.NBTTagString;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraftforge.common.util.Constants;
+import net.minecraftforge.oredict.OreDictionary;
+import slimeknights.tconstruct.library.TinkerRegistry;
+import slimeknights.tconstruct.library.materials.Material;
+import slimeknights.tconstruct.library.tools.ToolCore;
+import slimeknights.tconstruct.library.utils.TagUtil;
+
+/**
+ * Pure NBT and validation logic for visual customization of Tinkers' Construct tools.
+ * Never mutates real tool stats, materials, or modifiers; all visual preferences live
+ * under {@link #VISUAL_TAG} and are read client-side when rendering the tool model.
+ */
+public final class ToolCosmeticLogic {
+    public static final String VISUAL_TAG = "EmbossLimitVisual";
+    public static final String PARTS_TAG = "Parts";
+    public static final String HIDDEN_MODS_TAG = "HiddenMods";
+    public static final int MAX_NAME_LENGTH = 64;
+    public static final int MAX_HIDDEN_MODS = 64;
+    public static final int COLOR_NONE = -1;
+
+    private static final TextFormatting[] NAME_COLORS = new TextFormatting[] {
+        TextFormatting.BLACK,
+        TextFormatting.DARK_BLUE,
+        TextFormatting.DARK_GREEN,
+        TextFormatting.DARK_AQUA,
+        TextFormatting.DARK_RED,
+        TextFormatting.DARK_PURPLE,
+        TextFormatting.GOLD,
+        TextFormatting.GRAY,
+        TextFormatting.DARK_GRAY,
+        TextFormatting.BLUE,
+        TextFormatting.GREEN,
+        TextFormatting.AQUA,
+        TextFormatting.RED,
+        TextFormatting.LIGHT_PURPLE,
+        TextFormatting.YELLOW,
+        TextFormatting.WHITE
+    };
+
+    private ToolCosmeticLogic() { }
+
+    public static boolean isEligibleTool(ItemStack stack) {
+        return stack != null && !stack.isEmpty() && stack.getItem() instanceof ToolCore;
+    }
+
+    public static boolean isValidPigment(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        if (stack.getItem() == Items.DYE) return true;
+        try {
+            int dyeId = OreDictionary.getOreID("dye");
+            int[] ids = OreDictionary.getOreIDs(stack);
+            for (int id : ids) {
+                if (id == dyeId) return true;
+            }
+        } catch (Throwable ignored) {
+            // Safe fallback in isolated unit-test environments without OreDictionary init.
+        }
+        return false;
+    }
+
+    public static boolean hasVisualOverrides(NBTTagCompound root) {
+        if (root == null || !root.hasKey(VISUAL_TAG, Constants.NBT.TAG_COMPOUND)) {
+            return false;
+        }
+        NBTTagCompound visual = root.getCompoundTag(VISUAL_TAG);
+        if (visual.hasKey(PARTS_TAG, Constants.NBT.TAG_COMPOUND)) {
+            NBTTagCompound parts = visual.getCompoundTag(PARTS_TAG);
+            for (String key : parts.getKeySet()) {
+                String matId = parts.getString(key);
+                if (matId != null && !matId.isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        if (visual.hasKey(HIDDEN_MODS_TAG, Constants.NBT.TAG_LIST)) {
+            NBTTagList hidden = visual.getTagList(HIDDEN_MODS_TAG, Constants.NBT.TAG_STRING);
+            for (int i = 0; i < hidden.tagCount(); i++) {
+                String id = hidden.getStringTagAt(i);
+                if (id != null && !id.isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static Map<Integer, String> getPartOverrides(NBTTagCompound root) {
+        if (root == null || !root.hasKey(VISUAL_TAG, Constants.NBT.TAG_COMPOUND)) {
+            return Collections.emptyMap();
+        }
+        NBTTagCompound visual = root.getCompoundTag(VISUAL_TAG);
+        if (!visual.hasKey(PARTS_TAG, Constants.NBT.TAG_COMPOUND)) {
+            return Collections.emptyMap();
+        }
+        NBTTagCompound parts = visual.getCompoundTag(PARTS_TAG);
+        Map<Integer, String> result = new TreeMap<Integer, String>();
+        for (String key : parts.getKeySet()) {
+            try {
+                int index = Integer.parseInt(key);
+                if (index < 0) continue;
+                String matId = parts.getString(key);
+                if (matId != null && !matId.isEmpty()) {
+                    result.put(index, matId);
+                }
+            } catch (NumberFormatException ignored) {
+                // Ignore malformed keys.
+            }
+        }
+        return result;
+    }
+
+    public static Set<String> getHiddenModifiers(NBTTagCompound root) {
+        if (root == null || !root.hasKey(VISUAL_TAG, Constants.NBT.TAG_COMPOUND)) {
+            return Collections.emptySet();
+        }
+        NBTTagCompound visual = root.getCompoundTag(VISUAL_TAG);
+        if (!visual.hasKey(HIDDEN_MODS_TAG, Constants.NBT.TAG_LIST)) {
+            return Collections.emptySet();
+        }
+        NBTTagList list = visual.getTagList(HIDDEN_MODS_TAG, Constants.NBT.TAG_STRING);
+        Set<String> result = new LinkedHashSet<String>();
+        for (int i = 0; i < list.tagCount(); i++) {
+            String id = list.getStringTagAt(i);
+            if (id != null && !id.isEmpty()) {
+                result.add(id);
+            }
+        }
+        return result;
+    }
+
+    public static void applyVisualOverrides(NBTTagCompound root, Map<Integer, String> partOverrides,
+            Collection<String> hiddenMods) {
+        if (root == null) return;
+        NBTTagCompound partsTag = new NBTTagCompound();
+        if (partOverrides != null) {
+            for (Map.Entry<Integer, String> entry : partOverrides.entrySet()) {
+                Integer idx = entry.getKey();
+                String matId = entry.getValue();
+                if (idx != null && idx >= 0 && matId != null && !matId.trim().isEmpty()) {
+                    partsTag.setString(Integer.toString(idx), matId.trim());
+                }
+            }
+        }
+
+        NBTTagList hiddenList = new NBTTagList();
+        if (hiddenMods != null) {
+            Set<String> seen = new LinkedHashSet<String>();
+            for (String modId : hiddenMods) {
+                if (seen.size() >= MAX_HIDDEN_MODS) break;
+                if (modId != null && !modId.trim().isEmpty() && seen.add(modId.trim())) {
+                    hiddenList.appendTag(new NBTTagString(modId.trim()));
+                }
+            }
+        }
+
+        if (partsTag.isEmpty() && hiddenList.tagCount() == 0) {
+            root.removeTag(VISUAL_TAG);
+            return;
+        }
+
+        NBTTagCompound visual = new NBTTagCompound();
+        if (!partsTag.isEmpty()) {
+            visual.setTag(PARTS_TAG, partsTag);
+        }
+        if (hiddenList.tagCount() > 0) {
+            visual.setTag(HIDDEN_MODS_TAG, hiddenList);
+        }
+        root.setTag(VISUAL_TAG, visual);
+    }
+
+    public static void clearVisualOverrides(NBTTagCompound root) {
+        if (root != null) {
+            root.removeTag(VISUAL_TAG);
+        }
+    }
+
+    /**
+     * Sanitizes overrides against the tool's real part count and TinkerRegistry materials
+     * before writing on the server.
+     */
+    public static Map<Integer, String> sanitizePartOverrides(ToolCore tool, Map<Integer, String> requested) {
+        if (tool == null || requested == null || requested.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        int partCount = tool.getRequiredComponents().size();
+        Map<Integer, String> sanitized = new LinkedHashMap<Integer, String>();
+        for (Map.Entry<Integer, String> entry : requested.entrySet()) {
+            Integer idx = entry.getKey();
+            String matId = entry.getValue();
+            if (idx == null || idx < 0 || idx >= partCount || matId == null || matId.isEmpty()) {
+                continue;
+            }
+            Material mat = TinkerRegistry.getMaterial(matId);
+            if (mat != null && mat != Material.UNKNOWN) {
+                sanitized.put(idx, mat.getIdentifier());
+            }
+        }
+        return sanitized;
+    }
+
+    /**
+     * Lists unique applied modifier identifiers from {@code TinkerData.Modifiers}
+     * (the exact list Tinkers' BakedToolModel reads for modifier overlays).
+     */
+    public static List<String> listDisplayableModifiers(NBTTagCompound root) {
+        if (root == null) return Collections.emptyList();
+        NBTTagList mods = TagUtil.getBaseModifiersTagList(root);
+        List<String> result = new ArrayList<String>();
+        for (int i = 0; i < mods.tagCount(); i++) {
+            String id = mods.getStringTagAt(i);
+            if (id != null && !id.isEmpty() && !result.contains(id)) {
+                result.add(id);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Builds a lightweight synthetic NBT tag strictly for client-side BakedToolModel rendering.
+     * Contains only the visual materials list, filtered modifiers list, and broken state.
+     * Does not mutate {@code originalRoot}.
+     */
+    public static NBTTagCompound buildRenderTag(NBTTagCompound originalRoot) {
+        NBTTagCompound renderRoot = new NBTTagCompound();
+        if (originalRoot == null) return renderRoot;
+
+        Map<Integer, String> partOverrides = getPartOverrides(originalRoot);
+        Set<String> hiddenMods = getHiddenModifiers(originalRoot);
+
+        // Initialize TinkerData explicitly: TagUtil.setBaseMaterialsTagList in TConstruct 1.12.2
+        // does not attach a newly created base compound back onto renderRoot.
+        NBTTagCompound renderBase = new NBTTagCompound();
+        TagUtil.setBaseTag(renderRoot, renderBase);
+
+        // 1. Visual materials list (TinkerData.Materials)
+        NBTTagList origMaterials = TagUtil.getBaseMaterialsTagList(originalRoot);
+        NBTTagList renderMaterials = new NBTTagList();
+        for (int i = 0; i < origMaterials.tagCount(); i++) {
+            String override = partOverrides.get(i);
+            if (override != null && !override.isEmpty()) {
+                renderMaterials.appendTag(new NBTTagString(override));
+            } else {
+                renderMaterials.appendTag(new NBTTagString(origMaterials.getStringTagAt(i)));
+            }
+        }
+        TagUtil.setBaseMaterialsTagList(renderRoot, renderMaterials);
+
+        // 2. Filtered base modifiers list (TinkerData.Modifiers)
+        NBTTagList origBaseMods = TagUtil.getBaseModifiersTagList(originalRoot);
+        NBTTagList renderBaseMods = new NBTTagList();
+        for (int i = 0; i < origBaseMods.tagCount(); i++) {
+            String id = origBaseMods.getStringTagAt(i);
+            if (!hiddenMods.contains(id)) {
+                renderBaseMods.appendTag(new NBTTagString(id));
+            }
+        }
+        TagUtil.setBaseModifiersTagList(renderRoot, renderBaseMods);
+
+        // 3. Filtered modifier compounds (Modifiers)
+        NBTTagList origModifiers = TagUtil.getModifiersTagList(originalRoot);
+        NBTTagList renderModifiers = new NBTTagList();
+        for (int i = 0; i < origModifiers.tagCount(); i++) {
+            NBTTagCompound modTag = origModifiers.getCompoundTagAt(i);
+            String id = modTag.getString("identifier");
+            if (!hiddenMods.contains(id)) {
+                renderModifiers.appendTag(modTag.copy());
+            }
+        }
+        TagUtil.setModifiersTagList(renderRoot, renderModifiers);
+
+        // 4. Preserve Broken visual state in Stats
+        NBTTagCompound origToolTag = TagUtil.getToolTag(originalRoot);
+        if (origToolTag != null && origToolTag.getBoolean("Broken")) {
+            NBTTagCompound renderToolTag = new NBTTagCompound();
+            renderToolTag.setBoolean("Broken", true);
+            TagUtil.setToolTag(renderRoot, renderToolTag);
+        }
+
+        return renderRoot;
+    }
+
+    /**
+     * Produces a deterministic cache key for a render tag built by {@link #buildRenderTag}.
+     */
+    public static String buildRenderCacheKey(NBTTagCompound renderRoot) {
+        if (renderRoot == null) return "";
+        StringBuilder sb = new StringBuilder(96);
+        NBTTagList mats = TagUtil.getBaseMaterialsTagList(renderRoot);
+        for (int i = 0; i < mats.tagCount(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(mats.getStringTagAt(i));
+        }
+        sb.append('|');
+        NBTTagList mods = TagUtil.getBaseModifiersTagList(renderRoot);
+        for (int i = 0; i < mods.tagCount(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(mods.getStringTagAt(i));
+        }
+        sb.append('|');
+        sb.append(TagUtil.getToolTag(renderRoot).getBoolean("Broken") ? '1' : '0');
+        return sb.toString();
+    }
+
+    public static TextFormatting getColorByIndex(int index) {
+        if (index < 0 || index >= NAME_COLORS.length) return null;
+        return NAME_COLORS[index];
+    }
+
+    public static int getColorCount() {
+        return NAME_COLORS.length;
+    }
+
+    /**
+     * Formats a custom tool display name with optional color, bold, and italic codes.
+     * Strips any raw section signs typed by the user and caps length to {@link #MAX_NAME_LENGTH}.
+     * Returns empty string when the cleaned name is blank (signaling to clear custom name).
+     */
+    public static String formatCustomName(String rawName, int colorIndex, boolean bold, boolean italic) {
+        if (rawName == null) return "";
+        String stripped = TextFormatting.getTextWithoutFormattingCodes(rawName);
+        if (stripped == null) return "";
+        String clean = stripped.replace("\u00A7", "").trim();
+        if (clean.isEmpty()) return "";
+        if (clean.length() > MAX_NAME_LENGTH) {
+            clean = clean.substring(0, MAX_NAME_LENGTH);
+        }
+        StringBuilder sb = new StringBuilder(clean.length() + 8);
+        TextFormatting color = getColorByIndex(colorIndex);
+        if (color != null) {
+            sb.append(color.toString());
+        }
+        if (bold) {
+            sb.append(TextFormatting.BOLD.toString());
+        }
+        if (italic) {
+            sb.append(TextFormatting.ITALIC.toString());
+        } else if (color != null || bold) {
+            // ItemStack custom names render italic by default unless reset or explicitly formatted.
+            // Keep explicit formatting clean; Minecraft already resets after display name.
+        }
+        sb.append(clean);
+        return sb.toString();
+    }
+
+    public static void applyFormattedName(ItemStack stack, String rawName, int colorIndex, boolean bold, boolean italic) {
+        if (stack == null || stack.isEmpty()) return;
+        String formatted = formatCustomName(rawName, colorIndex, bold, italic);
+        if (formatted.isEmpty()) {
+            stack.clearCustomName();
+        } else {
+            stack.setStackDisplayName(formatted);
+        }
+    }
+
+    /**
+     * Parses an existing formatted custom name back into plain text, color index, bold, and italic flags.
+     */
+    public static ParsedName parseFormattedName(String displayName) {
+        if (displayName == null || displayName.isEmpty()) {
+            return new ParsedName("", COLOR_NONE, false, false);
+        }
+        int colorIdx = COLOR_NONE;
+        boolean bold = false;
+        boolean italic = false;
+        int pos = 0;
+        while (pos + 1 < displayName.length() && displayName.charAt(pos) == '\u00A7') {
+            char code = Character.toLowerCase(displayName.charAt(pos + 1));
+            if (code == 'l') {
+                bold = true;
+            } else if (code == 'o') {
+                italic = true;
+            } else {
+                int idx = findColorIndexByCode(code);
+                if (idx >= 0) {
+                    colorIdx = idx;
+                }
+            }
+            pos += 2;
+        }
+        String stripped = TextFormatting.getTextWithoutFormattingCodes(displayName);
+        String plain = stripped == null ? "" : stripped.replace("\u00A7", "");
+        return new ParsedName(plain, colorIdx, bold, italic);
+    }
+
+    private static int findColorIndexByCode(char code) {
+        for (int i = 0; i < NAME_COLORS.length; i++) {
+            String s = NAME_COLORS[i].toString();
+            if (s.length() >= 2 && Character.toLowerCase(s.charAt(1)) == code) {
+                return i;
+            }
+        }
+        return COLOR_NONE;
+    }
+
+    public static final class ParsedName {
+        public final String plainText;
+        public final int colorIndex;
+        public final boolean bold;
+        public final boolean italic;
+
+        public ParsedName(String plainText, int colorIndex, boolean bold, boolean italic) {
+            this.plainText = plainText;
+            this.colorIndex = colorIndex;
+            this.bold = bold;
+            this.italic = italic;
+        }
+    }
+}

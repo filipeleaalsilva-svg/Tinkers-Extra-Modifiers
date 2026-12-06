@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LGL",
+    "ATA",
+    "BBB"
+  ],
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "dye"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    "T": {
+      "item": "tconstruct:tooltables",
+      "data": 3
+    },
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrickSeared"
+    }
+  },
+  "result": {
+    "item": "embosslimit:tool_cosmetic_bench",
+    "count": 1
+  }
+}

@@ -11,14 +11,14 @@ if (-not (Select-String -LiteralPath $AcceptedEulaFile -Pattern '^eula=true$' -Q
     throw 'Supply an existing EULA file accepted by the user. This script does not accept the EULA.'
 }
 New-Item -ItemType Directory -Force -Path "$testRoot\mods","$testRoot\config" | Out-Null
-foreach ($name in @('Mantle-1.12-1.3.3.55.jar','TinkersAntique-1.12.2-2.13.0.209.jar',
+foreach ($name in @('Mantle-1.12-1.3.3.55.jar','TinkersAntique-1.12.2-2.13.0.210.jar',
         'tconmodmod-1.12.2-1.0.5.jar','AntiqueArmory-1.12.2-1.3.0.jar',
         'tconevo-1.12.2-1.1.7.jar','libnine-1.12.2-1.2.2.jar',
         '+Fugue-0.24.4.jar','Scalar Legacy-1.0.1.jar')) {
     Copy-Item -LiteralPath (Join-Path $ModsPath $name) -Destination "$testRoot\mods"
 }
 Copy-Item -LiteralPath (Join-Path (Split-Path $ModsPath -Parent) 'config\fugue.cfg') -Destination "$testRoot\config\fugue.cfg"
-Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.1.0.jar","$project\build\libs\TinkersExtraModifiers-0.1.0-runtime-tests.jar" -Destination "$testRoot\mods"
+Copy-Item -LiteralPath "$project\build\libs\TinkersExtraModifiers-0.2.0.jar","$project\build\libs\TinkersExtraModifiers-0.2.0-runtime-tests.jar" -Destination "$testRoot\mods"
 Copy-Item -LiteralPath $AcceptedEulaFile -Destination "$testRoot\eula.txt"
 @'
 general {

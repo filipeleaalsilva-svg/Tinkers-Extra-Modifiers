@@ -5,6 +5,7 @@ import br.filipe.embosslimit.tconstruct.AetherullynMaterial;
 import br.filipe.embosslimit.tconstruct.BlockModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.BlockSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.BlockSearedRedstoneController;
+import br.filipe.embosslimit.tconstruct.BlockToolCosmeticBench;
 import br.filipe.embosslimit.tconstruct.EnderTraveler;
 import br.filipe.embosslimit.tconstruct.ExcavationGear;
 import br.filipe.embosslimit.tconstruct.PickaxeTilling;
@@ -13,6 +14,7 @@ import br.filipe.embosslimit.tconstruct.SilkFortuneHarmony;
 import br.filipe.embosslimit.tconstruct.TileModifierRemovalBench;
 import br.filipe.embosslimit.tconstruct.TileSearedMonitorController;
 import br.filipe.embosslimit.tconstruct.TileSearedRedstoneController;
+import br.filipe.embosslimit.tconstruct.TileToolCosmeticBench;
 import br.filipe.embosslimit.tconstruct.ToolMagnet;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -66,6 +68,10 @@ public final class EmbossLimitItems {
     public static final Item SEARED_MONITOR_CONTROLLER_ITEM = new ItemBlock(SEARED_MONITOR_CONTROLLER)
         .setRegistryName(SEARED_MONITOR_CONTROLLER.getRegistryName());
 
+    public static final Block TOOL_COSMETIC_BENCH = new BlockToolCosmeticBench();
+    public static final Item TOOL_COSMETIC_BENCH_ITEM = new ItemBlock(TOOL_COSMETIC_BENCH)
+        .setRegistryName(TOOL_COSMETIC_BENCH.getRegistryName());
+
     private EmbossLimitItems() { }
 
     @SubscribeEvent
@@ -81,6 +87,10 @@ public final class EmbossLimitItems {
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER);
         GameRegistry.registerTileEntity(TileSearedMonitorController.class,
             new ResourceLocation(EmbossLimitMod.MOD_ID, "seared_monitor_controller"));
+
+        event.getRegistry().register(TOOL_COSMETIC_BENCH);
+        GameRegistry.registerTileEntity(TileToolCosmeticBench.class,
+            new ResourceLocation(EmbossLimitMod.MOD_ID, "tool_cosmetic_bench"));
 
         event.getRegistry().register(AETHERULLYN_BLOCK);
         AetherullynMaterial.registerFluidBlock(event.getRegistry());
@@ -103,5 +113,6 @@ public final class EmbossLimitItems {
         event.getRegistry().register(MODIFIER_REMOVAL_BENCH_ITEM);
         event.getRegistry().register(SEARED_REDSTONE_CONTROLLER_ITEM);
         event.getRegistry().register(SEARED_MONITOR_CONTROLLER_ITEM);
+        event.getRegistry().register(TOOL_COSMETIC_BENCH_ITEM);
     }
 }
