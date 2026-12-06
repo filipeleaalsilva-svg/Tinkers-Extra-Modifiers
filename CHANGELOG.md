@@ -6,7 +6,7 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 ### Adicionado
 
-- **Bancada Cosmética de Ferramentas (`Tool Cosmetic Bench`)**: novo bloco com modelo 3D estilo *Tool Station* para personalização 100% visual de ferramentas e armas do Tinkers' Construct e addons (`ToolCore`), sem alterar atributos, durabilidade, traits ou slots de modificadores e sem uso de Mixins:
+- **Bancada Cosmética de Ferramentas (`Tool Cosmetic Bench`) *(Beta — em teste in-game)***: novo bloco com modelo 3D estilo *Tool Station* para personalização 100% visual de ferramentas e armas do Tinkers' Construct e addons (`ToolCore`), sem alterar atributos, durabilidade, traits ou slots de modificadores e sem uso de Mixins *(recurso ainda em fase de testes in-game — relatos de bugs e feedback são muito bem-vindos)*:
   - **Transmog de Materiais por Peça**: altere o visual de cada componente da ferramenta para qualquer material registrado no Tinkers/addons, com busca, indicador de cor, restauração individual (**Orig**) e aplicação em todas as peças (**Todas**).
   - **Controle de Overlays de Modificadores**: oculte ou exiba individualmente os overlays de modificadores instalados (ou use **Ocultar Tudo** / **Mostrar Tudo**).
   - **Nome & Cor**: renomeie ferramentas com paleta clicável das 16 cores vanilla + **Negrito** e **Itálico**.
@@ -17,6 +17,7 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 ### Alterado
 
 - **Compatibilidade com Tinkers' Antique `2.13.0.210+`**: atualizado o build e o range de dependência (`required-after:tconstruct@[1.12.2-2.13.0.209,)`) para suportar `Tinkers' Antique 2.13.0.210` (que removeu o prefixo `1.12.2-` da versão do mod) e futuras atualizações patch, mantendo compatibilidade com `1.12.2-2.13.0.209`.
+- **Visual do Controlador de Redstone Selado (`Seared Redstone Controller`)**: texturas atualizadas para melhor integração visual com os blocos *Seared* da Smeltery e do Tinker Tank.
 
 ### Corrigido
 

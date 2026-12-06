@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Tool Cosmetic Bench**: Added a Tool Station-styled workbench for purely cosmetic customization of any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots (no Mixins required):
+- **Tool Cosmetic Bench *(Beta — In-Game Testing)***: Added a Tool Station-styled workbench for purely cosmetic customization of any Tinkers' Construct & addon tool/weapon (`ToolCore`) without touching stats, durability, traits, or modifier slots (no Mixins required). *Currently under in-game testing — bug reports and feedback are welcome!*
   - **Per-Part Material Transmog**: Swap the visual material of each tool part to any registered Tinkers/addon material, with live search, color swatches, per-part **Orig** reset, and **All** one-click uniform styling.
   - **Modifier Overlay Toggle**: Individually show or hide modifier visual overlays, plus quick **Hide All** / **Show All** buttons.
   - **Colored Custom Names**: Rename tools with a clickable 16-color palette plus **Bold** and **Italic** toggles.
@@ -14,6 +14,7 @@
 ### Changed
 
 - **Tinkers' Antique `2.13.0.210+` Support**: Updated build target and relaxed the `tconstruct` dependency range (`[1.12.2-2.13.0.209,)`) so the mod works seamlessly with **Tinkers' Antique `2.13.0.210`**, future patch releases, and `1.12.2-2.13.0.209`.
+- **Seared Redstone Controller Textures**: Updated block textures to better match Tinkers' native Seared blocks on the Smeltery and Tinker Tank.
 
 ### Fixed
 
